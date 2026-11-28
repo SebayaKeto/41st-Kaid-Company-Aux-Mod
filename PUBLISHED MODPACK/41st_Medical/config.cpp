@@ -75,7 +75,10 @@ class ACE_medical_treatment_actions
 			"FST_Bacta_Tank"
 		};
 		litter[]={};
-		condition = "([_this select 1] call ace_medical_status_fnc_isInStableCondition) && (speed (_this select 0) < 1)";
+		// Miran 28 Nov "Bacta shouldnt work if youre uncon/downed": living, AWAKE patient, all bleeding stopped, medic standing still (no vitals check).
+		condition = "alive _patient && {!(_patient getVariable ['ACE_isUnconscious', false])} && {(_patient getVariable ['ace_medical_woundBleeding', 0]) == 0} && {speed _medic < 1}";
+		// anywhere (0 = all locations), not the server's PAK location setting
+		treatmentLocations = 0;
 
 	};
 };
