@@ -1,0 +1,326 @@
+{
+  "target": "47c3b9f5",
+  "pbos": {
+    "BUZZ_Radiation": {
+      "live_sha256": "6086a81ce32ecc6940a01ca4217e7a8018b758de7ab42feae40e83e16aa3168f",
+      "new_sha256": "6104cea79156b04f28d546db041e8f2644173393d9b638d0099abd81c766a60d",
+      "new_bytes": 768733,
+      "entries": 50,
+      "identical": 16,
+      "changed_or_added": {
+        "BUZZ_Radiation_ACE_Medical_Treatment_Actions.hpp": {
+          "live_sha256": "5fda7cd951460e22f275f8b6979a16bb98e166980c1435df9c3e5a91fdc0558b",
+          "new_sha256": "99b9afc145be17518a0a32de1fa3bc63a493354652e05162ca3b934e3aa9e509",
+          "crlf": true
+        },
+        "BUZZ_Radiation_CfgVehicles.hpp": {
+          "live_sha256": "242bf990d04a8b85837bee86e6051c2e7e99ce90a4e364f484ae465c84dce32f",
+          "new_sha256": "d9aa70eefa45462f68073893385dbe3784cdf1b318af5384e456504792ab1c68",
+          "crlf": true
+        },
+        "BUZZ_Radiation_CfgVehicles_infoPanel.hpp": {
+          "live_sha256": "6ccab2e00b6ed27b66e9220808f572ea77fc6fe43cf30b0b67bffc0147fdbd80",
+          "new_sha256": "8edb95d896d3179d1a9aa43b2b0411278b0633ecbbfa9c49e4ae4a4e78604c48",
+          "crlf": true
+        },
+        "BUZZ_Radiation_RscInGameUI.hpp": {
+          "live_sha256": "b36bf24fb0dbba915405f6469b8bdf355b5ba4d46566131971ce8c687379c72a",
+          "new_sha256": "2428dc66b641599818e5238465b475617b6089cf7105ac841884cd6f493b2415",
+          "crlf": true
+        },
+        "BUZZ_Radiation_XEH_postInit.sqf": {
+          "live_sha256": "f4c095916859979a91138805141a28cde62b5efffbe9adc1fe0b012e1cdef89f",
+          "new_sha256": "2b34076c05893c6c41066d3378a87ef88b90dbf7a8758c3704accb4bcb9e1004",
+          "crlf": true
+        },
+        "BUZZ_Radiation_XEH_preInit.sqf": {
+          "live_sha256": "d870968ada8c9694e602263e36b887cf91f9ec30749f597d22b4309c3bbb49f7",
+          "new_sha256": "88f37c26545f0fedf48991fb3821e72f6a9160d9ce8b972494c3e49c7e8c010d",
+          "crlf": true
+        },
+        "compat_41st/config.cpp": {
+          "live_sha256": "ab1c0c8098b2e1072d4537329ba14f6f9969e9380ca8af2cb5a0029054a0d5dc",
+          "new_sha256": "889e19a76447c449f002d2b2cb3737162a865724eb349fefb2d5c19a051d293e",
+          "crlf": true
+        },
+        "compat_fst/config.cpp": {
+          "live_sha256": "ce2ab0d8065910f5b187753b3137dc31b9e5e7a6a48dd62199a4c2c144b7a2b7",
+          "new_sha256": "555b37c4cf85d21e2a03e892f5f8911ebb93167608ba0ab50e896c6655d63663",
+          "crlf": true
+        },
+        "config.cpp": {
+          "live_sha256": "5c34da0dd8133803d3356d8bc68f3186f30d3d0888cf2d0863470f0c5060d0b7",
+          "new_sha256": "b418b8299380bb8b21c1089275e3d66481f06d3dddc179f6a95fcb8c86bfcff1",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_addZone.sqf": {
+          "live_sha256": "b62d0d563b1985463e465687658791e1aa9964d5add8cccb2cdba55a0d61c01f",
+          "new_sha256": "69fc2e61605a54c0aeb22901c7ba52bb0dffc49acf17fd59dba8fe39be0b2512",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_checkDose.sqf": {
+          "live_sha256": "8a49a83a7af57e60d1825d79b7a3b4bcffa2cba5c921ee86d7e01456a48955f3",
+          "new_sha256": "ef3d25df6b31319a539cd5751843d4202140bdf69657beabea4d1cf8f3ad1a0f",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_describeDose.sqf": {
+          "live_sha256": "2e9aac90b5a3f6edc8ae6f3b8143047e1cfa2772db1f88aa06f55c776f8a2cb3",
+          "new_sha256": "8797b56ab1db00beb8796750d1b7f01d229de56958bc74d752273e636e335f6e",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_gearLevel.sqf": {
+          "live_sha256": "ba3b162b51bbadbbd0c4857613a17337bba651b89936b966c860c1d9df7421b7",
+          "new_sha256": "554790601b1930f45757cdd666fe684ee9500ec8e122def8d402e2ca2885e8bf",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_getDose.sqf": {
+          "live_sha256": "e81b3df7465407310fa4ba014225fa1d09f6719eee232e606fe5427d26ce50e1",
+          "new_sha256": "6091a7fa161dbf65f70bfa3990fc543550052af73f25f23ec5791e64ae956b0c",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_getExposure.sqf": {
+          "live_sha256": "d5c6948a26e7fc5d0b823a58058b66987d00cf18ba16ba3335513d157ed1f0fa",
+          "new_sha256": "e9a5e84a792ca462a8644b6ce65e6bdb159eb5e41b35aa4a5664323c2020f307",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_hasItem.sqf": {
+          "live_sha256": "cdd0640fb68b68043d7116533948b8660ff9d1771a62df93fba3dd4cf87a4acf",
+          "new_sha256": "c60d638016ecb339b0e8539a4ac5ecd3f861af463070740d07c0539994b15bfd",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_kill.sqf": {
+          "live_sha256": "8e812ec4788659065e0e78d32c8d2cf2d9831170298367667875c491c1c65e81",
+          "new_sha256": "07b2f8f48bbd9ffe477542f606b92b8a6437966f055ccbe0e90677dd5a4aa247",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_medicalMenuEntry.sqf": {
+          "live_sha256": "5bada8fbee53eec5d9dfd75c6af6f901f1070bdd8701e61fb00ce0f322f565e8",
+          "new_sha256": "401ab8fa9183f91e3e2c9540015a58b2236265e689ecfb354fc59aff8e5d22ca",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_moduleZone.sqf": {
+          "live_sha256": "0a06ac2dcbed81c4fe35bd331a813cdd3f30f959c56936c2212a52ef5cc0427c",
+          "new_sha256": "b1a48a639839625929db7256ae6df3994d2cb1810fa63c3ba36ab722ce0727f6",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_monitorOnLoad.sqf": {
+          "live_sha256": "9d2a07df3adff44e22baedb9f94f95ee79e6ad92e18338de2040ab3a6ae68a13",
+          "new_sha256": "6f5917deded6b9e9d4699a0ea70203619ebb32abc0cdeffb9afe99154e16c89c",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_removeZone.sqf": {
+          "live_sha256": "01db2bd0967340d913668604cffeddb2fa5fb64c01416f9ee318aa0446fab1af",
+          "new_sha256": "a651102d53531d7f40ab16a82332ab5e7f48ec38dec2e48e5296427e233c6250",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_sampleTier.sqf": {
+          "live_sha256": "3b03fb9e6f4b5ab1107e3c5d03c85b3c8097d17556714d4562077cbe47cd72e6",
+          "new_sha256": "787b5ddd7fec7bbdc725544137e585307afb064b7b23ab78bed777dbdf285f3d",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_setDose.sqf": {
+          "live_sha256": "733a817d35b17407c44e0b8c5d57590f10502252b1c5a6f6b979af881fd6524e",
+          "new_sha256": "eca554441b1e42d3934304ccb808c7f2ea8239c99e63f4cb394a8c9948ac8e57",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_setZoneActive.sqf": {
+          "live_sha256": "7d055aa4bcb7dc3c5bd4c2fd0f51c9eb1ce67b157ee0eb71dfb26d9385567a75",
+          "new_sha256": "41a5b7d70c86943a90a48187c231a0145f1f293f2eecbbc0bc0dc2810ea4e05f",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_setZoneTier.sqf": {
+          "live_sha256": "19f52d121c4d93fbc625eefaa1e897b0df70e1ada85832e5ad9266a41a8ac730",
+          "new_sha256": "d6195df591bd9d2ab6fa3b21740f001ae88f21f352d65b3191a600d8fa3a6544",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_tick.sqf": {
+          "live_sha256": "dab3197e49bd572f4e80f737ca36448041f5b6535f28f0e416591d98649e7596",
+          "new_sha256": "64d8e0638a2818d398100088c574ed712cffef2669a32da18d759565faa2ee92",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_treatFlush.sqf": {
+          "live_sha256": "3857b7336e1d39306976c656e1f3cd7aa4450170337446a4a805203c0c6a18e5",
+          "new_sha256": "75d431eb5ecc126137ef92abe3b43bc7f23ce5c85d00e2c466b9e73d19baf830",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_treatIodine.sqf": {
+          "live_sha256": "d6c0abbd14cceac83f3715a592f7902ce370b20d309ed7b4b7d6de0be04c393c",
+          "new_sha256": "248817f889d71e75b65ea0d294febb860a26782315bf76b597ccff8205df5e7a",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_updateMonitor.sqf": {
+          "live_sha256": "739199ed8c80902b6f85f16c0ce7c449dd10aa28638c64ee9538aa6814478fc8",
+          "new_sha256": "22e7311c241f45cd3f636bb7580bd335c899d64e3cced397c9cbfb3d7af790ed",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_updatePlayer.sqf": {
+          "live_sha256": "2e3b53d40a8676ec5bfd4c5e25e8116cd2432bf42d0f486b852052ffbb198fba",
+          "new_sha256": "1aecf6fd9edc0acf3e51f66505fea8d96e67f155d13af84c6c3cf51baaa401d1",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_updateRadar.sqf": {
+          "live_sha256": "a7d196c249f587992f36c93758c65765b44a8679ecb9fa6eed505a65e8a642af",
+          "new_sha256": "48c119175f09f801af4fc490e2283b05ab203475493684748006d66f667b85e1",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_updateUnit.sqf": {
+          "live_sha256": "1a20984545a85dafa2b699984e76a8e2308512073e9d2e08a785857f228f68cf",
+          "new_sha256": "78d124f424b712b14f272a4f8809327f4daf16fe0a54bd6c15c24d6fbf6dbce3",
+          "crlf": true
+        },
+        "functions/BUZZ_Radiation_fnc_zeusZone.sqf": {
+          "live_sha256": "831a28652d7cf45260f1b8fa895089b1411482863057164848101769143fa4b1",
+          "new_sha256": "c6b9fe07e0dae29a8a13cedbed3da6b5a8c2485ddb34171ad413a231519387b8",
+          "crlf": true
+        },
+        "compat_fstmedical/config.cpp": {
+          "added": true,
+          "new_sha256": "e078b986f70f281709b5bc0634dd844b7abcf6010d22eb901422b5c5209ed746"
+        }
+      },
+      "configs_checked": [
+        "compat_41st/config.cpp",
+        "compat_fst/config.cpp",
+        "compat_fstmedical/config.cpp",
+        "config.cpp"
+      ],
+      "prefix": "buzz_radiation"
+    },
+    "41st_Vehicles": {
+      "live_sha256": "b9f039bcba6b20e587ae7cb568fd48835add1e8b18cf8b1d9daa5ac61255d89c",
+      "new_sha256": "97b4744ba2beac8103dd7bd9082364dc5d289653da4cf12caf2e7d522e9f26e6",
+      "new_bytes": 687177504,
+      "entries": 451,
+      "identical": 441,
+      "changed_or_added": {
+        "Gozanti_WIP/XEH_preInit.sqf": {
+          "added": true,
+          "new_sha256": "2fe06a764b35e84a56f2bd27a7cee8e9c2d649dde21d019581198e2e5bd360fc"
+        },
+        "Gozanti_WIP/config.cpp": {
+          "added": true,
+          "new_sha256": "ba16b27fb8736fac2c858de6a85a0c941fb9e09027c42c8479122a2b2ba210fb"
+        },
+        "Gozanti_WIP/functions/fnc_gozClampServer.sqf": {
+          "added": true,
+          "new_sha256": "940173a34fd3c6af75f2dc6c012bc9d03f14ce55f8d7fbc03dacf95dc7346b12"
+        },
+        "Gozanti_WIP/functions/fnc_gozFindCargo.sqf": {
+          "added": true,
+          "new_sha256": "ecd53a14ddf6a5852855ce454300171747d25c93d4d37cb9dad4969c3a355845"
+        },
+        "Gozanti_WIP/functions/fnc_gozInit.sqf": {
+          "added": true,
+          "new_sha256": "eada4ea1e183fd2cd675acf66d5526fd52d8aa7af63186bf29c50bfd50b65f58"
+        },
+        "Gozanti_WIP/functions/fnc_gozLiftClasses.sqf": {
+          "added": true,
+          "new_sha256": "fe77f2a748342dfa97aee3dc2b3fbed41e173748529efa252b515522301d32b2"
+        },
+        "Gozanti_WIP/functions/fnc_gozReleaseServer.sqf": {
+          "added": true,
+          "new_sha256": "55eef16eca7d53c7e6a78f57c6e33548539ce039787966c549e00a57bf0a6bec"
+        },
+        "Gozanti_WIP/functions/fnc_gozSlotOffset.sqf": {
+          "added": true,
+          "new_sha256": "42d2b83bdce1c69702b80e3ddf0450c1b8e1d907d13deb79581388dccf21ee17"
+        },
+        "Gozanti_WIP/panels.hpp": {
+          "added": true,
+          "new_sha256": "08dedd7199e05bb204b2b9e52925a5323818f71bcc5386c001fbdd0a3399159f"
+        },
+        "Gozanti_WIP/sensors_arc170.hpp": {
+          "added": true,
+          "new_sha256": "f1cf5d13f0694c8343533147e26e97a249acd0e5ef40be9b9f42905057516882"
+        }
+      },
+      "configs_checked": [
+        "A-A5/config.cpp",
+        "AAT/config.cpp",
+        "ADSD/config.cpp",
+        "AR-2 Drone/config.cpp",
+        "ARC170/config.cpp",
+        "ARC170Rear/config.cpp",
+        "AT-RT/config.cpp",
+        "ATAP/config.cpp",
+        "ATTE/config.cpp",
+        "AV-7/config.cpp",
+        "Acclamator/config.cpp",
+        "Aegis/config.cpp",
+        "Arquitens/config.cpp",
+        "Auto_Turret/config.cpp",
+        "BARC/config.cpp",
+        "CIS_PD_Cannon/config.cpp",
+        "DF9/config.cpp",
+        "DSD/config.cpp",
+        "Delta7/config.cpp",
+        "Dreadnaught/config.cpp",
+        "Droideka/config.cpp",
+        "DroidekaNew/config.cpp",
+        "Fang/config.cpp",
+        "Firehawk/config.cpp",
+        "Flak Cannon/config.cpp",
+        "GAT/config.cpp",
+        "Gozanti/config.cpp",
+        "Gozanti_WIP/config.cpp",
+        "Gungan/config.cpp",
+        "HAGM/config.cpp",
+        "HAGMM/config.cpp",
+        "HMP/config.cpp",
+        "Hailfire/config.cpp",
+        "Hyena/config.cpp",
+        "ITT/config.cpp",
+        "J1 Cannons/config.cpp",
+        "J10s/config.cpp",
+        "Juggernaut/config.cpp",
+        "Keedrak/config.cpp",
+        "LAATC/config.cpp",
+        "LAATLE/config.cpp",
+        "LAS/config.cpp",
+        "MAF/config.cpp",
+        "MSE/config.cpp",
+        "MTT/config.cpp",
+        "Mortar/config.cpp",
+        "Munificent/config.cpp",
+        "N1/config.cpp",
+        "N99/config.cpp",
+        "NEWLAAT/config.cpp",
+        "Nu/config.cpp",
+        "OG-9/config.cpp",
+        "Octo/config.cpp",
+        "PAC/config.cpp",
+        "PKV5/Dewback IFV/config.cpp",
+        "PKV5/Dianoga MLRS/config.cpp",
+        "PKV5/Gundark MBT/config.cpp",
+        "PKV5/Massiff SPG/config.cpp",
+        "PKV5/Varactyl SPAA/config.cpp",
+        "PR10/config.cpp",
+        "PX10/config.cpp",
+        "Pelta/config.cpp",
+        "Providence/config.cpp",
+        "Quasar/config.cpp",
+        "RTT/config.cpp",
+        "Raptor/config.cpp",
+        "Rho/config.cpp",
+        "SAC/config.cpp",
+        "Saber/config.cpp",
+        "ScavengerDrone/config.cpp",
+        "Scorponek/config.cpp",
+        "Stealth Box/config.cpp",
+        "SupplyPod/config.cpp",
+        "SwampSpeeder/config.cpp",
+        "TukataITT/config.cpp",
+        "UT-AT/config.cpp",
+        "Venator/Daara Venator/config.cpp",
+        "Venator/config.cpp",
+        "Vulture/config.cpp",
+        "Warthog/config.cpp",
+        "X-34/config.cpp",
+        "XX9 and XX10/config.cpp",
+        "YWING/config.cpp",
+        "Z-95/config.cpp"
+      ],
+      "prefix": "41st_vehicles"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+ "client_rpt": "C:\\Users\\Miran\\AppData\\Local\\Arma 3\\arma3_x64_2026-11-28_11-39-07.rpt",
+ "probe_done": true,
+ "client_boot": {
+  "run": "C:\\ReviewSessions\\P26z27Probe-20261128-113831",
+  "result": "JOINED on attempt 1",
+  "attempts": [
+   {
+    "n": 1,
+    "pid": 81728,
+    "state": "joined",
+    "client_rpt": "C:\\Users\\Miran\\AppData\\Local\\Arma 3\\arma3_x64_2026-11-28_11-39-07.rpt",
+    "secs": 69
+   }
+  ],
+  "log": [
+   "11:39:07 attempt 1 launched client pid 81728 | client pid 81728: connecting to 127.0.0.1:4593. A 'No entry ...NewTurret.scope' box is harmless.",
+   "11:39:43 attempt 1 state joined C:\\Users\\Miran\\AppData\\Local\\Arma 3\\arma3_x64_2026-11-28_11-39-07.rpt",
+   "11:39:43 RESULT JOINED on attempt 1"
+  ],
+  "exit": 0
+ },
+ "probe": [
+  "P27PROBE cfg condition=alive _patient && {(_patient getVariable ['ace_medical_woundBleeding', 0]) == 0} && {speed _medic < 1} && {(_patient getVariable ['BUZZ_Radiation_dose', 0]) < (missionNamespace getVariable ['BUZZ_Radiation_pakMaxDose', 25])} | locations num=0 | src=[\"FST_Medical\",\"BUZZ_Radiation_Compat_FSTMedical\"] | pakMaxDose=25 | radiation enabled=true",
+  "P27PROBE patches BUZZ_Radiation_Compat_FSTMedical=true FST_Gozanti_WIP=true PAK condition=(_patient call ace_medical_status_fnc_isInStableCondition) && {(_patient getVariable ['BUZZ_Radiation_dose', 0]) < (missionNamespace getVariable ['BUZZ_Radiation_pakMaxDose', 25])}",
+  "P27PROBE case1 bleeding | alive=true uncon=true bleeding=0.087841 blood=5.964 dose=-1 | bacta canTreat=false (want false)",
+  "P27PROBE case2 bandaged | alive=true uncon=true bleeding=0 blood=5.96352 dose=-1 | bacta canTreat=true (want true)",
+  "P27PROBE case4 dose60 | alive=true uncon=true bleeding=0 blood=5.96352 dose=60 | bacta canTreat=false (want false)",
+  "P27PROBE after started=true | alive=true uncon=false bleeding=0 blood=6 dose=0 | secs=13 | wounds 2 -> 0",
+  "P27PROBE death dose 80 -> 0 (want 0) alive=false",
+  "P27PROBE case3 awake | alive=true uncon=false bleeding=0 blood=6 dose=-1 | bacta canTreat=true (want true)",
+  "P27PROBE gozanti class=true obj=true alive=true driverSeat=1 weapons=[\"BUZZ_Goz_HeavyTurret\",\"BUZZ_Goz_Turret\"] posZ=48",
+  "P27PROBE done"
+ ],
+ "bad_lines": [],
+ "winshots": "D:\\AuxUpdater\\p26z27\\winshot_p27",
+ "cfg_merged": true,
+ "case1_ok": true,
+ "case2_ok": true,
+ "case4_ok": true,
+ "heal_ok": true,
+ "death_ok": true,
+ "case3_ok": true,
+ "gozanti_ok": true,
+ "script_errors_after_start": 3,
+ "warning_boxes": 272,
+ "PASS": false
+}

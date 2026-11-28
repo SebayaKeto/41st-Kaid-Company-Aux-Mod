@@ -1,0 +1,9 @@
+Radiation fixes + Gozanti (test)
+
+- Fixed: radiation no longer causes an endless death loop; your dose clears when you die.
+- Updated: radiation system reworked and cleaned up.
+- Updated: Bacta Tank and Personal Aid Kit won't work on a patient with a high radiation dose.
+- Changed: Bacta no longer works on downed (unconscious) patients. The patient must be awake with all bleeding bandaged.
+- Added: Gozanti heavy-lift ship (work in progress, for testing).
+
+Let Steam finish the update before joining. Update the server and headless clients, then start a new mission.
