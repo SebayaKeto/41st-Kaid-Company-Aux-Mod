@@ -235,6 +235,7 @@ class CfgPatches
 			"FST_P2_Kate",
 			"FST_P2_Kate_V2",
 			"FST_P2_Kate_Dirty",
+			"FST_P2_Terra",
 			"FST_P2_Lawman",
 			"FST_P2_Ampersand_Dirty",
 			"FST_P2_Joko",
@@ -14785,6 +14786,36 @@ class FST_BARC_Helmet_Evox: FST_BARC_Helmet
 			"41st_Armor\Data\Helmets\FST_P2_Helmet_Red_Dirty.paa"
 		};
 	};
+	class FST_P2_Helmet_Hades: FST_P2_Helmet_Base
+	{
+		author="House";
+		scope=2;
+		displayName="[41st] P2 Helmet [Hades]";
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Armor\Data\Helmets\FST_P2_Helmet_Hades.paa"
+		};
+	};
+	class FST_P2_Helmet_Clanker: FST_P2_Helmet_Base
+	{
+		author="House";
+		scope=2;
+		displayName="[41st] P2 Helmet [Clanker]";
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Armor\Data\Helmets\FST_P2_Helmet_Clanker.paa"
+		};
+	};
+	class FST_P2_Helmet_Shadow: FST_P2_Helmet_Base
+	{
+		author="House";
+		scope=2;
+		displayName="[41st] P2 Helmet [Shadow]";
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Armor\Data\Helmets\FST_P2_Helmet_Shadow.paa"
+		};
+	};
 	class FST_P2_Helmet_Party: FST_P2_Helmet_Base
 	{
 		author="House";
@@ -16323,6 +16354,20 @@ class FST_BARC_Helmet_Evox: FST_BARC_Helmet
 		{
 			uniformModel="";
 			uniformClass="FST_P2_Corpse";
+			uniformType="Neopren";
+			containerClass="Supply180";
+			mass=15;
+		};
+	};
+	class FST_Uniform_Terra: JLTS_CloneArmor
+	{
+		author="House";
+		picture="\MRC\JLTS\characters\CloneArmor\data\ui\CloneArmor_ui_ca.paa";
+		displayName="[41st] P2 Armor [Terra]";
+		class ItemInfo: UniformItem
+		{
+			uniformModel="";
+			uniformClass="FST_P2_Terra";
 			uniformType="Neopren";
 			containerClass="Supply180";
 			mass=15;
@@ -37982,6 +38027,61 @@ class CfgVehicles
 		respawnLinkedItems[]=
 		{
 			"FST_P1_Pilot_Helmet_Corpse",
+			"FST_base_Vest",
+			"ItemMap",
+			"ItemGPS",
+			"ItemCompass",
+			"ItemWatch",
+			"JLTS_clone_comlink"
+		};
+	};
+	class FST_P2_Terra: FST_Trooper_P2_DC15S
+	{
+		author="House";
+		displayName="[41st] CT-8774 'Terra'";
+		scope=2;
+		Backpack="";
+		side=1;
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_Customs_Subfaction";
+		uniformclass="FST_Uniform_Terra";
+		model="\MRC\JLTS\characters\CloneArmor\CloneArmor.p3d";
+		hiddenSelections[]=
+		{
+			"camo1",
+			"camo2",
+		};
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Armor\Data\Uniforms\FST_P2_BodyUpper_Terra.paa",
+			"41st_Armor\Data\Uniforms\FST_P2_BodyLower_Terra.paa",
+		};
+		weapons[]=
+		{
+			"JLTS_CloneBinocular",
+			"Throw",
+			"Put"
+		};
+		respawnWeapons[]=
+		{
+			"JLTS_CloneBinocular",
+			"Throw",
+			"Put"
+		};
+		linkedItems[]=
+		{
+			"FST_AB_Helmet_Terra",
+			"FST_base_Vest",
+			"ItemMap",
+			"ItemGPS",
+			"ItemCompass",
+			"ItemWatch",
+			"JLTS_clone_comlink"
+		};
+		respawnLinkedItems[]=
+		{
+			"FST_AB_Helmet_Terra",
 			"FST_base_Vest",
 			"ItemMap",
 			"ItemGPS",
