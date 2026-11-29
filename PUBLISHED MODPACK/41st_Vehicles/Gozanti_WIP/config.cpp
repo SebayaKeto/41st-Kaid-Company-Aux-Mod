@@ -34,6 +34,7 @@ class CfgFunctions
             class gozSlotOffset     { file = "41st_Vehicles\Gozanti_WIP\functions\fnc_gozSlotOffset.sqf"; };
             class gozClampServer    { file = "41st_Vehicles\Gozanti_WIP\functions\fnc_gozClampServer.sqf"; };
             class gozReleaseServer  { file = "41st_Vehicles\Gozanti_WIP\functions\fnc_gozReleaseServer.sqf"; };
+            class gozLights         { file = "41st_Vehicles\Gozanti_WIP\functions\fnc_gozLights.sqf"; };
         };
     };
 };
@@ -70,6 +71,15 @@ class CfgAmmo
         weaponLockSystem = 0;
         cartridge = "";
     };
+
+    class FST_thermal_shell_HP_Green;
+    class BUZZ_Goz_HeavyShell: FST_thermal_shell_HP_Green
+    {
+        indirectHit = 250;
+        indirectHitRange = 10;
+        explosionEffects = "BombExplosion";
+        CraterEffects = "ArtyShellCrater";
+    };
 };
 
 class CfgMagazines
@@ -103,11 +113,18 @@ class CfgMagazines
         author = "BUZZ";
         displayName = "[BUZZ] Gozanti Heavy Turret Coil (Green)";
         displayNameShort = "Heavy Coil";
-        ammo = "FST_thermal_shell_HP_Green";
+        ammo = "BUZZ_Goz_HeavyShell";
         count = 10;
         initSpeed = 800;
         tracersEvery = 1;
         nameSound = "";
+    };
+
+    class FST_thermal_coil_Ball;
+    class BUZZ_Goz_BallCoil: FST_thermal_coil_Ball
+    {
+        author = "BUZZ";
+        initSpeed = 1000;
     };
 };
 
@@ -151,9 +168,9 @@ class CfgWeapons
     {
         author = "BUZZ";
         displayName = "Gozanti Turret";
-        magazines[] = {"FST_thermal_coil_Ball"};
-        ballisticsComputer = "2 + 4 + 8";
-        FCSMaxLeadSpeed = 300;
+        magazines[] = {"BUZZ_Goz_BallCoil"};
+        ballisticsComputer = "2 + 4";
+        FCSMaxLeadSpeed = 0;
         FCSZeroingDelay = 0.5;
         canLock = 2;
         fireLightDiffuse[] = {0, 1, 0};
@@ -163,12 +180,11 @@ class CfgWeapons
     {
         author = "BUZZ";
         displayName = "Gozanti Heavy Turret";
-        ballisticsComputer = "2 + 4 + 8";
-        FCSMaxLeadSpeed = 300;
+        ballisticsComputer = "2 + 4";
+        FCSMaxLeadSpeed = 0;
         FCSZeroingDelay = 0.5;
         canLock = 2;
         magazines[] = {"BUZZ_Goz_HeavyCoil_10"};
-        cursor = "cannon";
         reloadTime = 0.5;
         magazineReloadTime = 12;
         fireLightDiffuse[] = {0, 1, 0};
@@ -238,6 +254,8 @@ class CfgVehicles
         class HitPoints: HitPoints
         {
             class HitHull;
+            class HitEngine;
+            class HitFuel;
         };
         class AnimationSources;
         class UserActions;
@@ -256,20 +274,51 @@ class CfgVehicles
         vehicleClass = "";
         crew = "FST_Pilot_P1";
         typicalCargo[] = {"FST_Pilot_P1"};
+        cost = 100000000;
+        camouflage = 10.4;
+        radarTargetSize = 1.82;
+        irTargetSize = 1.82;
+        threat[] = {0.9, 1, 1};
+
+
+        // ---- Durability ----
+        armor = 1000;
+        armorStructural = 5;
+        explosionShielding = 3;
+        class HitPoints: HitPoints
+        {
+            class HitHull: HitHull
+            {
+                armor = 2;
+                explosionShielding = 3;
+                minimalHit = 0.01;
+            };
+            class HitEngine: HitEngine
+            {
+                explosionShielding = 3;
+                minimalHit = 0.01;
+            };
+            class HitFuel: HitFuel
+            {
+                explosionShielding = 3;
+                minimalHit = 0.02;
+            };
+        };
 
         // ---- Flight model ----
         driverCanEject = 1;
         maxSpeed = 950;
         acceleration = 2600;
         maxOmega = 7500;
+        throttleToThrustLogFactor = 1;
         thrustCoef[] = {1.3, 1.35, 1.4, 1.45, 1.75, 2.1, 2.4, 1.9, 1.5, 1.2, 0.6, 0.1, 0, 0, 0};
 
         elevatorSensitivity = 3;
         elevatorControlsSensitivityCoef = 3;
-        aileronSensitivity = 1.5;
+        aileronSensitivity = 1.05;
         aileronControlsSensitivityCoef = 2.25;
         aileronCoef[] = {0.4, 0.6, 0.85, 0.85, 1.0, 0.98, 0.94};
-        rudderCoef[] = {1.3, 1.6, 1.6, 2.3, 2.2, 1.6, 0.8};
+        rudderCoef[] = {4.36, 5.38, 5.38, 7.72, 7.4, 5.38, 2.68};
         rudderInfluence = 0.9;
         rudderControlsSensitivityCoef = 4;
 
@@ -279,10 +328,7 @@ class CfgVehicles
 
         airBrake = 1;
         airBrakeFrictionCoef = 15;
-
-        VTOLYawInfluence = 15;
-        VTOLPitchInfluence = 20.5;
-        VTOLRollInfluence = 12;
+        VTOLYawInfluence = 12;
 
         // ---- Pilot weapons + countermeasures ----
         weapons[] =
@@ -325,10 +371,74 @@ class CfgVehicles
         class Components: Components
         {
             #include "sensors_arc170.hpp"
+            // ---- Pylons ----
+            class TransportPylonsComponent
+            {
+                UIPicture = "3as\3as_arc170\data\plane_arc_pylon_ca.paa";
+                class pylons
+                {
+                    class pylons1
+                    {
+                        hardpoints[] =
+                        {
+                            "B_AMRAAM_D_RAIL", "B_AMRAAM_D_DUAL_RAIL",
+                            "B_AGM65_RAIL", "B_AGM65_DUAL_RAIL",
+                            "ARC_AGM_PYLON", "B_HARM_RAIL",
+                            "DAGR", "B_BOMB_PYLON"
+                        };
+                        attachment = "PylonMissile_1Rnd_Bomb_04_F";
+                        priority = 10;
+                        maxweight = 5000;
+                        UIposition[] = {0.35, 0.3};
+                    };
+                };
+            };
         };
 
         class UserActions: UserActions
         {
+            class BUZZ_Searchlight0
+            {
+                displayName = "Toggle Searchlight";
+                displayNameDefault = "Toggle Searchlight";
+                textToolTip = "Toggle Searchlight";
+                position = "pilotview";
+                showWindow = 0;
+                radius = 100;
+                priority = 2;
+                onlyForPlayer = 1;
+                shortcut = "headlights";
+                condition = "alive this && {player == this turretUnit [0]}";
+                statement = "this setVariable ['BUZZ_goz_light0', !(this getVariable ['BUZZ_goz_light0', false]), true];";
+            };
+            class BUZZ_Searchlight1
+            {
+                displayName = "Toggle Searchlight";
+                displayNameDefault = "Toggle Searchlight";
+                textToolTip = "Toggle Searchlight";
+                position = "pilotview";
+                showWindow = 0;
+                radius = 100;
+                priority = 2;
+                onlyForPlayer = 1;
+                shortcut = "headlights";
+                condition = "alive this && {player == this turretUnit [1]}";
+                statement = "this setVariable ['BUZZ_goz_light1', !(this getVariable ['BUZZ_goz_light1', false]), true];";
+            };
+            class BUZZ_Searchlight2
+            {
+                displayName = "Toggle Searchlight";
+                displayNameDefault = "Toggle Searchlight";
+                textToolTip = "Toggle Searchlight";
+                position = "pilotview";
+                showWindow = 0;
+                radius = 100;
+                priority = 2;
+                onlyForPlayer = 1;
+                shortcut = "headlights";
+                condition = "alive this && {player == this turretUnit [2]}";
+                statement = "this setVariable ['BUZZ_goz_light2', !(this getVariable ['BUZZ_goz_light2', false]), true];";
+            };
             class BUZZ_LoadCargo
             {
                 userActionID = 6;
@@ -365,17 +475,23 @@ class CfgVehicles
             class MainTurret: MainTurret
             {
                 minElev = -10;
+                commanding = -1;
+                primaryGunner = 0;
+                primaryObserver = 0;
                 maxHorizontalRotSpeed = 3;
                 maxVerticalRotSpeed = 2;
                 memoryPointGun[] = {"usti hlavne L", "usti hlavne R"};
                 gunBeg = "usti hlavne L";
                 gunEnd = "konec hlavne L";
-                weapons[] = {"BUZZ_Goz_HeavyTurret", "BUZZ_Goz_Turret"};
+                weapons[] = {"BUZZ_Goz_HeavyTurret", "BUZZ_Goz_Turret", "Laserdesignator_pilotCamera"};
                 magazines[] =
                 {
                     "BUZZ_Goz_HeavyCoil_10", "BUZZ_Goz_HeavyCoil_10",
                     "BUZZ_Goz_HeavyCoil_10", "BUZZ_Goz_HeavyCoil_10",
-                    "FST_thermal_coil_Ball", "FST_thermal_coil_Ball"
+                    "BUZZ_Goz_BallCoil", "BUZZ_Goz_BallCoil",
+                    "BUZZ_Goz_BallCoil", "BUZZ_Goz_BallCoil",
+                    "BUZZ_Goz_BallCoil", "BUZZ_Goz_BallCoil",
+                    "Laserbatteries"
                 };
                 class Components
                 {
@@ -386,13 +502,18 @@ class CfgVehicles
             class MainTurretRear: MainTurretRear
             {
                 minElev = -12;
+                commanding = -2;
+                primaryGunner = 0;
+                primaryObserver = 0;
                 maxHorizontalRotSpeed = 3;
                 maxVerticalRotSpeed = 2;
-                weapons[] = {"BUZZ_Goz_Turret"};
+                weapons[] = {"BUZZ_Goz_Turret", "Laserdesignator_pilotCamera"};
                 magazines[] =
                 {
-                    "FST_thermal_coil_Ball", "FST_thermal_coil_Ball",
-                    "FST_thermal_coil_Ball", "FST_thermal_coil_Ball"
+                    "BUZZ_Goz_BallCoil", "BUZZ_Goz_BallCoil",
+                    "BUZZ_Goz_BallCoil", "BUZZ_Goz_BallCoil",
+                    "BUZZ_Goz_BallCoil", "BUZZ_Goz_BallCoil",
+                    "Laserbatteries"
                 };
                 class Components
                 {
@@ -402,13 +523,18 @@ class CfgVehicles
             class MainTurretUnder: MainTurretUnder
             {
                 minElev = -90;
+                commanding = -3;
+                primaryGunner = 0;
+                primaryObserver = 0;
                 maxHorizontalRotSpeed = 3;
                 maxVerticalRotSpeed = 2;
-                weapons[] = {"BUZZ_Goz_Turret"};
+                weapons[] = {"BUZZ_Goz_Turret", "Laserdesignator_pilotCamera"};
                 magazines[] =
                 {
-                    "FST_thermal_coil_Ball", "FST_thermal_coil_Ball",
-                    "FST_thermal_coil_Ball", "FST_thermal_coil_Ball"
+                    "BUZZ_Goz_BallCoil", "BUZZ_Goz_BallCoil",
+                    "BUZZ_Goz_BallCoil", "BUZZ_Goz_BallCoil",
+                    "BUZZ_Goz_BallCoil", "BUZZ_Goz_BallCoil",
+                    "Laserbatteries"
                 };
                 class Components
                 {
