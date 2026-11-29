@@ -18,7 +18,7 @@ class CfgPatches
             "FST_LAAT"
         };
         units[] = {"FST_Gozanti_WIP"};
-        weapons[] = {"BUZZ_Goz_Turret", "BUZZ_Goz_HeavyTurret", "BUZZ_Goz_Stormfury", "BUZZ_Goz_SmokeScreen"};
+        weapons[] = {"BUZZ_Goz_Turret", "BUZZ_Goz_HeavyTurret", "BUZZ_Goz_Stormfury", "BUZZ_Goz_ProtonTorpedo", "BUZZ_Goz_SmokeScreen"};
     };
 };
 
@@ -120,6 +120,14 @@ class CfgMagazines
         nameSound = "";
     };
 
+    class FST_1Rnd_Proton_Torpedo;
+    class BUZZ_Goz_ProtonTorpedo_2Rnd: FST_1Rnd_Proton_Torpedo
+    {
+        author = "BUZZ";
+        displayName = "[41st] Proton Torpedo x2";
+        count = 2;
+    };
+
     class FST_thermal_coil_Ball;
     class BUZZ_Goz_BallCoil: FST_thermal_coil_Ball
     {
@@ -148,6 +156,14 @@ class CfgWeapons
         author = "BUZZ";
         displayName = "[41st] Gozanti Stormfury Rack";
         magazines[] = {"BUZZ_Goz_Stormfury_16Rnd"};
+    };
+
+    class FST_Proton_Torpedo_Weapon;
+    class BUZZ_Goz_ProtonTorpedo: FST_Proton_Torpedo_Weapon
+    {
+        author = "BUZZ";
+        displayName = "[41st] Gozanti Proton Torpedo Rack";
+        magazines[] = {"BUZZ_Goz_ProtonTorpedo_2Rnd"};
     };
 
     class CannonCore;
@@ -335,6 +351,7 @@ class CfgVehicles
         {
             "CMFlareLauncher",
             "BUZZ_Goz_Stormfury",
+            "BUZZ_Goz_ProtonTorpedo",
             "BUZZ_Goz_SmokeScreen",
             "Laserdesignator_pilotCamera"
         };
@@ -346,6 +363,7 @@ class CfgVehicles
             "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine",
             "240Rnd_CMFlare_Chaff_Magazine", "240Rnd_CMFlare_Chaff_Magazine",
             "BUZZ_Goz_Stormfury_16Rnd",
+            "BUZZ_Goz_ProtonTorpedo_2Rnd",
             "BUZZ_Goz_SmokeScreenMag"
         };
         smokeLauncherOnTurret = 0;
@@ -371,28 +389,6 @@ class CfgVehicles
         class Components: Components
         {
             #include "sensors_arc170.hpp"
-            // ---- Pylons ----
-            class TransportPylonsComponent
-            {
-                UIPicture = "3as\3as_arc170\data\plane_arc_pylon_ca.paa";
-                class pylons
-                {
-                    class pylons1
-                    {
-                        hardpoints[] =
-                        {
-                            "B_AMRAAM_D_RAIL", "B_AMRAAM_D_DUAL_RAIL",
-                            "B_AGM65_RAIL", "B_AGM65_DUAL_RAIL",
-                            "ARC_AGM_PYLON", "B_HARM_RAIL",
-                            "DAGR", "B_BOMB_PYLON"
-                        };
-                        attachment = "PylonMissile_1Rnd_Bomb_04_F";
-                        priority = 10;
-                        maxweight = 5000;
-                        UIposition[] = {0.35, 0.3};
-                    };
-                };
-            };
         };
 
         class UserActions: UserActions
