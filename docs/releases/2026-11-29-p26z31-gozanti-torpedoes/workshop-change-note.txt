@@ -1,0 +1,5 @@
+Gozanti torpedoes
+
+- Changed: the Gozanti's pylon is replaced by a rack of 2 Proton Torpedoes.
+
+Let Steam finish the update before joining. Update the server and headless clients, then start a new mission.

@@ -1,0 +1,8 @@
+V-Wing, Gozanti update, new armour
+
+- Added: V-Wing escort interceptor in 41st colours, in the pilot vehicle spawner (cannon + 24 Stormfury AA missiles).
+- Gozanti: AI can now detect and destroy it; spotlights for the turrets; 1 pylon slot; BRRRR mode rounds 25% faster with 5 reserves (was 3); improved handling; bigger main cannon blast with a bomb impact effect; ground lead indicator removed.
+- Added: P2 helmets Clanker, Hades and Shadow, and Terra armour.
+- Updated: Hex lower armour (dirty).
+
+Let Steam finish the update before joining. Update the server and headless clients, then start a new mission.

@@ -1,0 +1,5 @@
+Raider water handling
+
+- Fixed: the Raider no longer spins out and skids in water. It now drives along the bottom with full steering (fords up to 8 m; keep out of the deepest pools if turned out).
+
+Let Steam finish the update before joining. Update the server and headless clients, then start a new mission.

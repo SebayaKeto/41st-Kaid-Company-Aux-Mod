@@ -1,0 +1,79 @@
+{
+  "base": "P26z27 8442822988496544807",
+  "repo_base": "a088d7e2",
+  "repo_new": "ac849bb06dda98209452483f753a4bbc3367a251",
+  "pbos": {
+    "FST_ShipScripts": {
+      "new_sha256": "dbc69e69933d82a06751c99f799b25ee6e3c8f0549a67bbd09b51f831590f951",
+      "note": "build 5 PBO unchanged"
+    },
+    "41st_Vehicles": {
+      "live_sha256": "97b4744ba2beac8103dd7bd9082364dc5d289653da4cf12caf2e7d522e9f26e6",
+      "new_sha256": "591a858a4daa68485468a6452d1b1aa4af73c76f47d46b705071d736ee331a1f",
+      "new_bytes": 691555803,
+      "entries": 456,
+      "identical": 449,
+      "changed": {
+        "gozanti_wip/config.cpp": {
+          "live_sha256": "ba16b27fb8736fac2c858de6a85a0c941fb9e09027c42c8479122a2b2ba210fb",
+          "new_sha256": "4ccd8a12ebc309ebb0f9b68cec9233fd4ab30005edcd2f99e70b1e5039fca0fd"
+        },
+        "gozanti_wip/functions/fnc_gozinit.sqf": {
+          "live_sha256": "eada4ea1e183fd2cd675acf66d5526fd52d8aa7af63186bf29c50bfd50b65f58",
+          "new_sha256": "b4969268abf6e1cc7ac64157c36a3e3404726daf900a321f562cc9cd0d15d249"
+        }
+      },
+      "added": {
+        "Vwing\\config.cpp": "daecfbd4f994b0075d21091ca60bd5e2cf1ba1a415e6f0e716db1b3c6e3e295a",
+        "Vwing\\Data\\FST_Vwing_Main_co.paa": "a5ac6216397f5eccb6f1c1fa05c2d41a9f94c54253e4fc84e086e60a9001eb30",
+        "Vwing\\Data\\FST_Vwing_Wings_co.paa": "c11289036a03e1c8e61b437af4ebd6e0ebacd326d9b0289ec4b5371a2344c12b",
+        "Vwing\\Data\\FST_Vwing_AstromechDroid_co.paa": "88725b55d62b51766d5d20c79d54982ffa21555f1313ebd09ff67a06e9b9b7a3",
+        "Gozanti_WIP\\functions\\fnc_gozLights.sqf": "1b2dce8b91c06e8a5f49c230bf7ac44a972769bd10a44bb4cff4327ec8e3cee9"
+      },
+      "configs_checked": 85
+    },
+    "41st_Armor": {
+      "live_sha256": "69189af4c9decbdf53f882ff48871bce2a43e938fb2688fac836e663014f9f02",
+      "new_sha256": "fd30f8abaedb046158a14fda51dd8c5bfaf12bb698e42f739ff87713375a5410",
+      "new_bytes": 2313880616,
+      "entries": 1939,
+      "identical": 1932,
+      "changed": {
+        "config.cpp": {
+          "live_sha256": "9861264130b6ad4db2edbcb4e3a6b1d8d52f4272dde924a78247d0597f1e856f",
+          "new_sha256": "78677b807f85dcdd830209efdfddc309e901e237059f70ded3724ad2b4d036f1"
+        },
+        "data/uniforms/fst_p2_bodylower_hex_dirty.paa": {
+          "live_sha256": "7398e7b2dabebe67fdb5ab7e1f55cc8a7822b69e802d317f92a50ffed7714751",
+          "new_sha256": "f346a77c8f085804be9576fe4bf5c6dce2b62c3b8426fa44d929000579c053a6"
+        }
+      },
+      "added": {
+        "Data\\Helmets\\FST_P2_Helmet_Clanker.paa": "df983ada8b63e49e8fbed6d3508474172bb494d717a8b389cd62229226830e57",
+        "Data\\Helmets\\FST_P2_Helmet_Hades.paa": "4bd7cfd2a5ab78ad936a6f23ab3363cc00e75386747a8f2725918370d4dd176e",
+        "Data\\Helmets\\FST_P2_Helmet_Shadow.paa": "c67ea696622b952940f07af509962213ceedf4eb9af93e7c1ecda53ae86ae13d",
+        "Data\\Uniforms\\FST_P2_BodyLower_Terra.paa": "9cdd6178830f5200276ace5703763d6b2fcfd87eb5a86f09e16eac44833297a3",
+        "Data\\Uniforms\\FST_P2_BodyUpper_Terra.paa": "9eba471c5d6b1795335c3b48cec908952b71ed64350ca4ad72f16a11c41be652"
+      },
+      "configs_checked": 1,
+      "preexisting_missing_paths": [
+        "41st_armor/data/equipment/fst_nvg_fixed_argo.paa",
+        "41st_armor/data/equipment/fst_p2_hud.paa",
+        "41st_armor/data/equipment/fst_p2_hud_cracked.paa",
+        "41st_armor/data/equipment/fst_p2_hud_dirty.paa",
+        "41st_armor/data/helmets/fst_crewman_helmet_hotshot.paa",
+        "41st_armor/data/helmets/fst_crewman_helmet_hotshot_dirty.paa",
+        "41st_armor/data/helmets/fst_p2_helmet_hotshot.paa",
+        "41st_armor/data/helmets/fst_p2_helmet_hotshot_dirty.paa",
+        "41st_armor/data/helmets/fst_p2_helmet_ripper.paa",
+        "41st_armor/data/uniforms/fst_p2_bodylower_hotshot_dirty.paa",
+        "41st_armor/data/uniforms/fst_p2_bodylower_nyz.paa",
+        "41st_armor/data/uniforms/fst_p2_bodylower_ripperv2.paa",
+        "41st_armor/data/uniforms/fst_p2_bodylower_ripperv2_dirty.paa",
+        "41st_armor/data/uniforms/fst_p2_bodyupper_adler.paa",
+        "41st_armor/data/uniforms/fst_p2_bodyupper_hotshot_dirty.paa",
+        "41st_armor/data/uniforms/fst_p2_bodyupper_nyz.paa"
+      ]
+    }
+  }
+}

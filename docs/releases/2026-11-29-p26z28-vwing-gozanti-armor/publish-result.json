@@ -1,0 +1,17 @@
+{
+  "status": "Published and verified",
+  "started_at_utc": "2026-11-29T17:50:22Z",
+  "publisher_exit_code": 0,
+  "workshop_log": [
+    "[2026-11-29 12:50:33] [AppID 107410] Upload starting for workshop item 3048946639 by AppID 107410",
+    "[2026-11-29 12:50:56] [AppID 107410] Uploaded new content ( ManifestID 6711353927651314445 ) for item 3048946639.",
+    "[2026-11-29 12:50:56] [AppID 107410] Upload finished for workshop item 3048946639 : OK"
+  ],
+  "content_manifest_id": "6711353927651314445",
+  "time_updated": 1795974657,
+  "published_at_utc": "2026-11-29T17:50:57Z",
+  "file_size_bytes": 8669370095,
+  "expected_file_size_bytes": 8669370095,
+  "file_count": 120,
+  "verified_at_utc": "2026-11-29T17:50:57Z"
+}

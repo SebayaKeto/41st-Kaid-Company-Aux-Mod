@@ -1,0 +1,9 @@
+Gozanti spotting, radiation fixes, Saber and Raider
+
+- Fixed: AI should now spot the Gozanti like any other aircraft.
+- Fixed: respawn points act as decontamination zones, so you no longer respawn into radiation and die again.
+- Changed: Bacta Tanks (and other full heals) no longer clear radiation. Use iodine, the Flush IV or decontamination.
+- Fixed: Saber tanks can ford water up to 2 m deep, as in 3AS (was 0.5 m).
+- Changed: the Raider has working suspension (it was bottomed out), for rough ground and banks.
+
+Let Steam finish the update before joining. Update the server and headless clients, then start a new mission.
