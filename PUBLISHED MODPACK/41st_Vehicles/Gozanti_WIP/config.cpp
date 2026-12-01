@@ -18,7 +18,7 @@ class CfgPatches
             "FST_LAAT"
         };
         units[] = {"FST_Gozanti_WIP"};
-        weapons[] = {"BUZZ_Goz_Turret", "BUZZ_Goz_HeavyTurret", "BUZZ_Goz_Stormfury", "BUZZ_Goz_ProtonTorpedo", "BUZZ_Goz_SmokeScreen"};
+        weapons[] = {"BUZZ_Goz_Turret", "BUZZ_Goz_TurretRear", "BUZZ_Goz_HeavyTurret", "BUZZ_Goz_Stormfury", "BUZZ_Goz_ProtonTorpedo", "BUZZ_Goz_SmokeScreen"};
     };
 };
 
@@ -185,19 +185,23 @@ class CfgWeapons
         author = "BUZZ";
         displayName = "Gozanti Turret";
         magazines[] = {"BUZZ_Goz_BallCoil"};
-        ballisticsComputer = "2 + 4";
-        FCSMaxLeadSpeed = 0;
+        ballisticsComputer = "4 + 2 + 8";
         FCSZeroingDelay = 0.5;
         canLock = 2;
         fireLightDiffuse[] = {0, 1, 0};
+    };
+
+    class BUZZ_Goz_TurretRear: BUZZ_Goz_Turret
+    {
+        cursor = "EmptyCursor";
+        cursorAim = "EmptyCursor";
     };
 
     class BUZZ_Goz_HeavyTurret: FST_30mm_Autocannon_LAAT
     {
         author = "BUZZ";
         displayName = "Gozanti Heavy Turret";
-        ballisticsComputer = "2 + 4";
-        FCSMaxLeadSpeed = 0;
+        ballisticsComputer = "4 + 2 + 8";
         FCSZeroingDelay = 0.5;
         canLock = 2;
         magazines[] = {"BUZZ_Goz_HeavyCoil_10"};
@@ -291,9 +295,11 @@ class CfgVehicles
         crew = "FST_Pilot_P1";
         typicalCargo[] = {"FST_Pilot_P1"};
         cost = 100000000;
-        camouflage = 10.4;
+        camouflage = 45;
+        audible = 13;
         radarTargetSize = 1.82;
         irTargetSize = 1.82;
+        visualTargetSize = 1.5;
         threat[] = {0.9, 1, 1};
 
 
@@ -462,6 +468,27 @@ class CfgVehicles
                 onlyForPlayer = 0;
                 condition = "player == currentPilot this && {count (this getVariable ['BUZZ_goz_cargo', []]) > 0}";
                 statement = "[this, 'all'] remoteExecCall ['BUZZ_fnc_gozReleaseServer', 2];";
+            };
+            class BUZZ_PilotRampOpen
+            {
+                displayName = "Open Ramp";
+                displayNameDefault = "Open Ramp";
+                textToolTip = "Open Ramp";
+                position = "pilotview";
+                showWindow = 0;
+                radius = 100;
+                priority = 4;
+                onlyForPlayer = 0;
+                condition = "player == currentPilot this && {this animationSourcePhase 'ramp' < 1}";
+                statement = "this animateSource ['ramp', 2];";
+            };
+            class BUZZ_PilotRampClose: BUZZ_PilotRampOpen
+            {
+                displayName = "Close Ramp";
+                displayNameDefault = "Close Ramp";
+                textToolTip = "Close Ramp";
+                condition = "player == currentPilot this && {this animationSourcePhase 'ramp' > 1}";
+                statement = "this animateSource ['ramp', 0];";
             };
         };
 
