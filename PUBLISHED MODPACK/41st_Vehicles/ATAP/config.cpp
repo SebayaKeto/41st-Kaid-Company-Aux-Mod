@@ -4,7 +4,10 @@ class CfgPatches
 	{
 		requiredAddons[]=
 		{
-			"A3_Armor_F_Beta"
+			"A3_Armor_F_Beta",
+			"A3_Weapons_F",
+			"cba_main",
+			"FST_mortar"
 		};
 		units[]=
 		{
@@ -170,8 +173,8 @@ class CfgWeapons
 		magazines[]=
 		{
 			"FST_32Rnd_155mm_ATAP_Mortar_shells",
-			"FST_8Rnd_82mm_Mo_Flare_white",
-			"FST_8Rnd_82mm_Mo_Smoke_white"
+			"FST_8Rnd_155mm_ATAP_Flare_white",
+			"FST_8Rnd_155mm_ATAP_Smoke_white"
 /* 			"3AS_32Rnd_300mm_Mo_shells",
 			"3AS_12Rnd_300mm_Mo_smoke",
 			"3AS_4Rnd_300mm_Mo_guided",
@@ -315,6 +318,25 @@ class CfgMagazines
 		nameSound="heat";
 		muzzleImpulseFactor[]={0.5,0.5};
 	};
+	// 155mm Smoke / Illumination Magazines
+	class FST_8Rnd_155mm_ATAP_Flare_white: FST_32Rnd_155mm_ATAP_Mortar_shells
+	{
+		author="41st";
+		displayName="155mm Illumination";
+		displayNameShort="ILLUM";
+		displayNameMFDFormat="ILLUM";
+		ammo="FST_ATAP_155mm_Flare_White";
+		count=8;
+	};
+	class FST_8Rnd_155mm_ATAP_Smoke_white: FST_32Rnd_155mm_ATAP_Mortar_shells
+	{
+		author="41st";
+		displayName="155mm Smoke Screen";
+		displayNameShort="SMOKE";
+		displayNameMFDFormat="SMOKE";
+		ammo="FST_ATAP_155mm_Smoke_White";
+		count=8;
+	};
 };
 class CfgAmmo
 {
@@ -415,6 +437,51 @@ class CfgAmmo
 		};
 		submunitionInitialOffset[]={0,0,0.2};
 		submunitionInitSpeed=5;
+	};
+	// 155mm Smoke / Illumination Carrier Shells
+	class FST_82mm_Smoke_White;
+	class FST_82mm_Flare_White;
+	class FST_ATAP_155mm_Smoke_White: FST_82mm_Smoke_White
+	{
+		model="\A3\weapons_f\ammo\shell";
+		artilleryLock=1;
+		airFriction=0;
+		triggerOnImpact=1;
+		triggerDistance=-1;
+		FST_burstHeight=100;
+		submunitionAmmo="SmokeShellArty";
+		submunitionConeType[]=
+		{
+			"poissondisc",
+			12
+		};
+		submunitionConeAngle=20;
+	};
+	class FST_ATAP_155mm_Flare_White: FST_82mm_Smoke_White
+	{
+		model="\A3\weapons_f\ammo\shell";
+		artilleryLock=1;
+		airFriction=0;
+		triggerOnImpact=1;
+		triggerDistance=-1;
+		FST_burstHeight=400;
+		submunitionAmmo="FST_ATAP_Flare_Candle";
+		submunitionConeType[]=
+		{
+			"randomcenter",
+			1
+		};
+		submunitionConeAngle=0;
+		submunitionParentSpeedCoef=0;
+		submunitionInitSpeed=0;
+	};
+	// Illumination Candle
+	class FST_ATAP_Flare_Candle: FST_82mm_Flare_White
+	{
+		triggerTime=0.5;
+		timeToLive=75;
+		coefGravity=0.03;
+		airFriction=-0.005;
 	};
 };
 class CfgVehicles
@@ -4415,6 +4482,8 @@ class CfgVehicles
 				memoryPointGun="usti hlavne";
 				commanding=1;
 				artilleryScanner = 1;
+				// Turret Stabilisation
+				stabilizedInAxes=3;
 				class OpticsIn: Optics_Gunner_MBT_03
 				{
 					class Wide: Wide
@@ -4428,10 +4497,11 @@ class CfgVehicles
 					};
 				};
 				memoryPointGunnerOptics="gunner_optics";
+				// Mortar First (Artillery Computer Uses First Weapon)
 				weapons[]=
 				{
-					"FST_ATAP_SIEGE_Cannon",
-					"FST_ATAP_mortar"
+					"FST_ATAP_mortar",
+					"FST_ATAP_SIEGE_Cannon"
 				};
 				magazines[]=
 				{
@@ -4439,10 +4509,10 @@ class CfgVehicles
 					"FST_10Rnd_Siege_Cannon_HHE_shells",
 					"FST_32Rnd_155mm_ATAP_Mortar_shells",
 					"FST_32Rnd_155mm_ATAP_Mortar_shells",		
-					"FST_8Rnd_82mm_Mo_Flare_white",
-					"FST_8Rnd_82mm_Mo_Flare_white",
-					"FST_8Rnd_82mm_Mo_Smoke_white",
-					"FST_8Rnd_82mm_Mo_Smoke_white"
+					"FST_8Rnd_155mm_ATAP_Flare_white",
+					"FST_8Rnd_155mm_ATAP_Flare_white",
+					"FST_8Rnd_155mm_ATAP_Smoke_white",
+					"FST_8Rnd_155mm_ATAP_Smoke_white"
 				};
 				gunnerAction="mbt1_slot2_out";
 				gunnerInAction="ATAP_Gunner2";
@@ -4888,6 +4958,29 @@ class CfgVehicles
 					};
 				};
 			};
+		};
+	};
+};
+// Artillery Fire Corrections
+class CfgFunctions
+{
+	class FST_ATAP
+	{
+		tag="FST_ATAP";
+		class Artillery
+		{
+			file="\41st_Vehicles\ATAP\scripts";
+			class fired {};
+		};
+	};
+};
+class Extended_FiredBIS_EventHandlers
+{
+	class FST_ATAP_Base
+	{
+		class FST_ATAP_Fired
+		{
+			firedBIS="_this call FST_ATAP_fnc_fired";
 		};
 	};
 };
