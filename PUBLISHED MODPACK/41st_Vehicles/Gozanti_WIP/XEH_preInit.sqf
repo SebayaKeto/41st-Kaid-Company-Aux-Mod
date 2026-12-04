@@ -50,3 +50,54 @@ private _cat = "BUZZ Gozanti";
     ["Protect clamped vehicles", "Clamped vehicles and their crew can't be damaged until released."],
     [_cat, "Heavy lift"], true, 1
 ] call CBA_fnc_addSetting;
+
+// ---- Keybinds ----
+if (hasInterface) then {
+    FST_goz_keyVeh = {
+        private _v = vehicle player;
+        if (alive _v && {_v isKindOf "FST_Gozanti_WIP"} && {player == currentPilot _v}) then { _v } else { objNull }
+    };
+
+    FST_goz_keyUnload = {
+        params ["_mode"];
+        private _v = call FST_goz_keyVeh;
+        if (isNull _v || {((_v getVariable ["BUZZ_goz_cargo", []]) select { !isNull _x }) isEqualTo []}) exitWith { false };
+        [_v, _mode] remoteExecCall ["BUZZ_fnc_gozReleaseServer", 2];
+        true
+    };
+
+    [
+        "41st Aux Addon", "FST_goz_keyLoad",
+        ["Gozanti: Load closest", "Clamp the closest liftable vehicle underneath the Gozanti."],
+        {
+            private _v = call FST_goz_keyVeh;
+            if (isNull _v || {count (_v getVariable ["BUZZ_goz_cargo", []]) >= BUZZ_Goz_maxCargo}) exitWith { false };
+            private _c = [_v] call BUZZ_fnc_gozFindCargo;
+            if (isNull _c) exitWith { false };
+            [_v, _c] remoteExecCall ["BUZZ_fnc_gozClampServer", 2];
+            true
+        },
+        {}
+    ] call CBA_fnc_addKeybind;
+
+    [
+        "41st Aux Addon", "FST_goz_keyUnloadFront",
+        ["Gozanti: Unload front", "Release the front-most clamped vehicle."],
+        { ["front"] call FST_goz_keyUnload },
+        {}
+    ] call CBA_fnc_addKeybind;
+
+    [
+        "41st Aux Addon", "FST_goz_keyUnloadBack",
+        ["Gozanti: Unload back", "Release the rear-most clamped vehicle."],
+        { ["back"] call FST_goz_keyUnload },
+        {}
+    ] call CBA_fnc_addKeybind;
+
+    [
+        "41st Aux Addon", "FST_goz_keyUnloadAll",
+        ["Gozanti: Unload all", "Release every clamped vehicle."],
+        { ["all"] call FST_goz_keyUnload },
+        {}
+    ] call CBA_fnc_addKeybind;
+};

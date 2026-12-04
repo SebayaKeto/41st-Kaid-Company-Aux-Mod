@@ -5,7 +5,13 @@ params ["_goz", ["_mode", "all"], ["_silent", false]];
 private _list = (_goz getVariable ["BUZZ_goz_cargo", []]) select { !isNull _x };
 if (_list isEqualTo []) exitWith {};
 
-private _drop = if (_mode == "last") then { [_list select (count _list - 1)] } else { +_list };
+private _slots = _list apply { _x getVariable ["BUZZ_goz_slot", 0] };
+private _drop = switch (_mode) do {
+    case "last":  { [_list select (count _list - 1)] };
+    case "front": { [_list select (_slots find (selectMin _slots))] };
+    case "back":  { [_list select (_slots find (selectMax _slots))] };
+    default       { +_list };
+};
 private _vel = velocity _goz;
 
 {
