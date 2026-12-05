@@ -17,6 +17,50 @@ class CfgPatches
 		author="Daara Adapted from 3AS";
 	};
 };
+class CfgMovesBasic
+{
+	class DefaultDie;
+	class ManActions
+	{
+		ATAP_Commander="ATAP_Commander";
+		ATAP_Gunner="ATAP_Gunner";
+		ATAP_Gunner2="ATAP_Gunner2";
+		ATAP_Driver="ATAP_Driver";
+	};
+};
+class CfgMovesMaleSdr: CfgMovesBasic
+{
+	skeletonName="OFP2_ManSkeleton";
+	gestures="CfgGesturesMale";
+	class States
+	{
+		class Crew;
+		class ATAP_Commander: Crew
+		{
+			file="3AS\3AS_Anims\anims\ATAP_Commander.rtm";
+			leftHandIKCurve[]={1};
+			rightHandIKCurve[]={1};
+		};
+		class ATAP_Gunner: Crew
+		{
+			file="3AS\3AS_Anims\anims\ATAP_Gunner.rtm";
+			leftHandIKCurve[]={1};
+			rightHandIKCurve[]={1};
+		};
+		class ATAP_Gunner2: Crew
+		{
+			file="3AS\3AS_Anims\anims\ATAP_Gunner2.rtm";
+			leftHandIKCurve[]={1};
+			rightHandIKCurve[]={1};
+		};
+		class ATAP_Driver: Crew
+		{
+			file="3AS\3AS_Anims\anims\ATAP_Driver.rtm";
+			leftHandIKCurve[]={1};
+			rightHandIKCurve[]={1};
+		};
+	};
+};
 class SensorTemplatePassiveRadar;
 class SensorTemplateAntiRadiation;
 class SensorTemplateActiveRadar;
