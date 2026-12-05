@@ -17,7 +17,8 @@ class CfgPatches {
             "3AS_ATRT",
             "3AS_Weapons",
             "FST_ATRT",
-            "FST_T15_AT"
+            "FST_T15_AT",
+            "cba_main"
         };
     };
 };
@@ -28,6 +29,13 @@ class CfgPatches {
 // -----------------------------------------------------------------------------
 class CfgBUZZ_ATRT {
     laatiClasses[] = {"FST_laat_Base"};
+};
+
+// ---- Keybinds ----
+class Extended_PreInit_EventHandlers {
+    class BUZZ_ATRT {
+        init = "call compile preprocessFileLineNumbers '\BUZZ_Vehicles\ATRT\XEH_preInit.sqf'";
+    };
 };
 
 // Deploy AT-RT action install
@@ -163,9 +171,8 @@ class CfgWeapons {
 
     // Cargo capacity patch
     class ItemCore;
-    class UniformItem;
     class FST_ATRT_Base: ItemCore {
-        class ItemInfo: UniformItem {
+        class ItemInfo {
             containerClass = "Supply100";
         };
     };
@@ -250,7 +257,7 @@ class CfgWeapons {
 
         // Shot Sound
         BUZZ_shotSound      = "BUZZ_Vehicles\ATRT\Data\BUZZ_ATRT_Gun.ogg";
-        BUZZ_shotVolume     = 0.75;
+        BUZZ_shotVolume     = 1;
         BUZZ_shotDistance   = 1800;
         BUZZ_shotPitches[]  = {0.95, 0.97, 0.985, 1.00, 1.015, 1.03, 1.05};   // ±5%
 

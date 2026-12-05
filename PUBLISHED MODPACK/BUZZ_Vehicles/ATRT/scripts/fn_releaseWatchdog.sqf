@@ -7,16 +7,6 @@ if (!hasInterface) exitWith {};
 [] spawn {
     waitUntil { !isNull (findDisplay 46) };
 
-    // ── Force eject (Ctrl+ESC) ───────────────────────────────────────────────
-    (findDisplay 46) displayAddEventHandler ["KeyDown", {
-        params ["", "_k", "", "_ctrl"];
-        if (_k != 1 || { !_ctrl }) exitWith { false };
-        private _a = call BUZZ_fnc_findControlledAtrt;
-        if (isNull _a) exitWith { false };
-        [_a, true] spawn BUZZ_fnc_forceRelease;
-        true
-    }];
-
     // ── Desync watchdog ──────────────────────────────────────────────────────
     private _strikes = 0;
     while { true } do {

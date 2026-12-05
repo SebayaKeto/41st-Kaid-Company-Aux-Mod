@@ -67,8 +67,8 @@ if (hasInterface) then {
     };
 
     [
-        "41st Aux Addon", "FST_goz_keyLoad",
-        ["Gozanti: Load closest", "Clamp the closest liftable vehicle underneath the Gozanti."],
+        ["41st Aux Addon", "Gozanti"], "FST_goz_keyLoad",
+        ["Load closest", "Clamp the closest liftable vehicle underneath the Gozanti."],
         {
             private _v = call FST_goz_keyVeh;
             if (isNull _v || {count (_v getVariable ["BUZZ_goz_cargo", []]) >= BUZZ_Goz_maxCargo}) exitWith { false };
@@ -81,22 +81,22 @@ if (hasInterface) then {
     ] call CBA_fnc_addKeybind;
 
     [
-        "41st Aux Addon", "FST_goz_keyUnloadFront",
-        ["Gozanti: Unload front", "Release the front-most clamped vehicle."],
+        ["41st Aux Addon", "Gozanti"], "FST_goz_keyUnloadFront",
+        ["Unload front", "Release the front-most clamped vehicle."],
         { ["front"] call FST_goz_keyUnload },
         {}
     ] call CBA_fnc_addKeybind;
 
     [
-        "41st Aux Addon", "FST_goz_keyUnloadBack",
-        ["Gozanti: Unload back", "Release the rear-most clamped vehicle."],
+        ["41st Aux Addon", "Gozanti"], "FST_goz_keyUnloadBack",
+        ["Unload back", "Release the rear-most clamped vehicle."],
         { ["back"] call FST_goz_keyUnload },
         {}
     ] call CBA_fnc_addKeybind;
 
     [
-        "41st Aux Addon", "FST_goz_keyUnloadAll",
-        ["Gozanti: Unload all", "Release every clamped vehicle."],
+        ["41st Aux Addon", "Gozanti"], "FST_goz_keyUnloadAll",
+        ["Unload all", "Release every clamped vehicle."],
         { ["all"] call FST_goz_keyUnload },
         {}
     ] call CBA_fnc_addKeybind;

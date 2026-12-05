@@ -37,7 +37,7 @@ for "_i" from 1 to 20 do {
 };
 if (cameraOn != vehicle player) then { (vehicle player) switchCamera cameraView; };
 if (call _fnStuck) then {
-    systemChat "AT-RT: release failed — press Ctrl+ESC again.";
+    systemChat "AT-RT: release failed — press Force eject again.";
     diag_log format ["BUZZ_fnc_forceRelease: still stuck on %1 (remoteControlled=%2, cameraOn=%3)", _a, remoteControlled _a, cameraOn];
 };
 

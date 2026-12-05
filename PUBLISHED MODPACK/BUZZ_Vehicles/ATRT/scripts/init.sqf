@@ -134,32 +134,6 @@ if (isServer) then {
 _atrt addEventHandler ["Fired", {
     params ["_unit", "_weapon", "", "", "", "", "_projectile"];
 
-    // Shot Sound
-    // Replaces the silent config sound. Every machine plays it LOCALLY (the Fired EH is
-    // registered everywhere), so a shot costs no network message. The last
-    // BUZZ_lowCellShots use the higher pitch pool (the cell is broadcast every shot in the
-    // last 30, so remote machines pick the right pool). Skipped while reloading or empty.
-    private _knownCell = _unit getVariable ["BUZZ_powerCell", 300];
-    if (_knownCell > 0 && {!(_unit getVariable ["BUZZ_reloading", false])}) then {
-        private _cfg   = configFile >> "CfgWeapons" >> _weapon;
-        private _sound = getText (_cfg >> "BUZZ_shotSound");
-        if (_sound != "") then {
-            private _pitches = if (_knownCell <= getNumber (_cfg >> "BUZZ_lowCellShots")) then {
-                getArray (_cfg >> "BUZZ_lowCellPitches")
-            } else {
-                getArray (_cfg >> "BUZZ_shotPitches")
-            };
-            playSound3D [
-                _sound, _unit, false,
-                (getPosASL _unit) vectorAdd [0, 0, 2],
-                getNumber (_cfg >> "BUZZ_shotVolume"),
-                selectRandom _pitches,
-                getNumber (_cfg >> "BUZZ_shotDistance"),
-                0, true
-            ];
-        };
-    };
-
     // Locality Guard
     if (!local _unit) exitWith {};
 
@@ -483,9 +457,6 @@ _atrt addEventHandler ["HandleDamage", {
 // ─────────────────────────────────────────────────────────────────────────────
 [_atrt] spawn {
     params ["_atrt"];
-    // addAction is local and only players use scroll actions: skip the forever
-    // re-install loop on the dedicated server and headless clients.
-    if (!hasInterface) exitWith {};
     waitUntil { time > 0 };
 
     private _fnInstall = {
@@ -574,48 +545,6 @@ _v addAction [
             _jumpInd enableSimulation false;
             uiNamespace setVariable ["BUZZ_jumpInd", _jumpInd];
 
-            private _jumpDnEH = (findDisplay 46) displayAddEventHandler ["KeyDown", {
-                params ["_d", "_k"];
-                if (_k != 47) exitWith { false };
-                private _a = uiNamespace getVariable ["BUZZ_jumpAtrt", objNull];
-                if (isNull _a) exitWith { false };
-                if (time >= (_a getVariable ["BUZZ_jumpCooldown", 0])) then {
-                    uiNamespace setVariable ["BUZZ_jumpAiming", true];
-                };
-                true
-            }];
-
-            private _jumpUpEH = (findDisplay 46) displayAddEventHandler ["KeyUp", {
-                params ["_d", "_k"];
-                if (_k != 47) exitWith { false };
-                if (!(uiNamespace getVariable ["BUZZ_jumpAiming", false])) exitWith { false };
-                uiNamespace setVariable ["BUZZ_jumpAiming", false];
-                private _ind = uiNamespace getVariable ["BUZZ_jumpInd", objNull];
-                if (!isNull _ind) then { _ind setPosASL [0, 0, -1000]; };
-                private _a = uiNamespace getVariable ["BUZZ_jumpAtrt", objNull];
-                if (isNull _a) exitWith { false };
-                if (time < (_a getVariable ["BUZZ_jumpCooldown", 0])) exitWith { false };
-
-                private _camPos = positionCameraToWorld [0, 0, 0];
-                private _camFwd = positionCameraToWorld [0, 0, 1];
-                private _dir    = _camFwd vectorDiff _camPos;
-
-                // Launch Angle Clamp
-                private _vel  = [(_dir select 0) * 21, (_dir select 1) * 21, (_dir select 2) * 13.5];
-                private _velH = sqrt ((_vel select 0)^2 + (_vel select 1)^2);
-                if (_velH < 0.001) then {
-                    _vel = [0, 0, 13.5];
-                } else {
-                    if (((_vel select 2) atan2 _velH) < 15) then {
-                        _vel set [2, _velH * tan 15];
-                    };
-                };
-                _a setVelocity _vel;
-                [_a, _vel] remoteExec ["setVelocity", 2];
-                _a setVariable ["BUZZ_jumpCooldown", time + 15, true];
-                false
-            }];
-
             private _jumpDrawEH = addMissionEventHandler ["Draw3D", {
                 if (!(uiNamespace getVariable ["BUZZ_jumpAiming", false])) exitWith {};
                 private _a = uiNamespace getVariable ["BUZZ_jumpAtrt", objNull];
@@ -659,11 +588,7 @@ _v addAction [
                 };
             }];
 
-            _atrt setVariable ["BUZZ_jumpDnEH",   _jumpDnEH];
-            _atrt setVariable ["BUZZ_jumpUpEH",   _jumpUpEH];
             _atrt setVariable ["BUZZ_jumpDrawEH", _jumpDrawEH];
-
-            // ── Force eject (Ctrl+ESC) ───────────────────────────────────────────
         };
 
         // Auto-Eject
