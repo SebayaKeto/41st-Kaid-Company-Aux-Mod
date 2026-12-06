@@ -457,6 +457,9 @@ _atrt addEventHandler ["HandleDamage", {
 // ─────────────────────────────────────────────────────────────────────────────
 [_atrt] spawn {
     params ["_atrt"];
+    // addAction is local and only players use scroll actions: skip the forever
+    // re-install loop on the dedicated server and headless clients.
+    if (!hasInterface) exitWith {};
     waitUntil { time > 0 };
 
     private _fnInstall = {
