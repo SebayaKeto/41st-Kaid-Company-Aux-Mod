@@ -161,7 +161,7 @@ class CfgWeapons
 		inertia=0;
 		canShootInWater=1;
 		ace_clearJamAction="";
-		reloadAction="3AS_GestureReload_DC17M";
+		reloadAction="GestureReloadMX"; // was 3AS_GestureReload_DC17M
 		recoil="FST_recoil_DC15A";
 		magazines[]=
 		{
