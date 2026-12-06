@@ -151,7 +151,7 @@ class CfgWeapons
 			"\3AS\3AS_Weapons\WestarM5\Data\Anim\WestarM5_handanim.rtm"
 		};
 		ace_clearJamAction="";
-		reloadAction="3AS_GestureReload_DC17M";
+		reloadAction="GestureReloadMX"; // was 3AS_GestureReload_DC17M
 		reloadMagazineSound[]=
 		{
 			"\41st_Weapons\DC-15AS\Data\reload.ogg",
