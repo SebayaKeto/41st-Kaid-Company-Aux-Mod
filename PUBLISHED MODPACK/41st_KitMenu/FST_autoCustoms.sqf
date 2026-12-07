@@ -230,8 +230,9 @@ private _restoreBackpackItems = { params ["_unit","_items"]; { _unit addItemToBa
 if (!_skipCustoms && _allowHelmet) then {
     private _saved = _mem get "helmet";
     if (_rank isEqualTo "ARC-") then {
-        private _arcPrefix = format ["FST_P2_ARC_Helmet_%1", _playerName];
-        if (!isNil {_saved} && { _saved find _arcPrefix != 0 }) then { _saved = nil; };
+        // ARC troopers may wear either the ARC helmet or the BARC helmet (e.g. Evox).
+        private _arcPrefixes = [format ["FST_P2_ARC_Helmet_%1", _playerName], format ["FST_BARC_Helmet_%1", _playerName]];
+        if (!isNil {_saved} && { (_arcPrefixes findIf { _saved find _x == 0 }) == -1 }) then { _saved = nil; };
     };
 
     if (!isNil {_saved} && { isClass (configFile >> "CfgWeapons" >> _saved) }) then {
@@ -239,7 +240,7 @@ if (!_skipCustoms && _allowHelmet) then {
         _unit addHeadgear _saved;
     } else {
         private _helmetPrefixes = if (_rank isEqualTo "ARC-") then {
-            [ format ["FST_P2_ARC_Helmet_%1", _playerName] ]
+            [ format ["FST_P2_ARC_Helmet_%1", _playerName], format ["FST_BARC_Helmet_%1", _playerName] ]
         } else {
             [
                 format ["FST_P2_Helmet_%1", _playerName],
