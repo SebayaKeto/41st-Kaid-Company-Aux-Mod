@@ -21,6 +21,15 @@ if (_flush isNotEqualTo []) then {
     };
 };
 
+// Iodine
+private _iodineLeft = (_target getVariable ["BUZZ_Radiation_treatedUntil", -1]) - CBA_missionTime;
+if (_iodineLeft > 0) then {
+    private _entry = [format ["Iodine Active [%1]", [_iodineLeft, "MM:SS"] call BIS_fnc_secondsToString], [1, 1, 1, 1]];
+    private _pain = ["Status_NoPain", "Status_MildPain", "Status_Pain", "Status_SeverePain"] apply {localize ("STR_ACE_Medical_Treatment_" + _x)};
+    private _idx = (_entries apply {_x select 0}) findIf {_x in _pain};
+    if (_idx > -1) then {_entries insert [_idx, [_entry]]} else {_entries pushBack _entry};
+};
+
 // Radiation Sickness level
 if (!BUZZ_Radiation_medicalMenu) exitWith {};
 if !([ACE_player, BUZZ_Radiation_monitorList] call BUZZ_Radiation_fnc_hasItem) exitWith {};
