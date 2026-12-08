@@ -28,4 +28,12 @@ if (!isNil "ace_cargo_fnc_unloadItem" && { !isNull _parent }) then {
 
 { _x removeCuratorEditableObjects [[_v], true]; } forEach allCurators;
 
+// Clear any pad tracking that still points at this vehicle.
+{
+    private _key = format ["GUI_PadVehicle_%1", _x select 1];
+    if ((missionNamespace getVariable [_key, objNull]) isEqualTo _v) then {
+        missionNamespace setVariable [_key, objNull, true];
+    };
+} forEach (missionNamespace getVariable ["GUI_PadList", []]);
+
 deleteVehicle _v;

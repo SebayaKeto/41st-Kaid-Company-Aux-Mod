@@ -49,6 +49,17 @@ class CfgFunctions
             class destroyPadCamera    { file = "FST_ShipScripts\FST_VehicleSpawner\fnc_destroyPadCamera.sqf"; };
             class updatePadCamera     { file = "FST_ShipScripts\FST_VehicleSpawner\fnc_updatePadCamera.sqf"; };
             class serverSpawnVehicle  { file = "FST_ShipScripts\FST_VehicleSpawner\fnc_serverSpawnVehicle.sqf"; };
+            class padSpawnPos         { file = "FST_ShipScripts\FST_VehicleSpawner\fnc_padSpawnPos.sqf"; };
+        };
+
+        // Zeus module: Landing Pad + Vehicle Spawner console (ZEN, category "41st Ship Tools")
+        class ShipPads
+        {
+            file = "FST_ShipScripts\FST_ShipPads";
+            class shipPadPostInit          { file = "FST_ShipScripts\FST_ShipPads\fnc_shipPadPostInit.sqf"; };
+            class shipPadRegisterModule    { file = "FST_ShipScripts\FST_ShipPads\fnc_shipPadRegisterModule.sqf"; };
+            class shipPadCreate            { file = "FST_ShipScripts\FST_ShipPads\fnc_shipPadCreate.sqf"; };
+            class shipPadAddConsoleAction  { file = "FST_ShipScripts\FST_ShipPads\fnc_shipPadAddConsoleAction.sqf"; };
         };
     };
 };
@@ -58,6 +69,7 @@ class Extended_PostInit_EventHandlers
     class FST_ShipScripts
     {
         clientInit = "call FST_fnc_RRR_postInit";
+        init       = "call FST_fnc_shipPadPostInit";
     };
 };
 

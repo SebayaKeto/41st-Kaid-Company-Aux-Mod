@@ -22,8 +22,8 @@ if (isNull _pad) exitWith {
 
 if !([_pad, _statusLbl] call FST_fnc_isPadClear) exitWith {};
 
-private _pos     = getPosATL _pad;
-private _dir     = getDir _pad;
+private _posASL  = [_pad] call FST_fnc_padSpawnPos;
+private _dir     = ((getDir _pad) + (_pad getVariable ["FST_ShipPad_vehRelDir", 0])) % 360;
 
 private _combo   = _display displayCtrl 9951;
 private _selIdx  = lbCurSel _combo;
@@ -32,5 +32,5 @@ private _varName = (_padList select _selIdx) select 1;
 private _padName = _combo lbText _selIdx;
 
 call FST_fnc_removePreviewVehicle;
-[_className, _pos, _dir, format ["GUI_PadVehicle_%1", _varName]] remoteExec ["FST_fnc_serverSpawnVehicle", 2];
+[_className, _posASL, _dir, format ["GUI_PadVehicle_%1", _varName]] remoteExec ["FST_fnc_serverSpawnVehicle", 2];
 [_statusLbl, format ["> DEPLOYED: %1 ON %2.", _displayName, _padName], [0.20, 0.90, 0.30, 1.0]] call FST_fnc_setStatus;

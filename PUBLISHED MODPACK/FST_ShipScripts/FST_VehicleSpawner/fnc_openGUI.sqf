@@ -1,15 +1,48 @@
 /*
     FST_fnc_openGUI
     Opens the Aircraft Spawn GUI dialog, initializing the vehicle/pad data on first use.
-    Call with: call FST_fnc_openGUI;
+    Call with: call FST_fnc_openGUI;            (selects the pad closest to the player)
+          or:  [_pad] call FST_fnc_openGUI;     (selects that pad, used by Zeus consoles)
+
+    The pad list is rebuilt on every open: the mission's named pads (GUI_PadList)
+    plus every Zeus-placed ship pad (FST_ShipPad_pads). When opened from a Zeus
+    console, mission pads that aren't placed are left out of the list.
 */
+private _preferredPad = objNull;
+if (!isNil "_this" && { _this isEqualType [] } && { count _this > 0 } && { (_this select 0) isEqualType objNull }) then {
+    _preferredPad = _this select 0;
+};
+private _fromZeusPad = !isNull _preferredPad && { !isNil { _preferredPad getVariable "FST_ShipPad_id" } };
+
 if (isNil {missionNamespace getVariable "GUI_PadList"}) then {
     call FST_fnc_initVehicleData;
 };
 
-private _padList      = missionNamespace getVariable ["GUI_PadList", []];
+private _staticList   = missionNamespace getVariable ["GUI_PadList", []];
 private _categoryList = missionNamespace getVariable ["GUI_CategoryList", []];
-private _padCache     = missionNamespace getVariable ["GUI_PadCache", []];
+
+private _padList  = [];
+private _padCache = [];
+private _logics   = nil;
+{
+    _x params ["_label", "_varName"];
+    private _obj = missionNamespace getVariable [_varName, objNull];
+    if (isNull _obj) then {
+        if (isNil "_logics") then { _logics = allMissionObjects "Logic"; };
+        { if (vehicleVarName _x == _varName) exitWith { _obj = _x; }; } forEach _logics;
+    };
+    if (!_fromZeusPad || { !isNull _obj }) then {
+        _padList  pushBack [_label, _varName];
+        _padCache pushBack _obj;
+    };
+} forEach _staticList;
+
+{
+    if (!isNull _x) then {
+        _padList  pushBack [_x getVariable ["FST_ShipPad_name", "Ship Pad"], _x getVariable ["FST_ShipPad_id", ""]];
+        _padCache pushBack _x;
+    };
+} forEach (missionNamespace getVariable ["FST_ShipPad_pads", []]);
 
 createDialog "AircraftSpawnGUI";
 uiSleep 0.1;
@@ -35,19 +68,22 @@ uiNamespace setVariable ["GUI_PadCache", _padCache];
     _catCombo lbSetValue [_forEachIndex, _forEachIndex];
 } forEach _categoryList;
 
-private _playerPos  = getPosATL player;
-private _closestIdx = 0;
-private _closestDst = 1e10;
-{
-    if (!isNull _x) then {
-        private _dst = _playerPos distance2D (getPosATL _x);
-        if (_dst < _closestDst) then {
-            _closestDst = _dst;
-            _closestIdx = _forEachIndex;
+private _selIdx = if (isNull _preferredPad) then { -1 } else { _padCache find _preferredPad };
+if (_selIdx < 0) then {
+    private _playerPos  = getPosATL player;
+    private _closestDst = 1e10;
+    _selIdx = 0;
+    {
+        if (!isNull _x) then {
+            private _dst = _playerPos distance2D (getPosATL _x);
+            if (_dst < _closestDst) then {
+                _closestDst = _dst;
+                _selIdx = _forEachIndex;
+            };
         };
-    };
-} forEach _padCache;
-_padCombo lbSetCurSel _closestIdx;
+    } forEach _padCache;
+};
+_padCombo lbSetCurSel _selIdx;
 _catCombo  lbSetCurSel 0;
 
 call FST_fnc_populateVehicleList;
