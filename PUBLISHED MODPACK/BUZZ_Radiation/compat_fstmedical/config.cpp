@@ -2,7 +2,7 @@
 class CfgPatches {
     class BUZZ_Radiation_Compat_FSTMedical {
         name = "BUZZ_Radiation FST Medical";
-        author = "Connor";
+        author = "Bees";
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.14;

@@ -18,7 +18,7 @@ class CfgVehicles {
     class BUZZ_Radiation_ModuleZone: Module_F {
         scope = 2;
         displayName = "Radiation Zone";
-        author = "Connor";
+        author = "Bees";
         icon = "\a3\ui_f\data\igui\cfg\simpletasks\types\danger_ca.paa";
         portrait = "\a3\ui_f\data\igui\cfg\simpletasks\types\danger_ca.paa";
         category = "BUZZ_Radiation_Modules";

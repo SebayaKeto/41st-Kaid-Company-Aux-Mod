@@ -1,7 +1,7 @@
 class CfgPatches {
     class BUZZ_Radiation_main {
         name = "BUZZ_Radiation";
-        author = "Connor";
+        author = "Bees";
         units[] = {"BUZZ_Radiation_ModuleZone", "BUZZ_Radiation_ModuleSafeZone", "BUZZ_Radiation_ModuleDeconZone"};
         weapons[] = {"BUZZ_Radiation_Iodine", "BUZZ_Radiation_Monitor", "BUZZ_Radiation_FlushIV"};
         requiredVersion = 2.14;

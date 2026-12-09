@@ -23,6 +23,12 @@
 ] call CBA_fnc_addSetting;
 
 [
+    "BUZZ_ZeusVision_hazards", "CHECKBOX",
+    ["Show hazard timers", "Add a line per BUZZ hazard (e.g. Cold) with the player's level and the time until 100% at their current rate."],
+    "BUZZ Zeus Vision", true, 0
+] call CBA_fnc_addSetting;
+
+[
     "BUZZ_ZeusVision_debug", "CHECKBOX",
     ["Debug: show my ammo counts", "Print your own [loaded, spare] counts, full amount and colour state (0 Green, 1 Yellow, 2 Red, 3 Black) to system chat whenever they change."],
     "BUZZ Zeus Vision", false, 0

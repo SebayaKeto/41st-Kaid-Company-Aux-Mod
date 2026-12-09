@@ -60,7 +60,7 @@ if (isServer) then {
         params ["_obj", "_tier", "_radius"];
         if (isNull _obj) exitWith {};
         {_x addCuratorEditableObjects [[_obj], false]} forEach allCurators;
-        private _jip = ["BUZZ_Radiation_zeusZoneAdd", [_obj, _tier, _radius]] call CBA_fnc_globalEventJIP;
+        private _jip = ["BUZZ_Radiation_zeusZoneAdd", [_obj, _tier, _radius], "BUZZ_Radiation_zone_" + netId _obj] call CBA_fnc_globalEventJIP;
         [_jip, _obj] call CBA_fnc_removeGlobalEventJIP;
     }] call CBA_fnc_addEventHandler;
 };

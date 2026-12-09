@@ -77,6 +77,25 @@ private _cache = [];
             };
         };
 
+        // Hazard timers
+        if (BUZZ_ZeusVision_hazards && { !isNil "BUZZ_Hazards_order" } && { !isNil "BUZZ_Hazards_fnc_timeToFull" }) then {
+            {
+                private _def = BUZZ_Hazards_registry get _x;
+                if !([_def, "meter", true] call BUZZ_Hazards_fnc_val) then { continue };
+                (_unit getVariable [(_def get "prefix") + "_trend", [0, 0, 0]]) params ["_dose", "_rate", "_t"];
+                private _doseNow = 0 max (_dose + _rate * (CBA_missionTime - _t)) min 100;
+                if (_doseNow < 1 && { _rate <= 0 }) then { continue };
+                private _secs = [_unit, _x] call BUZZ_Hazards_fnc_timeToFull;
+                private _state = switch (true) do {
+                    case (_secs >= 0 && { _secs < 120 }): { 2 };
+                    case (_secs >= 0 && { _secs < 300 }): { 1 };
+                    case (_secs < 0 && { _rate == 0 } && { _doseNow >= 75 }): { 1 };
+                    default { 0 };
+                };
+                _lines pushBack [format ["%1 %2%3 - %4", _def get "name", round _doseNow, "%", [_unit, _x] call BUZZ_Hazards_fnc_formatTimeToFull], _colours select _state];
+            } forEach BUZZ_Hazards_order;
+        };
+
         _cache pushBack [_unit, _lines];
     };
 } forEach BUZZ_zv_tracked;

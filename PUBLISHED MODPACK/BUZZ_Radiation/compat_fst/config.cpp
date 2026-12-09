@@ -2,7 +2,7 @@
 class CfgPatches {
     class BUZZ_Radiation_Compat_FST {
         name = "BUZZ_Radiation FST Vehicle Panels";
-        author = "Connor";
+        author = "Bees";
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.14;

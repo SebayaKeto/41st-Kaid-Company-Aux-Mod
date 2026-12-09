@@ -1,0 +1,47 @@
+class CfgFunctions {
+    class BUZZ_Hazards {
+        tag = "BUZZ_Hazards";
+        class Core {
+            class aceScan { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_aceScan.sqf"; };
+            class aceTreatment { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_aceTreatment.sqf"; };
+            class addZone { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_addZone.sqf"; };
+            class def { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_def.sqf"; };
+            class describeDose { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_describeDose.sqf"; };
+            class effects { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_effects.sqf"; };
+            class gearLevel { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_gearLevel.sqf"; };
+            class getDose { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_getDose.sqf"; };
+            class getExposure { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_getExposure.sqf"; };
+            class hasDevice { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_hasDevice.sqf"; };
+            class hasItem { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_hasItem.sqf"; };
+            class isOn { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_isOn.sqf"; };
+            class kill { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_kill.sqf"; };
+            class medicalMenuEntry { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_medicalMenuEntry.sqf"; };
+            class moduleZone { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_moduleZone.sqf"; };
+            class monitorColours { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_monitorColours.sqf"; };
+            class monitorOnLoad { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_monitorOnLoad.sqf"; };
+            class pakAllowed { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_pakAllowed.sqf"; };
+            class parseList { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_parseList.sqf"; };
+            class parseTier { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_parseTier.sqf"; };
+            class playerHasDevice { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_playerHasDevice.sqf"; };
+            class register { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_register.sqf"; };
+            class removeZone { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_removeZone.sqf"; };
+            class resetUnit { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_resetUnit.sqf"; };
+            class resolve { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_resolve.sqf"; };
+            class sampleTier { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_sampleTier.sqf"; };
+            class scan { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_scan.sqf"; };
+            class setDose { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_setDose.sqf"; };
+            class setZoneActive { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_setZoneActive.sqf"; };
+            class setZoneTier { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_setZoneTier.sqf"; };
+            class standardHazard { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_standardHazard.sqf"; };
+            class tick { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_tick.sqf"; };
+            class treat { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_treat.sqf"; };
+            class updateMonitor { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_updateMonitor.sqf"; };
+            class updatePlayer { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_updatePlayer.sqf"; };
+            class updateRadar { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_updateRadar.sqf"; };
+            class updateUnit { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_updateUnit.sqf"; };
+            class val { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_val.sqf"; };
+            class zeusTools { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_zeusTools.sqf"; };
+            class zeusZone { file = "\BUZZ_Hazards\functions\BUZZ_Hazards_fnc_zeusZone.sqf"; };
+        };
+    };
+};
