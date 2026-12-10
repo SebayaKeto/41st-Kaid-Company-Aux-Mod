@@ -231,6 +231,7 @@ class CfgMusic
 		"FST_FelizNavidad",
 		"FST_YoureAMeanOneMrGrinch",
 		"FST_LastChristmas",
+		"FST_AllIWantForChristmas",
 		"FST_Jorge",
 		"FST_Jorge2",
 		"FST_Jorge3",
@@ -2471,6 +2472,18 @@ class CfgMusic
 			1
 		};
 		duration="264";
+	};
+	class FST_AllIWantForChristmas
+	{
+		name="Mariah Carey - All I Want for Christmas";
+		musicClass="FST_Christmas";
+		sound[]=
+		{
+			"41st_Music\ChristmasTracks\MariahCarey-AllIWantForChristmas.ogg",
+			1,
+			1
+		};
+		duration="243";
 	};
 	
 	//Kpop Demon Hunters
