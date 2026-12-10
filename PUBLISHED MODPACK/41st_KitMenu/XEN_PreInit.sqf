@@ -3213,6 +3213,9 @@ FST_fnc_loadKitFile = {
         case "radiation": {
             "\41st_KitMenu\kits\Radiation_Kits.sqf"
         };
+        case "whiteout": {
+            "\41st_KitMenu\kits\Whiteout_Kits.sqf"
+        };
         default {
             "\41st_KitMenu\kits\Current_Kits.sqf"
         };

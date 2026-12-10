@@ -39,7 +39,8 @@ class CfgPatches
 			"FST_Module_SpawnKitLocker_Current",
 			"FST_Module_SpawnKitLocker_Snow",
 			"FST_Module_SpawnKitLocker_P1",
-			"FST_Module_SpawnKitLocker_Radiation"
+			"FST_Module_SpawnKitLocker_Radiation",
+			"FST_Module_SpawnKitLocker_Whiteout"
 		};
 
 		weapons[] = {};
@@ -718,6 +719,15 @@ class CfgVehicles
 		scopeCurator = 2;
 		displayName = "Spawn Radiation Kit Locker";
 		FST_KitSet = "radiation";
+	};
+
+	// Whiteout locker
+	class FST_Module_SpawnKitLocker_Whiteout: FST_Module_SpawnKitLocker_Base
+	{
+		scope = 2;
+		scopeCurator = 2;
+		displayName = "Spawn Whiteout Locker Kit";
+		FST_KitSet = "whiteout";
 	};
 };
 class Extended_PreInit_EventHandlers
