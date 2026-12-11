@@ -69,50 +69,6 @@ if (hasInterface && player isEqualTo _rider) then {
     _jumpInd enableSimulation false;
     uiNamespace setVariable ["BUZZ_jumpInd", _jumpInd];
 
-    private _jumpDnEH = (findDisplay 46) displayAddEventHandler ["KeyDown", {
-        params ["_d", "_k"];
-        if (_k != 47) exitWith { false };
-        private _a = uiNamespace getVariable ["BUZZ_jumpAtrt", objNull];
-        if (isNull _a) exitWith { false };
-        if (time >= (_a getVariable ["BUZZ_jumpCooldown", 0])) then {
-            uiNamespace setVariable ["BUZZ_jumpAiming", true];
-        };
-        true
-    }];
-
-    private _jumpUpEH = (findDisplay 46) displayAddEventHandler ["KeyUp", {
-        params ["_d", "_k"];
-        if (_k != 47) exitWith { false };
-        if (!(uiNamespace getVariable ["BUZZ_jumpAiming", false])) exitWith { false };
-        uiNamespace setVariable ["BUZZ_jumpAiming", false];
-        private _ind = uiNamespace getVariable ["BUZZ_jumpInd", objNull];
-        if (!isNull _ind) then { _ind setPosASL [0, 0, -1000]; };
-        private _a = uiNamespace getVariable ["BUZZ_jumpAtrt", objNull];
-        if (isNull _a) exitWith { false };
-        if (time < (_a getVariable ["BUZZ_jumpCooldown", 0])) exitWith { false };
-
-        private _camPos = positionCameraToWorld [0, 0, 0];
-        private _camFwd = positionCameraToWorld [0, 0, 1];
-        private _dir    = _camFwd vectorDiff _camPos;
-
-        private _pitch = asin (_dir select 2);
-        if (_pitch < 15) then {
-            private _hMag = sqrt ((_dir select 0)^2 + (_dir select 1)^2);
-            if (_hMag > 0.001) then {
-                private _sc = cos 15 / _hMag;
-                _dir = [(_dir select 0) * _sc, (_dir select 1) * _sc, sin 15];
-            } else {
-                _dir = [0, 0, 1];
-            };
-        };
-
-        private _vel = [(_dir select 0) * 28, (_dir select 1) * 28, (_dir select 2) * 18];
-        _a setVelocity _vel;
-        [_a, _vel] remoteExec ["setVelocity", 2];
-        _a setVariable ["BUZZ_jumpCooldown", time + 15, true];
-        false
-    }];
-
     private _jumpDrawEH = addMissionEventHandler ["Draw3D", {
         if (!(uiNamespace getVariable ["BUZZ_jumpAiming", false])) exitWith {};
         private _a = uiNamespace getVariable ["BUZZ_jumpAtrt", objNull];
@@ -156,11 +112,7 @@ if (hasInterface && player isEqualTo _rider) then {
         };
     }];
 
-    _atrt setVariable ["BUZZ_jumpDnEH",   _jumpDnEH];
-    _atrt setVariable ["BUZZ_jumpUpEH",   _jumpUpEH];
     _atrt setVariable ["BUZZ_jumpDrawEH", _jumpDrawEH];
-
-    // ── Force eject (Ctrl+ESC) ───────────────────────────────────────────
 };
 
 // Auto-eject

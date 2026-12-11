@@ -23,17 +23,24 @@ if (hasInterface) then {
         if (_cond != "" && {!(_caller call compile _cond)}) exitWith { false };
         private _script = _p select 1;
         if (_script isEqualType "") then {
-            [_target, _caller, _id, _p select 2] execVM _script;
-        } else {
-            [_target, _caller, _id, _p select 2] spawn _script;
+            _script = if ((toLower _script) find ".sqf" == (count _script) - 4) then {
+                compile preprocessFileLineNumbers _script
+            } else {
+                _script = trim _script;
+                if (_script select [0, 1] == "{" && {_script select [count _script - 1] == "}"}) then {
+                    _script = _script select [1, count _script - 2];
+                };
+                compile _script
+            };
         };
+        [_target, _caller, _id, _p select 2] spawn _script;
         true
     };
 
     [
         ["41st Aux Addon", "AT-RT"], "BUZZ_atrt_keySaddle",
         ["Saddle up", "Mount the closest AT-RT."],
-        { [[4] call BUZZ_atrt_keyNearest, player, "Saddle Up"] call BUZZ_atrt_keyRun },
+        { [[5] call BUZZ_atrt_keyNearest, player, "Saddle Up"] call BUZZ_atrt_keyRun },
         {}
     ] call CBA_fnc_addKeybind;
 
