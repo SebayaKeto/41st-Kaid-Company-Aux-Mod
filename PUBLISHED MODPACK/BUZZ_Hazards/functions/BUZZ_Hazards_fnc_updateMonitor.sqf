@@ -39,7 +39,22 @@ private _fieldInfo = switch (true) do {
     default {_mon getOrDefault ["none", ["NOMINAL", "text", 0.002]]};
 };
 
+// Row labels
+private _labels = [
+    [1001, "title", toUpper (_def get "name")],
+    [1011, "fieldLabel", "FIELD"],
+    [1013, "doseLabel", "DOSE"],
+    [1016, "gearLabel", "SUIT"],
+    [1017, "treatmentLabel", ""]
+];
+
 {
+    private _display = _x;
+    {
+        _x params ["_idc", "_key", "_default"];
+        (_display displayCtrl _idc) ctrlSetText (_mon getOrDefault [_key, _default]);
+    } forEach _labels;
+
     private _field = _x displayCtrl 1002;
     private _doseValue = _x displayCtrl 1004;
     private _bar = _x displayCtrl 1005;

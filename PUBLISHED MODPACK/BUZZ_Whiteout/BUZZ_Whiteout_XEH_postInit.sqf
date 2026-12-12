@@ -169,3 +169,114 @@ if (isServer) then {
         };
     }] call CBA_fnc_addEventHandler;
 };
+
+// Engine freeze cues
+["BUZZ_Whiteout_engineCue", {
+    params ["_veh", "_type"];
+    if (!hasInterface || {isNull _veh}) exitWith {};
+    if (objectParent player == _veh) exitWith {
+        if (_type == 0) then {playSound "BUZZ_Whiteout_engine_int"};
+        ([["ENGINE ICING", "#9fe3ff"], ["ENGINE FROZEN", "#ff6633"], ["ENGINE THAWED", "#ffffff"]] select _type) params ["_text", "_col"];
+        "BUZZ_Whiteout_engineLayer" cutText [format ["<t size='1.6' color='%1' align='center' shadow='2' font='PuristaBold'>%2</t>", _col, _text], "PLAIN DOWN", 0.25, true, true];
+    };
+    if (_type == 0 && {player distance _veh < 300}) then {["BUZZ_Hazards_say3D", [_veh, "BUZZ_Whiteout_engine_ext", 300]] call CBA_fnc_localEvent};
+}] call CBA_fnc_addEventHandler;
+
+// Hold frozen engines off
+BUZZ_WO_frozenEngines = [];
+[{
+    if (BUZZ_WO_frozenEngines isEqualTo []) exitWith {};
+    BUZZ_WO_frozenEngines = BUZZ_WO_frozenEngines select {
+        private _mine = alive _x && {local _x};
+        private _hold = _mine && {CBA_missionTime < (_x getVariable ["BUZZ_Whiteout_engineUntil", -1])};
+        if (_hold) then {
+            if (isEngineOn _x) then {_x engineOn false};
+        } else {
+            if (_mine && {alive driver _x} && {fuel _x > 0}) then {
+                _x engineOn true;
+                ["BUZZ_Whiteout_engineCue", [_x, 2]] call CBA_fnc_globalEvent;
+            };
+        };
+        _hold
+    };
+}, 0] call CBA_fnc_addPerFrameHandler;
+
+// Engine freezing
+[{
+    if !(missionNamespace getVariable ["BUZZ_Whiteout_engineOn", true]) exitWith {};
+    private _V = {params ["_name", "_default"]; missionNamespace getVariable ["BUZZ_Whiteout_engine" + _name, _default]};
+    private _range = {
+        params ["_low", "_high"];
+        _low + random ((_high - _low) max 0)
+    };
+
+    // Active zones
+    private _freezing = [];
+    private _shelters = [];
+    {
+        _x params ["_id", "_p", "_minTier"];
+        if ([_id] call BUZZ_Hazards_fnc_isOn) then {
+            {
+                private _tier = _x getVariable [_p + "_tier", 0];
+                private _areas = _x getVariable [_p + "_areas", []];
+                if (_tier < 0) then {_shelters append _areas};
+                if (_tier >= _minTier) then {_freezing pushBack [_areas, ((getPosASL _x) select 2) max 0]};
+            } forEach ((missionNamespace getVariable [_p + "_activeZones", []]) select {!isNull _x});
+        };
+    } forEach [["cold", "BUZZ_Whiteout", 2], ["blizzard", "BUZZ_Blizzard", 0]];
+
+    private _now = CBA_missionTime;
+    private _height = ["Height", 1000] call _V;
+    private _warn = ["Warn", 3] call _V;
+    private _ai = ["AI", false] call _V;
+    {
+        private _veh = _x;
+
+        // Still frozen
+        if (_now < (_veh getVariable ["BUZZ_Whiteout_engineUntil", -1])) then {BUZZ_WO_frozenEngines pushBackUnique _veh; continue};
+
+        // In a freezing zone
+        private _alt = (getPosASL _veh) select 2;
+        private _in = _freezing findIf {
+            _x params ["_areas", "_base"];
+            (_height <= 0 || {_alt <= _base + _height}) && {(_areas findIf {_veh inArea _x}) > -1}
+        } > -1 && {(_shelters findIf {_veh inArea _x}) == -1};
+        if (!_in) then {
+            _veh setVariable ["BUZZ_WO_engineNext", nil];
+            _veh setVariable ["BUZZ_WO_engineWarned", nil];
+            continue;
+        };
+        if (!isEngineOn _veh) then {continue};
+        private _crew = [driver _veh, currentPilot _veh] select {alive _x};
+        if (_crew isEqualTo [] || {!_ai && {(_crew findIf {isPlayer _x}) == -1}}) then {continue};
+
+        // Next freeze
+        private _next = _veh getVariable "BUZZ_WO_engineNext";
+        if (isNil "_next") then {
+            _next = _now + ([["GapMin", 30] call _V, ["GapMax", 60] call _V] call _range);
+            _veh setVariable ["BUZZ_WO_engineNext", _next];
+        };
+
+        // Warning
+        if (_warn > 0 && {!(_veh getVariable ["BUZZ_WO_engineWarned", false])} && {_next - _now <= _warn}) then {
+            _next = _now + _warn;
+            _veh setVariable ["BUZZ_WO_engineNext", _next];
+            _veh setVariable ["BUZZ_WO_engineWarned", true];
+            ["BUZZ_Whiteout_engineCue", [_veh, 0]] call CBA_fnc_globalEvent;
+        };
+        if (_now < _next) then {continue};
+
+        // Freeze
+        private _until = _now + ([["Min", 3] call _V, ["Max", 10] call _V] call _range);
+        _veh setVariable ["BUZZ_Whiteout_engineUntil", _until, true];
+        _veh setVariable ["BUZZ_WO_engineNext", _until + ([["GapMin", 30] call _V, ["GapMax", 60] call _V] call _range)];
+        _veh setVariable ["BUZZ_WO_engineWarned", nil];
+        _veh engineOn false;
+        BUZZ_WO_frozenEngines pushBackUnique _veh;
+        ["BUZZ_Whiteout_engineCue", [_veh, 1]] call CBA_fnc_globalEvent;
+    } forEach (vehicles select {
+        local _x && {alive _x}
+        && {_x isKindOf "Air" || {_x isKindOf "LandVehicle"}}
+        && {!(_x isKindOf "StaticWeapon")} && {!(_x isKindOf "ParachuteBase")}
+    });
+}, 1] call CBA_fnc_addPerFrameHandler;

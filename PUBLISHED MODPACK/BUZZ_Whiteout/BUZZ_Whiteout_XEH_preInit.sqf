@@ -268,6 +268,16 @@ _s = "5. Visuals (your own settings)";
 ["BUZZ_Whiteout_snow", "CHECKBOX", "Falling snow", "Light snow in Freezing zones, more in Whiteout zones, a lot in a Blizzard.", _c, _s, true, 0] call _add;
 ["BUZZ_Whiteout_shake", "CHECKBOX", "Shivering camera shake", "Your view trembles from the 'Reload slower' threshold up.", _c, _s, false, 0] call _add;
 
+_s = "6. Engine freezing";
+["BUZZ_Whiteout_engineOn", "CHECKBOX", "Engines freeze", "Aircraft and ground vehicle engines cut out now and then in Whiteout cold zones and blizzards. Sheltered Areas and Calm Areas protect vehicles.", _c, _s, true] call _add;
+["BUZZ_Whiteout_engineMin", "SLIDER", "Freeze: shortest (s)", "Each freeze lasts a random time between the shortest and longest.", _c, _s, [1, 60, 3, 0]] call _add;
+["BUZZ_Whiteout_engineMax", "SLIDER", "Freeze: longest (s)", "", _c, _s, [1, 60, 10, 0]] call _add;
+["BUZZ_Whiteout_engineGapMin", "SLIDER", "Gap between freezes: shortest (s)", "The engine runs for a random time between the shortest and longest before it freezes again.", _c, _s, [5, 600, 30, 0]] call _add;
+["BUZZ_Whiteout_engineGapMax", "SLIDER", "Gap between freezes: longest (s)", "", _c, _s, [5, 600, 60, 0]] call _add;
+["BUZZ_Whiteout_engineHeight", "SLIDER", "Height above the zone (m)", "Engines only freeze up to this height above where the zone was placed. 0 = no limit.", _c, _s, [0, 5000, 1000, 0]] call _add;
+["BUZZ_Whiteout_engineWarn", "SLIDER", "Warning before a freeze (s)", "The engine sputters and the crew see 'ENGINE ICING' this long before it cuts out. 0 = no warning.", _c, _s, [0, 10, 3, 0]] call _add;
+["BUZZ_Whiteout_engineAI", "CHECKBOX", "AI vehicles freeze too", "Off: only vehicles with a player at the controls. AI pilots will often crash.", _c, _s, false] call _add;
+
 // BLIZZARD
 private _b = "BUZZ_Whiteout - Blizzard";
 _s = "1. Blizzard";

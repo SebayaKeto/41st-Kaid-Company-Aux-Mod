@@ -105,6 +105,15 @@ class CfgSounds {
         name = "Cold cough 3";
         sound[] = {"\BUZZ_Whiteout\sounds\BUZZ_Whiteout_cough_2.ogg", db+20, 1};
     };
+    // Engine sputter
+    class BUZZ_Whiteout_engine_int: BUZZ_Whiteout_sensor_0 {
+        name = "Engine icing (inside)";
+        sound[] = {"A3\Sounds_F\vehicles\air\noises\heli_damage_transmission_int_1.wss", db+5, 1};
+    };
+    class BUZZ_Whiteout_engine_ext: BUZZ_Whiteout_sensor_0 {
+        name = "Engine icing (outside)";
+        sound[] = {"A3\Sounds_F\vehicles\air\noises\heli_damage_transmission_ext_1.wss", db+10, 1};
+    };
 };
 
 // Vehicle side panel
@@ -540,9 +549,9 @@ class RscTitles {
 class RscCustomInfoBUZZ_Hazards_MonitorBase;
 class RscCustomInfoBUZZ_Whiteout_MonitorLeft: RscCustomInfoBUZZ_Hazards_MonitorBase {
     idd = 31521;
-    onLoad = "[_this select 0, 'cold'] call BUZZ_Hazards_fnc_monitorOnLoad";
+    onLoad = "private _list = uiNamespace getVariable ['BUZZ_Hazards_monitorDisplays', []]; _list pushBackUnique [_this select 0, 'cold']; uiNamespace setVariable ['BUZZ_Hazards_monitorDisplays', _list]; [_this select 0, 'cold'] call BUZZ_Hazards_fnc_monitorOnLoad";
 };
 class RscCustomInfoBUZZ_Whiteout_MonitorRight: RscCustomInfoBUZZ_Hazards_MonitorBase {
     idd = 31522;
-    onLoad = "[_this select 0, 'cold'] call BUZZ_Hazards_fnc_monitorOnLoad";
+    onLoad = "private _list = uiNamespace getVariable ['BUZZ_Hazards_monitorDisplays', []]; _list pushBackUnique [_this select 0, 'cold']; uiNamespace setVariable ['BUZZ_Hazards_monitorDisplays', _list]; [_this select 0, 'cold'] call BUZZ_Hazards_fnc_monitorOnLoad";
 };
