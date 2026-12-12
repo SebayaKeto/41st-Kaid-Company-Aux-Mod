@@ -19,6 +19,7 @@ private _bliz = _alive && {!_zeus} && {player getVariable ["BUZZ_Blizzard_in", f
 
 // Blizzard fade in and out
 private _k = 1;
+private _fogZone = objNull;
 if (_bliz) then {
     private _best = 0;
     {
@@ -27,6 +28,7 @@ if (_bliz) then {
             private _f = (((CBA_missionTime - (_zone getVariable ["BUZZ_Blizzard_startAt", -1e6])) / 30) max 0) min 1;
             private _end = _zone getVariable "BUZZ_Blizzard_endAt";
             if (!isNil "_end") then {_f = _f min ((((_end - CBA_missionTime) / 30) max 0) min 1)};
+            if (isNull _fogZone || {_f > _best}) then {_fogZone = _zone};
             _best = _best max _f;
         };
     } forEach (missionNamespace getVariable ["BUZZ_Blizzard_activeZones", []]);
@@ -90,7 +92,11 @@ if (missionNamespace getVariable ["BUZZ_Blizzard_srvFog", false]) then {
     BUZZ_WO_fogRestoreUntil = -1;
 } else {
 if (_bliz && {!_yield}) then {
-    if (isNil "_orig") then {BUZZ_WO_fogOrig = fogParams; BUZZ_WO_fogLast = nil};
+    if (isNil "_orig") then {
+        BUZZ_WO_fogOrig = fogParams;
+        BUZZ_WO_fogLast = nil;
+        if (isServer && {isNil "BUZZ_WO_stormFog"}) then {BUZZ_WO_stormFog = fogParams};
+    };
 
     // Zeus weather change
     private _last = missionNamespace getVariable "BUZZ_WO_fogLast";
@@ -103,7 +109,12 @@ if (_bliz && {!_yield}) then {
     BUZZ_WO_fogRestoreUntil = -1;
     private _density = ["BUZZ_Blizzard_fog", 0.92] call _V;
     _density = (BUZZ_WO_fogOrig select 0) + _k * ((_density - (BUZZ_WO_fogOrig select 0)) max 0);
-    if (abs (fog - _density) > ([0.05, 0.01] select (_k < 1))) then {0 setFog [_density, 0, 0]; BUZZ_WO_fogLast = _density} else {BUZZ_WO_fogLast = fog};
+    private _layer = if (isNull _fogZone) then {[_density, 0, 0]} else {[_fogZone, _density] call BUZZ_WO_fnc_fogLayer};
+    if (
+        abs (fog - _density) > ([0.05, 0.01] select (_k < 1))
+        || {abs ((fogParams select 1) - (_layer select 1)) > 0.002}
+        || {abs ((fogParams select 2) - (_layer select 2)) > 5}
+    ) then {0 setFog _layer; BUZZ_WO_fogLast = _density} else {BUZZ_WO_fogLast = fog};
 } else {
     if (_yield) exitWith {BUZZ_WO_fogOrig = nil; BUZZ_WO_fogLast = nil};
     if (!isNil "_orig") then {

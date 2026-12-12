@@ -7,8 +7,9 @@ BUZZ_Radiation_lastTick = _now;
 if (_dt <= 0 || {_dt > 5}) exitWith {};
 
 BUZZ_Radiation_zones = BUZZ_Radiation_zones select {!isNull _x};
+private _off = missionNamespace getVariable ["BUZZ_Hazards_off_radiation", false];
 private _active = BUZZ_Radiation_zones select {
-    (_x getVariable ["BUZZ_Radiation_active", true]) && {([_x] call (_x getVariable ["BUZZ_Radiation_condition", {true}])) isEqualTo true}
+    !_off && {_x getVariable ["BUZZ_Radiation_active", true]} && {([_x] call (_x getVariable ["BUZZ_Radiation_condition", {true}])) isEqualTo true}
 };
 
 BUZZ_Radiation_activeZones = _active;

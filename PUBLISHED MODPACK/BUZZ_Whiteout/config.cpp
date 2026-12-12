@@ -189,7 +189,7 @@ class CfgVehicles {
             class ModuleDescription: ModuleDescription {};
         };
         class ModuleDescription: ModuleDescription {
-            description = "Lowers the body temperature of everyone inside the area. Resize the area in Eden, or sync triggers to use their areas. Zeus can see, toggle and delete it.";
+            description = "Lowers the body temperature of everyone inside the area. Resize the area in Eden, or sync triggers to use their areas. Zeus can see, switch off and delete it.";
         };
     };
 
@@ -286,7 +286,7 @@ class CfgVehicles {
             class ModuleDescription: ModuleDescription {};
         };
         class ModuleDescription: ModuleDescription {
-            description = "Map-wide blizzard below the blizzard ceiling, with optional delay, duration and warning. Calm Areas stay clear. Players inside see about 50 m and move 15% slower; AI inside (or looking in) only see 10 m ahead and hear 15 m, and aim badly. BX droids 20 m / 25 m. No damage. Zeus can toggle or delete it.";
+            description = "Map-wide blizzard below the blizzard ceiling, with optional delay, duration and warning. Calm Areas stay clear. Players inside see about 50 m and move 15% slower; AI inside (or looking in) only see 10 m ahead and hear 15 m, and aim badly. BX droids 20 m / 25 m. No damage. Zeus can switch it off or delete it.";
         };
     };
     class BUZZ_Whiteout_ModuleBlizzardCalm: BUZZ_Whiteout_ModuleBlizzard {
@@ -330,7 +330,7 @@ class CfgVehicles {
             class ModuleDescription: ModuleDescription {};
         };
         class ModuleDescription: ModuleDescription {
-            description = "Ice: running or sprinting units can slip and fall over (no damage). Chances in Addon Options > BUZZ_Whiteout - Ice. Zeus can toggle or delete it.";
+            description = "Ice: running or sprinting units can slip and fall over (no damage). Chances in Addon Options > BUZZ_Whiteout - Ice. Zeus can switch it off or delete it.";
         };
     };
     class BUZZ_Whiteout_ModuleIceGritted: BUZZ_Whiteout_ModuleIce {

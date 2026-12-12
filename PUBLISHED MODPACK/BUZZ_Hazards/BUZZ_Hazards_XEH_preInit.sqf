@@ -235,7 +235,7 @@ BUZZ_Hazards_radiationOverlay = createHashMapFromArray [
         createHashMapFromArray [["name", "Lethal"], ["radarColor", [0.85, 0.1, 0.1, 1]]]
     ]],
     ["zeus", createHashMapFromArray [["deconLabel", "Decontamination"], ["safeLabel", "Safe"]]],
-    ["isOn", {missionNamespace getVariable ["BUZZ_Radiation_enabled", true]}]
+    ["isOn", {(missionNamespace getVariable ["BUZZ_Radiation_enabled", true]) && {!(missionNamespace getVariable ["BUZZ_Hazards_off_radiation", false])}}]
 ];
 
 // Zeus zone editing

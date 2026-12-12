@@ -170,7 +170,7 @@ private _opts = [
     ] call _H],
 
     ["labels", [
-        ["enabled", ["Enable cold", "Master switch for all cold zones. Zeus can also switch it off and on for one mission (BUZZ Hazards > Switch Cold Off/On)."]],
+        ["enabled", ["Enable cold", "Master switch for all cold zones. Zeus can also switch it off and on for one mission (BUZZ Hazards > Cold: OFF (kill) / Cold: ON)."]],
         ["affectAI", ["Affect AI", "When off, only players get cold."]],
         ["symptoms", ["ACE symptoms", "Optional extra ACE injuries from cold. All off by default; the cold stages are in 'BUZZ_Whiteout - Cold Effects'."]],
         ["sickThreshold", ["Hypothermic threshold (% cold)", "From this much cold a unit is Hypothermic: vehicles and batteries stop warming them, and the cold slowly keeps getting worse until they get a Thermogenic Stimulant, a campfire or a heated area."]],
@@ -278,11 +278,20 @@ _s = "6. Engine freezing";
 ["BUZZ_Whiteout_engineWarn", "SLIDER", "Warning before a freeze (s)", "The engine sputters and the crew see 'ENGINE ICING' this long before it cuts out. 0 = no warning.", _c, _s, [0, 10, 3, 0]] call _add;
 ["BUZZ_Whiteout_engineAI", "CHECKBOX", "AI vehicles freeze too", "Off: only vehicles with a player at the controls. AI pilots will often crash.", _c, _s, false] call _add;
 
+// Blizzard fog layer
+BUZZ_WO_fnc_fogLayer = compileFinal '
+    params ["_zone", "_density"];
+    private _ceiling = missionNamespace getVariable ["BUZZ_Blizzard_ceiling", 1000];
+    if (_ceiling <= 0) exitWith {[_density, 0, 0]};
+    private _base = (getTerrainHeightASL getPosASL _zone) max 0;
+    [_density, (14.7 / ((_ceiling - _base) max 100)) min 1, _base]
+';
+
 // BLIZZARD
 private _b = "BUZZ_Whiteout - Blizzard";
 _s = "1. Blizzard";
 ["BUZZ_Blizzard_enabled", "CHECKBOX", "Enable blizzards", "Master switch for Blizzard zones (Eden module or Zeus). Zeus can also switch it per mission.", _b, _s, true] call _add;
-["BUZZ_Blizzard_ceiling", "SLIDER", "Blizzard ceiling (m above sea level)", "The blizzard only reaches up to this altitude, so it sits in valleys like a fog bank and high ground stays clear. 0 = no limit.", _b, _s, [0, 5000, 1000, 0]] call _add;
+["BUZZ_Blizzard_ceiling", "SLIDER", "Blizzard ceiling (m above sea level)", "The blizzard only reaches up to this altitude, and its fog thins out with height until it is almost gone there. 0 = no limit.", _b, _s, [0, 5000, 1000, 0]] call _add;
 ["BUZZ_Blizzard_speed", "SLIDER", "Player movement speed", "Players inside a blizzard move at this speed (works with Alternative Running).", _b, _s, [0.3, 1, 0.85, 0, true]] call _add;
 ["BUZZ_Blizzard_fog", "SLIDER", "Player visibility: fog density", "Players inside a blizzard get this much fog on their own screen only (about 50 m of visibility at the default; higher = less). Restored when they leave.", _b, _s, [0, 1, 0.92, 2]] call _add;
 ["BUZZ_Blizzard_whitewash", "SLIDER", "Whiteout strength", "How much the blizzard washes a player's view out to a dim grey-blue. Lower is easier on the eyes.", _b, _s, [0, 0.9, 0.35, 0, true]] call _add;

@@ -46,6 +46,7 @@ if (!isNull _edit) then {
         private _pos = ASLToAGL _posASL;
         private _obj = if (isNull _edit) then {createVehicle ["Land_HelipadEmpty_F", _pos, [], 0, "CAN_COLLIDE"]} else {_edit};
         ["BUZZ_Hazards_zeusZoneCreated", [_obj, _id, _tier, round _radius, 60 * _delay, 60 * _duration, _mapWide]] call CBA_fnc_serverEvent;
+        if !([_id] call BUZZ_Hazards_fnc_isOn) then {"This hazard is switched OFF. Use its ON module first." call BUZZ_Hazards_fnc_zeusMsg};
         if (_sendWarn && {_warn != ""}) then {[_warn, _colour, 0, 15, 0, _pos, 0, true, 60 * _delay] call BUZZ_Hazards_fnc_warning};
     },
     {},

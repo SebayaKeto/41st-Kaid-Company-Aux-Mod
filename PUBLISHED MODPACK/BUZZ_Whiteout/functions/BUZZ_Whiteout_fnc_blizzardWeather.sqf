@@ -24,6 +24,7 @@ if (!_bliz) exitWith {
 if (!_yield) then {
     if (isNil "_orig") then {
         BUZZ_WO_windOrig = wind;
+        if (isServer && {isNil "BUZZ_WO_stormWind"}) then {BUZZ_WO_stormWind = wind};
         BUZZ_WO_windDir = random 360;
     };
     private _max = (["BUZZ_Blizzard_wind", 9] call _V) min 15;

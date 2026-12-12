@@ -38,10 +38,18 @@ if (hasInterface) then {
 // Blizzard storm and Zeus weather
 if (isServer) then {
     [{
-        private _on = (["blizzard"] call BUZZ_Hazards_fnc_isOn) && {((missionNamespace getVariable ["BUZZ_Blizzard_activeZones", []]) findIf {(_x getVariable ["BUZZ_Blizzard_tier", 0]) >= 0}) > -1};
+        private _enabled = ["blizzard"] call BUZZ_Hazards_fnc_isOn;
+        private _on = _enabled && {((missionNamespace getVariable ["BUZZ_Blizzard_activeZones", []]) findIf {(_x getVariable ["BUZZ_Blizzard_tier", 0]) >= 0}) > -1};
+        private _killed = !_on && {!_enabled || {time - (missionNamespace getVariable ["BUZZ_Blizzard_zoneKilledAt", -1e6]) < 12}};
         private _now = [overcast, rain, fog];
         private _prev = missionNamespace getVariable ["BUZZ_WO_weatherPrev", _now];
         BUZZ_WO_weatherPrev = _now;
+
+        // Weather before the storm
+        if (_on) then {
+            if (isNil "BUZZ_WO_stormFog") then {BUZZ_WO_stormFog = fogParams};
+            if (isNil "BUZZ_WO_stormWind") then {BUZZ_WO_stormWind = wind};
+        };
 
         // Map-wide blizzard fog
         private _yield = missionNamespace getVariable ["BUZZ_Blizzard_weatherYield", false];
@@ -53,7 +61,7 @@ if (isServer) then {
         private _own = missionNamespace getVariable "BUZZ_WO_srvFog";
         if (!_yield && {_wide isNotEqualTo []} && {_density > 0}) then {
             if (isNil "_own") then {
-                _own = [fogParams, [_density, 0, 0], false];
+                _own = [BUZZ_WO_stormFog, [_wide select 0, _density] call BUZZ_WO_fnc_fogLayer, false];
                 BUZZ_WO_srvFog = _own;
                 missionNamespace setVariable ["BUZZ_Blizzard_srvFog", true, true];
                 private _start = selectMin (_wide apply {_x getVariable ["BUZZ_Blizzard_startAt", CBA_missionTime]});
@@ -64,6 +72,12 @@ if (isServer) then {
                 if (_end - CBA_missionTime <= 30) exitWith {
                     if !(_own select 2) then {_own set [2, true]; ((_end - CBA_missionTime) max 1) setFog (_own select 0); BUZZ_WO_srvFogQuiet = time + 35};
                 };
+                // Storm extended while fading
+                if (_own select 2) exitWith {
+                    _own set [2, false];
+                    10 setFog (_own select 1);
+                    BUZZ_WO_srvFogNext = time + 12;
+                };
                 if (time > (missionNamespace getVariable ["BUZZ_WO_srvFogNext", 0]) && {abs (fog - _density) > 0.05}) then {
                     5 setFog (_own select 1);
                     BUZZ_WO_srvFogNext = time + 6;
@@ -71,9 +85,28 @@ if (isServer) then {
             };
         } else {
             if (!isNil "_own") then {
-                if (!_yield && {!(_own select 2)}) then {30 setFog (_own select 0); BUZZ_WO_srvFogQuiet = time + 35};
+                if (!_killed && {!_yield} && {!(_own select 2)}) then {30 setFog (_own select 0); BUZZ_WO_srvFogQuiet = time + 35};
                 BUZZ_WO_srvFog = nil;
                 missionNamespace setVariable ["BUZZ_Blizzard_srvFog", false, true];
+            };
+        };
+
+        // Weather back after the storm
+        if (_on) then {BUZZ_WO_killUntil = nil};
+        if (!_on && {_yield} && {!isNil "BUZZ_WO_stormWind"}) then {setWind [BUZZ_WO_stormWind select 0, BUZZ_WO_stormWind select 1, false]};
+        if (!_on) then {BUZZ_WO_stormWind = nil};
+        if (!_on && {!isNil "BUZZ_WO_stormFog"}) then {
+            if (_killed) then {
+                if (isNil "BUZZ_WO_killUntil") then {
+                    5 setFog BUZZ_WO_stormFog;
+                    BUZZ_WO_killUntil = time + 8;
+                    BUZZ_WO_srvFogQuiet = time + 8;
+                } else {
+                    if (time > BUZZ_WO_killUntil) then {BUZZ_WO_stormFog = nil; BUZZ_WO_killUntil = nil};
+                };
+            } else {
+                if (_yield) then {30 setFog BUZZ_WO_stormFog; BUZZ_WO_srvFogQuiet = time + 35};
+                if (time > (missionNamespace getVariable ["BUZZ_WO_srvFogQuiet", 0])) then {BUZZ_WO_stormFog = nil; BUZZ_WO_killUntil = nil};
             };
         };
 

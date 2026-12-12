@@ -100,6 +100,28 @@ if (isServer) then {
     [_def, _obj, _tier, [[getPosATL _obj, _radius, _radius, 0, false, -1], call BUZZ_Hazards_fnc_mapArea select 0] select _mapWide] call BUZZ_Hazards_fnc_addZone;
 }] call CBA_fnc_addEventHandler;
 if (isServer) then {
+    // Zone switches
+    ["BUZZ_Hazards_zoneSwitch", {
+        params ["_zone", "_on"];
+        if (isNull _zone) exitWith {};
+        private _def = [_zone getVariable ["BUZZ_Hazards_hazard", ""]] call BUZZ_Hazards_fnc_def;
+        if (count _def == 0) exitWith {
+            if (!isNil "BUZZ_Radiation_fnc_setZoneActive") then {[_zone, _on] call BUZZ_Radiation_fnc_setZoneActive};
+        };
+        private _p = _def get "prefix";
+        private _id = _def get "id";
+        if (_on) exitWith {
+            if (_zone getVariable [_p + "_active", true]) exitWith {};
+            [_zone, _id, 0, 0] call BUZZ_Hazards_fnc_scheduleZone;
+            [_zone, true, _id] call BUZZ_Hazards_fnc_setZoneActive;
+        };
+        // Cancel start and end timers
+        _zone setVariable ["BUZZ_Hazards_schedGen", (_zone getVariable ["BUZZ_Hazards_schedGen", 0]) + 1];
+        _zone setVariable [_p + "_startAt", -1, true];
+        _zone setVariable [_p + "_endAt", -1, true];
+        [_zone, false, _id] call BUZZ_Hazards_fnc_setZoneActive;
+        missionNamespace setVariable [_p + "_zoneKilledAt", time];
+    }] call CBA_fnc_addEventHandler;
     ["BUZZ_Hazards_zeusZoneCreated", {
         params ["_obj", "_id", "_tier", "_radius", ["_delay", 0], ["_duration", 0], ["_mapWide", false]];
         if (isNull _obj) exitWith {};
