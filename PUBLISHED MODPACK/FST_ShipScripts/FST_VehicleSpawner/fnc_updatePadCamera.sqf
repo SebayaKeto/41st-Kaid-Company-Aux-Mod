@@ -14,18 +14,23 @@ private _pad = _padCache select _selIdx;
 if (isNull _pad) exitWith {};
 
 private _padName = (_padList select _selIdx) select 0;
-private _padPos  = getPosASL _pad;
+// _padPos is ASL (camera is moved with setPosASL); camSetTarget / camCreate /
+// createVehicleLocal take AGL/ATL, so convert for those. Mixing them aimed the
+// camera at a point high above the pad on any terrain above sea level.
+private _padPos  = [_pad] call FST_fnc_padSpawnPos;
+private _padAGL  = ASLToAGL _padPos;
 
-private _light = "#lightpoint" createVehicleLocal [(_padPos select 0), (_padPos select 1), (_padPos select 2) + 8];
+private _light = "#lightpoint" createVehicleLocal (_padAGL vectorAdd [0, 0, 8]);
+_light setPosASL (_padPos vectorAdd [0, 0, 8]);
 _light setLightBrightness 8;
 _light setLightDaylight true;
 _light setLightColor [1.0, 1.0, 1.0];
 _light setLightAmbient [0.1, 0.1, 0.1];
 uiNamespace setVariable ["GUI_PreviewLight", _light];
 
-private _cam = "camera" camCreate _padPos;
+private _cam = "camera" camCreate (_padAGL vectorAdd [0, 0, 15]);
 _cam camSetFOV 0.7;
-_cam camSetTarget _padPos;
+_cam camSetTarget _padAGL;
 _cam cameraEffect ["INTERNAL", "BACK", "PadCamRT"];
 _cam camCommit 0;
 
@@ -35,10 +40,10 @@ uiNamespace setVariable ["GUI_PadCam", _cam];
 (_display displayCtrl 9812) ctrlSetText "FEED ACTIVE";
 (_display displayCtrl 9812) ctrlSetTextColor [0.20, 0.90, 0.30, 1.0];
 
-private _script = [_cam, _padPos] spawn {
-    params ["_cam", "_padPos"];
+private _script = [_cam, _padPos, _padAGL] spawn {
+    params ["_cam", "_padPos", "_padAGL"];
     private _angle = 0;
-    _cam camSetTarget _padPos;
+    _cam camSetTarget _padAGL;
     while {!isNull _cam && {!isNull (findDisplay 9900)}} do {
         _angle = (_angle + 0.63) % 360;
         private _x = (_padPos select 0) + (20 * sin _angle);

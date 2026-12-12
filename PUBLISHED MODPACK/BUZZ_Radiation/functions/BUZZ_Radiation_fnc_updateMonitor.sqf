@@ -39,7 +39,7 @@ private _gear = player getVariable ["BUZZ_Radiation_gear", 0];
     if (!_hasDevice) then {
         _field ctrlSetText "NO SENSOR";
         _field ctrlSetTextColor _error;
-        {_x ctrlSetText "-"; _x ctrlSetTextColor _text} forEach [_doseValue, _suit, _iodine];
+        {_x ctrlSetText "-"; _x ctrlSetTextColor _text} forEach [_doseValue, _suit];
         _bar progressSetPosition 0;
     } else {
         private _fieldInfo = switch (true) do {
@@ -67,8 +67,9 @@ private _gear = player getVariable ["BUZZ_Radiation_gear", 0];
 
         _suit ctrlSetText (["UNSEALED", "PARTIAL", "SEALED"] select _gear);
         _suit ctrlSetTextColor ([_warn, _warn, _text] select _gear);
-
-        _iodine ctrlSetText ([ "-", [_treatLeft, "MM:SS"] call BIS_fnc_secondsToString] select (_treatLeft > 0));
-        _iodine ctrlSetTextColor _text;
     };
+
+    // Iodine timer always shown
+    _iodine ctrlSetText ([ "-", [_treatLeft, "MM:SS"] call BIS_fnc_secondsToString] select (_treatLeft > 0));
+    _iodine ctrlSetTextColor _text;
 } forEach _displays;

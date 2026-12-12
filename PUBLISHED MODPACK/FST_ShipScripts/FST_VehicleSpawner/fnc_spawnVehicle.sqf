@@ -32,5 +32,8 @@ private _varName = (_padList select _selIdx) select 1;
 private _padName = _combo lbText _selIdx;
 
 call FST_fnc_removePreviewVehicle;
-[_className, _posASL, _dir, format ["GUI_PadVehicle_%1", _varName]] remoteExec ["FST_fnc_serverSpawnVehicle", 2];
-[_statusLbl, format ["> DEPLOYED: %1 ON %2.", _displayName, _padName], [0.20, 0.90, 0.30, 1.0]] call FST_fnc_setStatus;
+// CBA server event, not remoteExec: client->server remoteExec is filtered by the
+// mission's CfgRemoteExec / BattlEye remoteexec.txt on dedicated servers, which
+// silently dropped the spawn request. The server confirms via "FST_VS_status".
+["FST_VS_spawn", [_className, _posASL, _dir, format ["GUI_PadVehicle_%1", _varName], clientOwner, _displayName, _padName]] call CBA_fnc_serverEvent;
+[_statusLbl, format ["> DEPLOYING: %1 TO %2...", _displayName, _padName], [0.95, 0.80, 0.15, 1.0]] call FST_fnc_setStatus;

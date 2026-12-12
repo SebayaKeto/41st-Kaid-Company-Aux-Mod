@@ -24,7 +24,22 @@
 // ACE full heal
 ["ace_medical_treatment_fullHealLocalMod", {
     params ["_unit"];
+    _unit setVariable ["BUZZ_Radiation_healTimer", [CBA_missionTime, _unit getVariable ["BUZZ_Radiation_treatedUntil", -1]]];
     [_unit, 0] call BUZZ_Radiation_fnc_setDose;
+}] call CBA_fnc_addEventHandler;
+
+// Medical items keep iodine
+["ace_treatmentSucceded", {
+    params ["", "_patient", "", "_class"];
+    private _heals = ([configFile >> "ace_medical_treatment_actions" >> _class, true] call BIS_fnc_returnParents) + [_class];
+    if ("PersonalAidKit" in _heals) then {["BUZZ_Radiation_keepTimer", [_patient], _patient] call CBA_fnc_targetEvent};
+}] call CBA_fnc_addEventHandler;
+["BUZZ_Radiation_keepTimer", {
+    params ["_unit"];
+    (_unit getVariable ["BUZZ_Radiation_healTimer", [-1e6, -1]]) params ["_at", "_until"];
+    _unit setVariable ["BUZZ_Radiation_healTimer", nil];
+    if (!alive _unit || {CBA_missionTime - _at > 5} || {_until <= CBA_missionTime}) exitWith {};
+    _unit setVariable ["BUZZ_Radiation_treatedUntil", _until, true];
 }] call CBA_fnc_addEventHandler;
 
 // Radiation Monitor direction ring

@@ -10,10 +10,40 @@
 // ACE full heal
 ["ace_medical_treatment_fullHealLocalMod", {
     params ["_unit"];
+
+    // Remember running timers
+    private _timers = [];
+    {
+        {
+            if ((_x getOrDefault ["type", ""]) == "timed") then {
+                private _until = _unit getVariable [_x get "var", -1];
+                if (_until > CBA_missionTime) then {_timers pushBack [_x get "var", _until]};
+            };
+            if ((_x getOrDefault ["type", ""]) == "flush") then {
+                private _flush = _unit getVariable [_x get "var", []];
+                if (_flush isNotEqualTo []) then {_timers pushBack [_x get "var", _flush]};
+            };
+        } forEach ((BUZZ_Hazards_registry get _x) get "treatments");
+    } forEach BUZZ_Hazards_order;
+    _unit setVariable ["BUZZ_Hazards_healTimers", [CBA_missionTime, _timers]];
     {
         private _def = BUZZ_Hazards_registry get _x;
         if ([_def, "fullHealClears", true] call BUZZ_Hazards_fnc_val) then {[_unit, _def, 0] call BUZZ_Hazards_fnc_setDose};
     } forEach BUZZ_Hazards_order;
+}] call CBA_fnc_addEventHandler;
+
+// Medical items keep timers
+["ace_treatmentSucceded", {
+    params ["", "_patient", "", "_class"];
+    private _heals = ([configFile >> "ace_medical_treatment_actions" >> _class, true] call BIS_fnc_returnParents) + [_class];
+    if ("PersonalAidKit" in _heals) then {["BUZZ_Hazards_keepTimers", [_patient], _patient] call CBA_fnc_targetEvent};
+}] call CBA_fnc_addEventHandler;
+["BUZZ_Hazards_keepTimers", {
+    params ["_unit"];
+    (_unit getVariable ["BUZZ_Hazards_healTimers", [-1e6, []]]) params ["_at", "_timers"];
+    _unit setVariable ["BUZZ_Hazards_healTimers", nil];
+    if (!alive _unit || {CBA_missionTime - _at > 5}) exitWith {};
+    {_unit setVariable [_x select 0, _x select 1, true]} forEach _timers;
 }] call CBA_fnc_addEventHandler;
 
 // Monitor direction rings

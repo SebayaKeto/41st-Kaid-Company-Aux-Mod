@@ -63,5 +63,6 @@ if (_hasEngine && { isEngineOn _target }) exitWith {
     [_statusLbl, "> RECALL DENIED — POWER DOWN ENGINE FIRST.", [0.95, 0.55, 0.10, 1.0]] call FST_fnc_setStatus;
 };
 
-[_target] remoteExec ["FST_fnc_recallVehicleServer", 2];
+// CBA server event, not remoteExec (see FST_fnc_spawnVehicle).
+["FST_VS_recall", [_target]] call CBA_fnc_serverEvent;
 [_statusLbl, format ["> %1 RECALLED FROM %2.", toUpper getText (configOf _target >> "displayName"), _padName], [0.20, 0.90, 0.30, 1.0]] call FST_fnc_setStatus;

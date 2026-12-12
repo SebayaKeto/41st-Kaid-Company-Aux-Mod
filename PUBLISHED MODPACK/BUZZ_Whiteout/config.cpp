@@ -413,7 +413,7 @@ class CfgWeapons {
         scope = 2;
         author = "Bees";
         displayName = "Thermal Sensor";
-        descriptionShort = "Air and body temperature sensor for the info panel ([ / ] keys). Only needed if the mission's settings ask for it.";
+        descriptionShort = "Shows cold zones and the air reading on the info panel ([ / ] keys). Without one the panel only shows your own body, kit and battery timer. Vehicles have one built in.";
         picture = "\BUZZ_Whiteout\data\BUZZ_Whiteout_sensor_ca.paa";
         class ItemInfo: CBA_MiscItem_ItemInfo { mass = 2; };
     };
@@ -448,7 +448,7 @@ class CfgWeapons {
         scope = 2;
         author = "Bees";
         displayName = "Fire Starter Kit";
-        descriptionShort = "Tinder, fuel tabs and a striker. Engineers and EOD use one to build a campfire: ACE self-interaction > Cold > Build Campfire.";
+        descriptionShort = "Tinder, fuel tabs and a striker. Engineers and EOD use one to build a campfire: ACE self-interaction > Cold > Build Campfire, then look where you want it. Pack the campfire up to get the kit back.";
         picture = "\A3\Weapons_F\Items\data\UI\gear_Toolkit_CA.paa";
         model = "\A3\Structures_F_EPA\Items\Tools\Matches_F.p3d";
         class ItemInfo: CBA_MiscItem_ItemInfo { mass = 4; };

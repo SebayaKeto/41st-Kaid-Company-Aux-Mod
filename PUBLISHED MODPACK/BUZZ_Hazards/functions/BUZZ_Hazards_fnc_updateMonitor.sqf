@@ -49,8 +49,6 @@ private _fieldInfo = switch (true) do {
     if (!_hasDevice) then {
         _field ctrlSetText (_mon getOrDefault ["noDevice", "NO SENSOR"]);
         _field ctrlSetTextColor _error;
-        {_x ctrlSetText "-"; _x ctrlSetTextColor _text} forEach [_doseValue, _suit, _treat];
-        _bar progressSetPosition 0;
     } else {
         _fieldInfo params ["_label", "_col", "_base"];
         if (_unit == "") then {
@@ -60,7 +58,13 @@ private _fieldInfo = switch (true) do {
             _field ctrlSetText format ["%1  %2 %3", _label, [_reading toFixed 3, _reading toFixed 1] select (_reading >= 10), _unit];
         };
         _field ctrlSetTextColor (_col call _colour);
+    };
 
+    // Own status rows
+    if (!_hasDevice && {!(_mon getOrDefault ["ownStatusAlways", false])}) then {
+        {_x ctrlSetText "-"; _x ctrlSetTextColor _text} forEach [_doseValue, _suit, _treat];
+        _bar progressSetPosition 0;
+    } else {
         private _doseCol = switch (true) do {
             case (_dose >= (_mon getOrDefault ["doseError", 50])): {_error};
             case (_dose >= (_mon getOrDefault ["doseWarn", 10])): {_warn};
@@ -72,7 +76,7 @@ private _fieldInfo = switch (true) do {
             _doseValue ctrlSetText format ["%1 %2  %3", round _dose, "%", ([_def, _dose] call BUZZ_Hazards_fnc_describeDose) select 0];
         };
         _doseValue ctrlSetTextColor _doseCol;
-        _bar progressSetPosition (_dose / 100);
+        _bar progressSetPosition (if ("barCode" in _mon) then {[player, _def, _dose] call (_mon get "barCode")} else {_dose / 100});
         _bar ctrlSetTextColor _doseCol;
 
         _suit ctrlSetText ((_mon getOrDefault ["gearStates", ["UNSEALED", "PARTIAL", "SEALED"]]) select _gear);

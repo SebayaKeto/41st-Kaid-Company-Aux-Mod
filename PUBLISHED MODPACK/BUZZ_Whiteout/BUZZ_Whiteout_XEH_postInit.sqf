@@ -12,6 +12,23 @@ if (hasInterface) then {
             {_target getVariable ["BUZZ_Whiteout_campfire", false]}
         ] call ace_interact_menu_fnc_createAction;
         ["Campfire_burning_F", 0, [], _act] call ace_interact_menu_fnc_addActionToClass;
+
+        // Pack up campfire
+        private _pack = [
+            "BUZZ_Whiteout_PackUp", "Pack Up Campfire", "",
+            {
+                params ["_target", "_player"];
+                [5, [_target, _player], {
+                    ["BUZZ_Whiteout_firePacked", _this select 0] call CBA_fnc_serverEvent;
+                }, {}, "Packing up campfire...", {
+                    (_this select 0) params ["_fire", "_unit"];
+                    _fire getVariable ["BUZZ_Whiteout_campfire", false] && {[_unit, false] call BUZZ_Whiteout_fnc_canBuildFire}
+                }] call ace_common_fnc_progressBar;
+                _player playActionNow "Medic";
+            },
+            {_target getVariable ["BUZZ_Whiteout_campfire", false] && {[_player, false] call BUZZ_Whiteout_fnc_canBuildFire}}
+        ] call ace_interact_menu_fnc_createAction;
+        ["Campfire_burning_F", 0, [], _pack] call ace_interact_menu_fnc_addActionToClass;
     };
 };
 
@@ -126,8 +143,22 @@ if (isServer) then {
 // Frozen barrels
 ["CAManBase", "Fired", {_this call BUZZ_Whiteout_fnc_fired}] call CBA_fnc_addClassEventHandler;
 
+// Campfire kit returned
+["BUZZ_Whiteout_fireReturn", {
+    params ["_unit", "_item"];
+    [_unit, _item] call ace_common_fnc_addToInventory;
+}] call CBA_fnc_addEventHandler;
+
 // Campfires
 if (isServer) then {
+    ["BUZZ_Whiteout_firePacked", {
+        params ["_fire", "_unit"];
+        if (isNull _fire || {!(_fire getVariable ["BUZZ_Whiteout_campfire", false])}) exitWith {};
+        _fire setVariable ["BUZZ_Whiteout_campfire", false, true];
+        private _item = _fire getVariable ["BUZZ_Whiteout_fireKit", ""];
+        deleteVehicle _fire;
+        if (_item != "") then {["BUZZ_Whiteout_fireReturn", [_unit, _item], _unit] call CBA_fnc_targetEvent};
+    }] call CBA_fnc_addEventHandler;
     ["BUZZ_Whiteout_fireBuilt", {
         params ["_fire"];
         if (isNull _fire) exitWith {};

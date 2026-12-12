@@ -118,7 +118,7 @@ private _opts = [
         ["tentRate", 0.1],
         ["tentClasses", ""],
         ["pakMaxDose", 25],
-        ["monitorItems", ""],
+        ["monitorItems", "BUZZ_Whiteout_ThermalSensor"],
         ["monitorClicks", false],
         ["monitorClickVolume", 0.6],
         ["monitorClickRange", 5],
@@ -152,8 +152,15 @@ private _opts = [
         ["decon", ["HEATED", "good", 0]],
         ["doseWarn", 50], ["doseError", 75],
         ["panelMatch", "buzz_whiteout"],
-        ["noDevice", "NO SENSOR"],
-        ["doseText", {params ["_unit", "_def", "_dose"]; [_unit, _dose] call BUZZ_Whiteout_fnc_bodyText}]
+        ["noDevice", "NO SENSOR"], ["ownStatusAlways", true],
+        ["doseText", {params ["_unit", "_def", "_dose"]; [_unit, _dose] call BUZZ_Whiteout_fnc_bodyText}],
+        // Stepped bar for non-medics
+        ["barCode", {
+            params ["_unit", "_def", "_dose"];
+            if ([_unit] call BUZZ_Whiteout_fnc_canSeeTemp) exitWith {_dose / 100};
+            private _name = toUpper (([_dose] call BUZZ_Whiteout_fnc_category) select 0);
+            [0, 0.33, 0.66, 1] select ((["NORMAL", "CHILLY", "COLD", "FROZEN"] find _name) max 0)
+        }]
     ] call _H],
 
     ["zeus", [
@@ -176,7 +183,7 @@ private _opts = [
         ["tentRate", ["Heated tents: % cold cleared per second", "Standing inside one of the heated tent classes below shelters you and warms you this fast. 0 = tents do nothing."]],
         ["tentClasses", ["Heated tent classes", "Exact object classnames that act as heated shelters, separated by commas. Empty = none."]],
         ["pakMaxDose", ["PAK / Bacta Tank: max cold (%)", "A Personal Aid Kit or Bacta Tank can only be used on a patient below this much cold. 100 = no limit."]],
-        ["monitorItems", ["Thermal Sensor items", "Items needed for the side-panel Thermal Sensor. Empty = everyone has the panel (it shows exact temperatures only to medics)."]],
+        ["monitorItems", ["Thermal Sensor items", "Items needed to see cold zones (air reading and zone ring) on the side panel. Vehicles have one built in. Everyone always sees their own body, kit and battery timer. Empty = everyone sees zones."]],
         ["monitorClicks", ["Sensor beeps", "While a player has the Thermal Sensor panel open in the cold, it beeps faster the colder it gets."]],
         ["medicalMenu", ["Show Body Temp", "Adds a 'Body Temp' line to the ACE medical menu (Normal / Chilly / Cold / Frozen). Medics also see the temperature."]],
         ["menuMinor", ["Chilly from (% cold)", "Body temperature category shown to everyone."]],
