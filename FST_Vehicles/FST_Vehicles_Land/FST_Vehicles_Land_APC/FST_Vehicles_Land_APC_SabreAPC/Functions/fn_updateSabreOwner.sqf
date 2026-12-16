@@ -18,3 +18,16 @@ if (abs ((_vehicle animationSourcePhase "MissilePods")-_phase)>0.01) then {
 if ((["HitLSideArmor","HitRSideArmor","HitRearArmor"] findIf {_vehicle getHitPointDamage _x>=1})>=0 && {_vehicle getHitPointDamage "HitHull">0.5}) then {
     _vehicle setHitPointDamage ["HitHull",0.5];
 };
+// The hull smoke launcher is stripped whenever the driver seat changes hands. Track the rounds left
+// (published only when they change, so the next owner knows them) and restore exactly that, never more.
+private _smokeMags=((magazinesAllTurrets _vehicle) select {((_x select 1) isEqualTo [-1]) && {(_x select 0)=="SmokeLauncherMag"}}) apply {_x select 2};
+if ("SmokeLauncher" in (_vehicle weaponsTurret [-1])) then {
+    if !(_smokeMags isEqualTo (_vehicle getVariable ["FST_raiderSmokeAmmo",[]])) then {
+        _vehicle setVariable ["FST_raiderSmokeAmmo",_smokeMags,true];
+    };
+} else {
+    if (_smokeMags isEqualTo []) then {
+        {_vehicle addMagazineTurret ["SmokeLauncherMag",[-1],_x]} forEach (_vehicle getVariable ["FST_raiderSmokeAmmo",[]]);
+    };
+    _vehicle addWeaponTurret ["SmokeLauncher",[-1]];
+};

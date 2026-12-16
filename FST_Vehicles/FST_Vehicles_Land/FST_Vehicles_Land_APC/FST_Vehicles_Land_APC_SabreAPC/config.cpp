@@ -11,7 +11,8 @@ class CfgPatches
 			"FST_Common",
 			"FST_Core",
 			"FST_Vehicles_Weapons",
-			"A3_Armor_F_Gamma"
+			"A3_Armor_F_Gamma",
+			"cba_main"
 		};
 		requiredVersion=0.1;
 		units[]=
@@ -494,6 +495,8 @@ class CfgVehicles
 		// Third-party airlift integration.
 		tas_canBlift = 1;
 		tas_liftVars = "[[[[-10, 0, -6]] ], [0], [0]]";
+		// Can be picked up under a LAAT by the FST carry framework (CfgFST_LAATCarry).
+		FST_laatCarryable = 1;
 		// Shared TankX chassis, mobility, and presentation settings for Sabre variants.
 		author="Maldova";
 		mapSize=35.0001;
@@ -2124,9 +2127,9 @@ class CfgVehicles
 		centreBias=1.4;
 		class EventHandlers: DefaultEventHandlers
 		{
-			// Initialize ammo/refuel state, hatch and pod animations, local lights, and armor UI scripts.
+			// Initialize ammo/refuel state, hatch and pod animations, local lights, armor UI scripts, the scripted water hover, and driver strafing.
 			fired="_this call (uiNamespace getVariable 'BIS_fnc_effectFired');";
-			init="_this call FST_Raider_fnc_initSabre;";
+			init="_this call FST_Raider_fnc_initSabre; [_this select 0] call FST_Raider_fnc_waterHover; [_this select 0] call FST_Raider_fnc_strafe;";
 		};
 		class SimpleObject
 		{
@@ -2846,4 +2849,38 @@ class CfgVehicles
 	};
 };
 
-class CfgFunctions {class FST_Raider {tag="FST_Raider";class Runtime {file="FST\FST_Vehicles\FST_Vehicles_Land\FST_Vehicles_Land_APC\FST_Vehicles_Land_APC_SabreAPC\Functions";class initSabre {};class startSabreOwner {};class updateSabreOwner {};};};};
+class CfgFunctions {class FST_Raider {tag="FST_Raider";class Runtime {file="FST\FST_Vehicles\FST_Vehicles_Land\FST_Vehicles_Land_APC\FST_Vehicles_Land_APC_SabreAPC\Functions";class initSabre {};class startSabreOwner {};class updateSabreOwner {};class waterHover {};class strafe {};class strafeKeys {postInit=1;};class laatCarryConfig {};class laatCarryCandidate {};class laatCarryInit {};class laatCarryServer {};class laatCarryTune {};};};};
+
+// LAAT/C carry slots, matched to the LAAT by isKindOf in order. slots[] are model-space [x,y] offsets
+// (left wing, right wing, centre); the height is computed from both bounding boxes and zAdjust[] fine-tunes it.
+// Tune live with FST_Raider_fnc_laatCarryTune, which copies the replacement lines to the clipboard.
+class CfgFST_LAATCarry
+{
+	// 3AS LAAT/C: 3AS_LAATC, 3AS_LAATC_Wampa and FST_LAATC.
+	class 3AS_LAAT_Cargo_Base
+	{
+		slots[]={{-5.2,-0.5},{5.2,-0.5},{0,0.5}};
+		zAdjust[]={0,0,0};
+		names[]={"Left wing","Right wing","Centre"};
+	};
+	// Legion LAAT/C: ls_vehicle_laatc, lsd_heli_laatc.
+	class ls_vehicle_laatc_base: 3AS_LAAT_Cargo_Base {};
+};
+// Adds the carry actions to every 3AS (incl. FST) and Legion LAAT/C variant; matched by class name, so neither mod is required.
+class Extended_Init_EventHandlers
+{
+	class 3AS_LAAT_Cargo_Base
+	{
+		class FST_laatCarry
+		{
+			init="[_this select 0] call FST_Raider_fnc_laatCarryInit";
+		};
+	};
+	class ls_vehicle_laatc_base
+	{
+		class FST_laatCarry
+		{
+			init="[_this select 0] call FST_Raider_fnc_laatCarryInit";
+		};
+	};
+};
