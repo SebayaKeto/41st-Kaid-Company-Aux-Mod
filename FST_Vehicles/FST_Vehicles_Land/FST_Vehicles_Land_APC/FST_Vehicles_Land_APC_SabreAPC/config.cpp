@@ -2859,8 +2859,8 @@ class CfgFST_LAATCarry
 	// 3AS LAAT/C: 3AS_LAATC, 3AS_LAATC_Wampa and FST_LAATC.
 	class 3AS_LAAT_Cargo_Base
 	{
-		slots[]={{-5.2,-0.5},{5.2,-0.5},{0,0.5}};
-		zAdjust[]={0,0,0};
+		slots[]={{-6.0,-0.5},{6.0,-0.5},{0,0.5}};
+		zAdjust[]={2,2,2};
 		names[]={"Left wing","Right wing","Centre"};
 	};
 	// Legion LAAT/C: ls_vehicle_laatc, lsd_heli_laatc.
