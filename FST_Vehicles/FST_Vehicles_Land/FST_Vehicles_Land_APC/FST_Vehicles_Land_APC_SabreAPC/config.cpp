@@ -492,10 +492,7 @@ class CfgVehicles
 	};
 	class FST_Vehicle_Land_Base: Tank_F
 	{
-		// Third-party airlift integration.
-		tas_canBlift = 1;
-		tas_liftVars = "[[[[-10, 0, -6]] ], [0], [0]]";
-		// Can be picked up under a LAAT by the FST carry framework (CfgFST_LAATCarry).
+		// Can be picked up under a LAAT/C by the FST carry framework (CfgFST_LAATCarry); replaces the 3AS lift.
 		FST_laatCarryable = 1;
 		// Shared TankX chassis, mobility, and presentation settings for Sabre variants.
 		author="Maldova";

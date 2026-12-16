@@ -38,7 +38,8 @@ if (_effects && {hasInterface} && {isNull (_vehicle getVariable ["FST_waterHover
         while {alive _veh && {!((_veh getVariable ["FST_waterHover",[]]) isEqualTo [])}} do {
             private _posW=getPosWorld _veh;
             private _on=false;
-            if (surfaceIsWater _posW && {((positionCameraToWorld [0,0,0]) distance _posW)<1200}) then {
+            // Distance first, so far-away vehicles skip the water test.
+            if (((positionCameraToWorld [0,0,0]) distance _posW)<1200 && {surfaceIsWater _posW}) then {
                 private _h=(_posW select 2)+_bbMinZ-(((getPosASL _veh) select 2)-((getPosASLW _veh) select 2));
                 _on=_h>-0.5 && {_h<_clearance+1.5};
             };
@@ -57,9 +58,9 @@ FST_waterHoverEH=addMissionEventHandler ["EachFrame",{
         private _veh=_x;
         private _cfg=_veh getVariable ["FST_waterHover",[]];
         if (!alive _veh || {_cfg isEqualTo []}) then {_prune=true} else {
-            private _posW=getPosWorld _veh;
             // Cheapest checks first: owner only, not carried by a LAAT, over sea, and water deeper than the ground beneath.
-            if (local _veh && {isNull attachedTo _veh} && {surfaceIsWater _posW}) then {
+            if (local _veh && {isNull attachedTo _veh} && {surfaceIsWater getPosWorld _veh}) then {
+                private _posW=getPosWorld _veh;
                 private _waterZ=((getPosASL _veh) select 2)-((getPosASLW _veh) select 2);
                 private _groundZ=getTerrainHeightASL _posW;
                 if (_waterZ>_groundZ) then {

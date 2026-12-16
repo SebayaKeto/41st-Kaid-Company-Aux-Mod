@@ -3,8 +3,10 @@
 // orientation, lock and velocity commands need a local vehicle.
 // ["attach", _laat, _slot, _cargo] remoteExecCall ["FST_Raider_fnc_laatCarryServer", 2];
 params ["_mode","_laat",["_slot",-1],["_cargo",objNull],["_extra",[]]];
+private _remote=isMultiplayer && {isRemoteExecuted};
 
-// Owner-side halves.
+// Owner-side halves; only the server may order them.
+if (_mode in ["attachLocal","dropLocal"] && {_remote} && {remoteExecutedOwner!=2}) exitWith {};
 if (_mode=="attachLocal") exitWith {
     if (isNull _cargo || {isNull _laat}) exitWith {};
     // Invulnerable while loaded; the previous setting is public so a later owner can restore it.
@@ -31,6 +33,8 @@ if (_mode=="dropLocal") exitWith {
 };
 
 if (!isServer || {isNull _laat}) exitWith {};
+// Requests from clients must come from the LAAT pilot's machine.
+if (_remote && {remoteExecutedOwner!=owner driver _laat}) exitWith {};
 private _cfg=[_laat] call FST_Raider_fnc_laatCarryConfig;
 if (_cfg isEqualTo []) exitWith {};
 _cfg params ["_slots","_zAdjust"];
