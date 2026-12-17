@@ -18,6 +18,17 @@ class CfgPatches
 			"FST_OC_SL_501",
 			"FST_OC_FTL_501",
 			"FST_OC_Commander_501",
+			"FST_OC_Trooper_501_C",
+			"FST_OC_Auto_501_C",
+			"FST_OC_Mark_501_C",
+			"FST_OC_AT_501_C",
+			"FST_OC_CQB_501_C",
+			"FST_OC_RTO_501_C",
+			"FST_OC_Medic_501_C",
+			"FST_OC_EOD_501_C",
+			"FST_OC_SL_501_C",
+			"FST_OC_FTL_501_C",
+			"FST_OC_Commander_501_C",
 			"FST_OC_Trooper_104",
 			"FST_OC_Auto_104",
 			"FST_OC_Mark_104",
@@ -30,6 +41,17 @@ class CfgPatches
 			"FST_OC_SL_104",
 			"FST_OC_FTL_104",
 			"FST_OC_Commander_104",
+			"FST_OC_Trooper_104_C",
+			"FST_OC_Auto_104_C",
+			"FST_OC_Mark_104_C",
+			"FST_OC_AT_104_C",
+			"FST_OC_CQB_104_C",
+			"FST_OC_RTO_104_C",
+			"FST_OC_Medic_104_C",
+			"FST_OC_EOD_104_C",
+			"FST_OC_SL_104_C",
+			"FST_OC_FTL_104_C",
+			"FST_OC_Commander_104_C",
 			"FST_OC_Trooper_327",
 			"FST_OC_Auto_327",
 			"FST_OC_Mark_327",
@@ -54,6 +76,40 @@ class CfgPatches
 			"FST_OC_SL_327_E",
 			"FST_OC_FTL_327_E",
 			"FST_OC_Commander_327_E",
+			"FST_OC_Trooper_327_C",
+			"FST_OC_Auto_327_C",
+			"FST_OC_Mark_327_C",
+			"FST_OC_AT_327_C",
+			"FST_OC_CQB_327_C",
+			"FST_OC_RTO_327_C",
+			"FST_OC_Medic_327_C",
+			"FST_OC_EOD_327_C",
+			"FST_OC_SL_327_C",
+			"FST_OC_FTL_327_C",
+			"FST_OC_Commander_327_C",
+			"FST_OC_Trooper_212",
+			"FST_OC_Auto_212",
+			"FST_OC_Mark_212",
+			"FST_OC_AT_212",
+			"FST_OC_CQB_212",
+			"FST_OC_RTO_212",
+			"FST_OC_Medic_212",
+			"FST_OC_EOD_212",
+			"FST_OC_Tanker_212",
+			"FST_OC_SL_212",
+			"FST_OC_FTL_212",
+			"FST_OC_Commander_212",
+			"FST_OC_Trooper_212_C",
+			"FST_OC_Auto_212_C",
+			"FST_OC_Mark_212_C",
+			"FST_OC_AT_212_C",
+			"FST_OC_CQB_212_C",
+			"FST_OC_RTO_212_C",
+			"FST_OC_Medic_212_C",
+			"FST_OC_EOD_212_C",
+			"FST_OC_SL_212_C",
+			"FST_OC_FTL_212_C",
+			"FST_OC_Commander_212_C",
 			"FST_OC_Trooper_69",
 			"FST_OC_Auto_69",
 			"FST_OC_Mark_69",
@@ -124,7 +180,11 @@ class CfgWeapons
 	class ItemInfo;
 	class HeadgearItem;
 	class FST_P2_Helmet_Base;
+	class FST_HELMET_GM_Base;
+	class FST_Uniform_GM_Plastic;
 	class JLTS_CloneArmor;
+	class FST_vest_gm_FTL;
+	class FST_vest_gm_SL;
  	class FST_501_Uniform: JLTS_CloneArmor
 	{
 		author="Tooka";
@@ -170,6 +230,21 @@ class CfgWeapons
 			mass=15;
 		};
 	};
+ 	class FST_212_Uniform: JLTS_CloneArmor
+	{
+		author="Tooka";
+		scope=1;
+		picture="\MRC\JLTS\characters\CloneArmor\data\ui\CloneArmor_ui_ca.paa";
+		displayName="[41st] P2 Armor [212th]";
+		class ItemInfo: UniformItem
+		{
+			uniformModel="";
+			uniformClass="FST_P2_212";
+			uniformType="Neopren";
+			containerClass="Supply180";
+			mass=15;
+		};
+	};
  	class FST_69_Uniform: JLTS_CloneArmor
 	{
 		author="Tooka";
@@ -181,6 +256,58 @@ class CfgWeapons
 			uniformModel="";
 			uniformClass="FST_P2_69";
 			uniformType="Neopren";
+			containerClass="Supply180";
+			mass=15;
+		};
+	};
+	class FST_501_Uniform_Cold: FST_Uniform_GM_Plastic
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] Cold Weather Uniform [501st]";
+		class ItemInfo: UniformItem
+		{
+			uniformModel="-";
+			uniformClass="FST_Cold_501";
+			containerClass="Supply180";
+			mass=15;
+		};
+	};
+	class FST_104_Uniform_Cold: FST_Uniform_GM_Plastic
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] Cold Weather Uniform [104th]";
+		class ItemInfo: UniformItem
+		{
+			uniformModel="-";
+			uniformClass="FST_Cold_104";
+			containerClass="Supply180";
+			mass=15;
+		};
+	};
+	class FST_327_Uniform_Cold: FST_Uniform_GM_Plastic
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] Cold Weather Uniform [327th]";
+		class ItemInfo: UniformItem
+		{
+			uniformModel="-";
+			uniformClass="FST_Cold_327";
+			containerClass="Supply180";
+			mass=15;
+		};
+	};
+	class FST_212_Uniform_Cold: FST_Uniform_GM_Plastic
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] Cold Weather Uniform [212th]";
+		class ItemInfo: UniformItem
+		{
+			uniformModel="-";
+			uniformClass="FST_Cold_212";
 			containerClass="Supply180";
 			mass=15;
 		};
@@ -213,6 +340,16 @@ class CfgWeapons
 		hiddenSelectionsTextures[]=
 		{
 			"\MRC\JLTS\characters\CloneLegions\data\Clone_327thTrooper_helmet_co.paa"
+		};
+	}; 
+	class FST_P2_Helmet_212: FST_P2_Helmet_Base
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] P2 Helmet [212th]";
+		hiddenSelectionsTextures[]=
+		{
+			"\MRC\JLTS\characters\CloneLegions\data\Clone_212thTrooper_helmet_co.paa"
 		};
 	}; 
 	class FST_P2_Helmet_69: FST_P2_Helmet_Base
@@ -301,6 +438,22 @@ class CfgWeapons
 			"\ls\core\addons\characters_clone_legacy\helmets\phase2SpecOp\data\visor_co.paa"
 		};
 	};
+	class FST_P2_Helmet_212_RTO: FST_P2_Helmet_501_RTO
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] P2 RTO Helmet [212th]";
+		hiddenSelections[] = 
+		{
+			"camo1",
+			"visor"
+		};
+		hiddenSelectionsTextures[]=
+		{
+			"\ls\core\addons\characters_clone_legions\units\212th\data\helmets\trooper_phase2SpecOp_camo1_co.paa",
+			"\ls\core\addons\characters_clone_legacy\helmets\phase2SpecOp\data\visor_co.paa"
+		};
+	};
 	class FST_P2_Helmet_501_EOD: FST_P2_Helmet_Base
 	{
 		author="Tooka";
@@ -381,6 +534,22 @@ class CfgWeapons
 			"41st_Other_Clones\Data\FST_Engineer_Helmet_327th_CO.paa"
 		};
 	};
+	class FST_P2_Helmet_212_EOD: FST_P2_Helmet_501_EOD
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] P2 EOD Helmet [212th]";
+		hiddenSelections[] = 
+		{
+			"Helmet",
+			"Visor"
+		};
+		hiddenSelectionsTextures[]=
+		{
+			"\3AS\3AS_Republic_Characters\Headgear\data\Clonetrooper_Engineer_Helmet\Clonetrooper_Engineer_Helmet_212th_CO.paa",
+			"\3AS\3AS_Republic_Characters\Headgear\data\Clonetrooper_Engineer_Helmet\Clonetrooper_Engineer_Helmet_212th_CO.paa"
+		};
+	};
 	class FST_P2_Helmet_501_Tank: FST_P2_Helmet_Base
 	{
 		author="Tooka";
@@ -450,6 +619,20 @@ class CfgWeapons
 			"41st_Other_Clones\Data\FST_327thTrooper_tankerhelmet_co.paa"
 		};
 	};
+	class FST_P2_Helmet_212_Tank: FST_P2_Helmet_501_Tank
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] P2 Tanker Helmet [212th]";
+		hiddenSelections[] = 
+		{
+			"camo"
+		};
+		hiddenSelectionsTextures[]=
+		{
+			"3AS\3AS_Characters\Clones\Headgear\Textures\Tanker\212th_co.paa"
+		};
+	};
 	class FST_P2_Helmet_327_Enviro: FST_P2_Helmet_Base
 	{
 		author="Tooka";
@@ -496,6 +679,130 @@ class CfgWeapons
 					PassThrough=0.08975;
 				};
 			};
+		};
+	};
+	class FST_Cold_Helmet_501: FST_HELMET_GM_Base
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] Cold Weather Helmet [501st]";
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_GM_Helmet_501.paa",
+			"\41st_Armor\data\Helmets\FST_GM_Helmet.paa"
+		};
+	}; 
+	class FST_Vest_FTL_501: FST_vest_gm_FTL
+	{
+		displayName="[41st] Fire Team Leader Cold Weather Vest [501st]";
+		author="Tooka";
+		scope=1;
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_vest_gm_501_FTL.paa"
+		};
+	};
+	class FST_Vest_SL_501: FST_vest_gm_SL
+	{
+		displayName="[41st] Squad Leader Cold Weather Vest [501st]";
+		author="Tooka";
+		scope=1;
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_vest_gm_501_SL.paa"
+		};
+	};
+	class FST_Cold_Helmet_104: FST_HELMET_GM_Base
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] Cold Weather Helmet [104th]";
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_GM_Helmet_104.paa",
+			"\41st_Armor\data\Helmets\FST_GM_Helmet.paa"
+		};
+	};
+	class FST_Vest_FTL_104: FST_vest_gm_FTL
+	{
+		displayName="[41st] Fire Team Leader Cold Weather Vest [104th]";
+		author="Tooka";
+		scope=1;
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_vest_gm_104_FTL.paa"
+		};
+	};
+	class FST_Vest_SL_104: FST_vest_gm_SL
+	{
+		displayName="[41st] Squad Leader Cold Weather Vest [104th]";
+		author="Tooka";
+		scope=1;
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_vest_gm_104_SL.paa"
+		};
+	};
+	class FST_Cold_Helmet_327: FST_HELMET_GM_Base
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] Cold Weather Helmet [327th]";
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_GM_Helmet_327.paa",
+			"\41st_Armor\data\Helmets\FST_GM_Helmet.paa"
+		};
+	};
+	class FST_Vest_FTL_327: FST_vest_gm_FTL
+	{
+		displayName="[41st] Fire Team Leader Cold Weather Vest [327th]";
+		author="Tooka";
+		scope=1;
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_vest_gm_327_FTL.paa"
+		};
+	};
+	class FST_Vest_SL_327: FST_vest_gm_SL
+	{
+		displayName="[41st] Squad Leader Cold Weather Vest [327th]";
+		author="Tooka";
+		scope=1;
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_vest_gm_327_SL.paa"
+		};
+	};
+	class FST_Cold_Helmet_212: FST_HELMET_GM_Base
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] Cold Weather Helmet [212th]";
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_GM_Helmet_212.paa",
+			"\41st_Armor\data\Helmets\FST_GM_Helmet.paa"
+		};
+	};
+	class FST_Vest_FTL_212: FST_vest_gm_FTL
+	{
+		displayName="[41st] Fire Team Leader Cold Weather Vest [212th]";
+		author="Tooka";
+		scope=1;
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_vest_gm_212_FTL.paa"
+		};
+	};
+	class FST_Vest_SL_212: FST_vest_gm_SL
+	{
+		displayName="[41st] Squad Leader Cold Weather Vest [212th]";
+		author="Tooka";
+		scope=1;
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_vest_gm_212_SL.paa"
 		};
 	};
 	class FST_P2_Helmet_501_ARF: FST_P2_Helmet_Base
@@ -665,6 +972,33 @@ class CfgVehicles
 		linkedItems[]={};
 		respawnLinkedItems[]={};
 	};
+ 	class FST_P2_212: FST_Trooper_P2_DC15S
+	{
+		author="Tooka";
+		displayName="[41st] Clone Armor (212th)";
+		scope=1;
+		Backpack="";
+		side=1;
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		uniformclass="FST_212_Uniform";
+		model="\MRC\JLTS\characters\CloneArmor\CloneArmor.p3d";
+		hiddenSelections[]=
+		{
+			"camo1",
+			"camo2"
+		};
+		hiddenSelectionsTextures[]=
+		{
+			"\MRC\JLTS\characters\CloneLegions\data\Clone_212thTrooper_armor1_co.paa",
+			"\MRC\JLTS\characters\CloneLegions\data\Clone_212thTrooper_armor2_co.paa"
+		};
+		weapons[]={};
+		respawnWeapons[]={};
+		linkedItems[]={};
+		respawnLinkedItems[]={};
+	};
  	class FST_P2_69: FST_Trooper_P2_DC15S
 	{
 		author="Tooka";
@@ -691,6 +1025,103 @@ class CfgVehicles
 		respawnWeapons[]={};
 		linkedItems[]={};
 		respawnLinkedItems[]={};
+	};
+	class FST_GM_Base_Plastic;
+	class FST_Cold_501: FST_GM_Base_Plastic
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] Cold Weather Armor (501st)";
+		editorPreview="\MRC\JLTS\characters\CloneArmor\data\ui\editorPreviews\JLTS_Clone_P2_DC15A.jpg";
+		editorSubcategory="FST_Customs_Subfaction";
+		uniformclass="FST_501_Uniform_Cold";
+		backpack="";
+		model="JLTS_AE_GM\SEA_Uniform_GM_Plastic.p3d";
+		hiddenSelections[]=
+		{
+			"camo1",
+			"camo2",
+			"Uniform",
+			"insignia"
+		};
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_GM_BodyUpper_501.paa",
+			"\41st_Armor\Data\Uniforms\FST_GM_BodyLower.paa",
+			"\41st_Armor\Data\Uniforms\FST_GM_Undersuit.paa"
+		};
+	};
+	class FST_Cold_104: FST_GM_Base_Plastic
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] Cold Weather Armor (104th)";
+		editorPreview="\MRC\JLTS\characters\CloneArmor\data\ui\editorPreviews\JLTS_Clone_P2_DC15A.jpg";
+		editorSubcategory="FST_Customs_Subfaction";
+		uniformclass="FST_104_Uniform_Cold";
+		backpack="";
+		model="JLTS_AE_GM\SEA_Uniform_GM_Plastic.p3d";
+		hiddenSelections[]=
+		{
+			"camo1",
+			"camo2",
+			"Uniform",
+			"insignia"
+		};
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_GM_BodyUpper_104.paa",
+			"\41st_Armor\Data\Uniforms\FST_GM_BodyLower.paa",
+			"\41st_Armor\Data\Uniforms\FST_GM_Undersuit.paa"
+		};
+	};
+	class FST_Cold_327: FST_GM_Base_Plastic
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] Cold Weather Armor (327th)";
+		editorPreview="\MRC\JLTS\characters\CloneArmor\data\ui\editorPreviews\JLTS_Clone_P2_DC15A.jpg";
+		editorSubcategory="FST_Customs_Subfaction";
+		uniformclass="FST_327_Uniform_Cold";
+		backpack="";
+		model="JLTS_AE_GM\SEA_Uniform_GM_Plastic.p3d";
+		hiddenSelections[]=
+		{
+			"camo1",
+			"camo2",
+			"Uniform",
+			"insignia"
+		};
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_GM_BodyUpper_327.paa",
+			"\41st_Armor\Data\Uniforms\FST_GM_BodyLower.paa",
+			"\41st_Armor\Data\Uniforms\FST_GM_Undersuit.paa"
+		};
+	};
+	class FST_Cold_212: FST_GM_Base_Plastic
+	{
+		author="Tooka";
+		scope=1;
+		displayName="[41st] Cold Weather Armor (212th)";
+		editorPreview="\MRC\JLTS\characters\CloneArmor\data\ui\editorPreviews\JLTS_Clone_P2_DC15A.jpg";
+		editorSubcategory="FST_Customs_Subfaction";
+		uniformclass="FST_212_Uniform_Cold";
+		backpack="";
+		model="JLTS_AE_GM\SEA_Uniform_GM_Plastic.p3d";
+		hiddenSelections[]=
+		{
+			"camo1",
+			"camo2",
+			"Uniform",
+			"insignia"
+		};
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Other_Clones\Data\FST_GM_BodyUpper_212.paa",
+			"\41st_Armor\Data\Uniforms\FST_GM_BodyLower.paa",
+			"\41st_Armor\Data\Uniforms\FST_GM_Undersuit.paa"
+		};
 	};
 	class FST_bodyGlove;
 	class FST_OC_Trooper_501: FST_bodyGlove
@@ -961,6 +1392,251 @@ class CfgVehicles
 			init= "[(_this select 0),501] spawn FST_OCRandomizers_fnc_clonecommander;";
 		};
 	};
+	class FST_OC_Trooper_501_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 501st Clone Trooper [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_501_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'501c'] spawn FST_OCRandomizers_fnc_clonetrooper;";
+		};
+	};
+	class FST_OC_Auto_501_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 501st Clone Autorifleman [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_501_Uniform";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'501c'] spawn FST_OCRandomizers_fnc_cloneauto;";
+		};
+	};
+	class FST_OC_Mark_501_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 501st Clone Marksman [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_501_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'501c'] spawn FST_OCRandomizers_fnc_clonemark;";
+		};
+	};
+	class FST_OC_AT_501_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 501st Clone Antitank [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_501_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'501c'] spawn FST_OCRandomizers_fnc_cloneat;";
+		};
+	};
+	class FST_OC_CQB_501_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 501st Clone Close Combat Trooper [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_501_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'501c'] spawn FST_OCRandomizers_fnc_clonecqb;";
+		};
+	};
+	class FST_OC_RTO_501_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 501st Clone Radio Operator [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_501_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'501c'] spawn FST_OCRandomizers_fnc_clonerto;";
+		};
+	};
+	class FST_OC_Medic_501_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 501st Clone Medic [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_501_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'501c'] spawn FST_OCRandomizers_fnc_clonemedic;";
+		};
+		attendant=1;
+	};
+	class FST_OC_EOD_501_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 501st Clone Combat Engineer [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_501_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'501c'] spawn FST_OCRandomizers_fnc_cloneeod;";
+		};
+		engineer=1;
+		canDecativateMines=1;
+	};
+	class FST_OC_FTL_501_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 501st Clone Fire Team Lead [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_501_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'501c'] spawn FST_OCRandomizers_fnc_cloneftl;";
+		};
+	};
+	class FST_OC_SL_501_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 501st Clone Squad Lead [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_501_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'501c'] spawn FST_OCRandomizers_fnc_clonesl;";
+		};
+	};
+	class FST_OC_Commander_501_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 501st Clone Commander [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_501_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'501c'] spawn FST_OCRandomizers_fnc_clonecommander;";
+		};
+	};
 	class FST_OC_Trooper_104: FST_bodyGlove
 	{
 		scope=2;
@@ -1227,6 +1903,251 @@ class CfgVehicles
 		class EventHandlers
 		{
 			init= "[(_this select 0),104] spawn FST_OCRandomizers_fnc_clonecommander;";
+		};
+	};
+	class FST_OC_Trooper_104_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 104th Clone Trooper [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_104_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'104c'] spawn FST_OCRandomizers_fnc_clonetrooper;";
+		};
+	};
+	class FST_OC_Auto_104_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 104th Clone Autorifleman [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_104_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'104c'] spawn FST_OCRandomizers_fnc_cloneauto;";
+		};
+	};
+	class FST_OC_Mark_104_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 104th Clone Marksman [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_104_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'104c'] spawn FST_OCRandomizers_fnc_clonemark;";
+		};
+	};
+	class FST_OC_AT_104_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 104th Clone Antitank [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_104_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'104c'] spawn FST_OCRandomizers_fnc_cloneat;";
+		};
+	};
+	class FST_OC_CQB_104_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 104th Clone Close Combat Trooper [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_104_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'104c'] spawn FST_OCRandomizers_fnc_clonecqb;";
+		};
+	};
+	class FST_OC_RTO_104_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 104th Clone Radio Operator [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_104_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'104c'] spawn FST_OCRandomizers_fnc_clonerto;";
+		};
+	};
+	class FST_OC_Medic_104_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 104th Clone Medic [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_104_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'104c'] spawn FST_OCRandomizers_fnc_clonemedic;";
+		};
+		attendant=1;
+	};
+	class FST_OC_EOD_104_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 104th Clone Combat Engineer [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_104_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'104c'] spawn FST_OCRandomizers_fnc_cloneeod;";
+		};
+		engineer=1;
+		canDecativateMines=1;
+	};
+	class FST_OC_FTL_104_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 104th Clone Fire Team Lead [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_104_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'104c'] spawn FST_OCRandomizers_fnc_cloneftl;";
+		};
+	};
+	class FST_OC_SL_104_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 104th Clone Squad Lead [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_104_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'104c'] spawn FST_OCRandomizers_fnc_clonesl;";
+		};
+	};
+	class FST_OC_Commander_104_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 104th Clone Commander [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_104_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'104c'] spawn FST_OCRandomizers_fnc_clonecommander;";
 		};
 	};
 	class FST_OC_Trooper_327: FST_bodyGlove
@@ -1502,7 +2423,7 @@ class CfgVehicles
 		scope=2;
 		scopeCurator=2;
         side=1;
-		displayName="[41st] 327th Clone Trooper";
+		displayName="[41st] 327th Clone Trooper [Enviromental]";
 		author="Tooka";
 		uniformAccessories[]={};
 		nakedUniform="FST_Uniform_Bodyglove";
@@ -1516,7 +2437,7 @@ class CfgVehicles
 		magazines[]={};
 		class EventHandlers
 		{
-			init= "[(_this select 0),3272] spawn FST_OCRandomizers_fnc_clonetrooper;";
+			init= "[(_this select 0),'327e'] spawn FST_OCRandomizers_fnc_clonetrooper;";
 		};
 	};
 	class FST_OC_Auto_327_E: FST_bodyGlove
@@ -1524,7 +2445,7 @@ class CfgVehicles
 		scope=2;
 		scopeCurator=2;
         side=1;
-		displayName="[41st] 327th Clone Autorifleman";
+		displayName="[41st] 327th Clone Autorifleman [Enviromental]";
 		author="Tooka";
 		uniformAccessories[]={};
 		nakedUniform="FST_Uniform_Bodyglove";
@@ -1538,7 +2459,7 @@ class CfgVehicles
 		magazines[]={};
 		class EventHandlers
 		{
-			init= "[(_this select 0),3272] spawn FST_OCRandomizers_fnc_cloneauto;";
+			init= "[(_this select 0),'327e'] spawn FST_OCRandomizers_fnc_cloneauto;";
 		};
 	};
 	class FST_OC_Mark_327_E: FST_bodyGlove
@@ -1546,7 +2467,7 @@ class CfgVehicles
 		scope=2;
 		scopeCurator=2;
         side=1;
-		displayName="[41st] 327th Clone Marksman";
+		displayName="[41st] 327th Clone Marksman [Enviromental]";
 		author="Tooka";
 		uniformAccessories[]={};
 		nakedUniform="FST_Uniform_Bodyglove";
@@ -1560,7 +2481,7 @@ class CfgVehicles
 		magazines[]={};
 		class EventHandlers
 		{
-			init= "[(_this select 0),3272] spawn FST_OCRandomizers_fnc_clonemark;";
+			init= "[(_this select 0),'327e'] spawn FST_OCRandomizers_fnc_clonemark;";
 		};
 	};
 	class FST_OC_AT_327_E: FST_bodyGlove
@@ -1568,7 +2489,7 @@ class CfgVehicles
 		scope=2;
 		scopeCurator=2;
         side=1;
-		displayName="[41st] 327th Clone Antitank";
+		displayName="[41st] 327th Clone Antitank [Enviromental]";
 		author="Tooka";
 		uniformAccessories[]={};
 		nakedUniform="FST_Uniform_Bodyglove";
@@ -1582,7 +2503,7 @@ class CfgVehicles
 		magazines[]={};
 		class EventHandlers
 		{
-			init= "[(_this select 0),3272] spawn FST_OCRandomizers_fnc_cloneat;";
+			init= "[(_this select 0),'327e'] spawn FST_OCRandomizers_fnc_cloneat;";
 		};
 	};
 	class FST_OC_CQB_327_E: FST_bodyGlove
@@ -1590,7 +2511,7 @@ class CfgVehicles
 		scope=2;
 		scopeCurator=2;
         side=1;
-		displayName="[41st] 327th Clone Close Combat Trooper";
+		displayName="[41st] 327th Clone Close Combat Trooper [Enviromental]";
 		author="Tooka";
 		uniformAccessories[]={};
 		nakedUniform="FST_Uniform_Bodyglove";
@@ -1604,7 +2525,7 @@ class CfgVehicles
 		magazines[]={};
 		class EventHandlers
 		{
-			init= "[(_this select 0),3272] spawn FST_OCRandomizers_fnc_clonecqb;";
+			init= "[(_this select 0),'327e'] spawn FST_OCRandomizers_fnc_clonecqb;";
 		};
 	};
 	class FST_OC_RTO_327_E: FST_bodyGlove
@@ -1612,7 +2533,7 @@ class CfgVehicles
 		scope=2;
 		scopeCurator=2;
         side=1;
-		displayName="[41st] 327th Clone Radio Operator";
+		displayName="[41st] 327th Clone Radio Operator [Enviromental]";
 		author="Tooka";
 		uniformAccessories[]={};
 		nakedUniform="FST_Uniform_Bodyglove";
@@ -1626,7 +2547,7 @@ class CfgVehicles
 		magazines[]={};
 		class EventHandlers
 		{
-			init= "[(_this select 0),3272] spawn FST_OCRandomizers_fnc_clonerto;";
+			init= "[(_this select 0),'327e'] spawn FST_OCRandomizers_fnc_clonerto;";
 		};
 	};
 	class FST_OC_Medic_327_E: FST_bodyGlove
@@ -1634,7 +2555,7 @@ class CfgVehicles
 		scope=2;
 		scopeCurator=2;
         side=1;
-		displayName="[41st] 327th Clone Medic";
+		displayName="[41st] 327th Clone Medic [Enviromental]";
 		author="Tooka";
 		uniformAccessories[]={};
 		nakedUniform="FST_Uniform_Bodyglove";
@@ -1648,7 +2569,7 @@ class CfgVehicles
 		magazines[]={};
 		class EventHandlers
 		{
-			init= "[(_this select 0),3272] spawn FST_OCRandomizers_fnc_clonemedic;";
+			init= "[(_this select 0),'327e'] spawn FST_OCRandomizers_fnc_clonemedic;";
 		};
 		attendant=1;
 	};
@@ -1657,7 +2578,7 @@ class CfgVehicles
 		scope=2;
 		scopeCurator=2;
         side=1;
-		displayName="[41st] 327th Clone Combat Engineer";
+		displayName="[41st] 327th Clone Combat Engineer [Enviromental]";
 		author="Tooka";
 		uniformAccessories[]={};
 		nakedUniform="FST_Uniform_Bodyglove";
@@ -1671,7 +2592,7 @@ class CfgVehicles
 		magazines[]={};
 		class EventHandlers
 		{
-			init= "[(_this select 0),3272] spawn FST_OCRandomizers_fnc_cloneeod;";
+			init= "[(_this select 0),'327e'] spawn FST_OCRandomizers_fnc_cloneeod;";
 		};
 		engineer=1;
 		canDecativateMines=1;
@@ -1681,7 +2602,7 @@ class CfgVehicles
 		scope=2;
 		scopeCurator=2;
         side=1;
-		displayName="[41st] 327th Clone Tanker";
+		displayName="[41st] 327th Clone Tanker [Enviromental]";
 		author="Tooka";
 		uniformAccessories[]={};
 		nakedUniform="FST_Uniform_Bodyglove";
@@ -1695,7 +2616,7 @@ class CfgVehicles
 		magazines[]={};
 		class EventHandlers
 		{
-			init= "[(_this select 0),3272] spawn FST_OCRandomizers_fnc_clonetank;";
+			init= "[(_this select 0),'327e'] spawn FST_OCRandomizers_fnc_clonetank;";
 		};
 		engineer=1;
 	};
@@ -1704,7 +2625,7 @@ class CfgVehicles
 		scope=2;
 		scopeCurator=2;
         side=1;
-		displayName="[41st] 327th Clone Fire Team Lead";
+		displayName="[41st] 327th Clone Fire Team Lead [Enviromental]";
 		author="Tooka";
 		uniformAccessories[]={};
 		nakedUniform="FST_Uniform_Bodyglove";
@@ -1718,7 +2639,7 @@ class CfgVehicles
 		magazines[]={};
 		class EventHandlers
 		{
-			init= "[(_this select 0),3272] spawn FST_OCRandomizers_fnc_cloneftl;";
+			init= "[(_this select 0),'327e'] spawn FST_OCRandomizers_fnc_cloneftl;";
 		};
 	};
 	class FST_OC_SL_327_E: FST_bodyGlove
@@ -1726,7 +2647,7 @@ class CfgVehicles
 		scope=2;
 		scopeCurator=2;
         side=1;
-		displayName="[41st] 327th Clone Squad Lead";
+		displayName="[41st] 327th Clone Squad Lead [Enviromental]";
 		author="Tooka";
 		uniformAccessories[]={};
 		nakedUniform="FST_Uniform_Bodyglove";
@@ -1740,7 +2661,7 @@ class CfgVehicles
 		magazines[]={};
 		class EventHandlers
 		{
-			init= "[(_this select 0),3272] spawn FST_OCRandomizers_fnc_clonesl;";
+			init= "[(_this select 0),'327e'] spawn FST_OCRandomizers_fnc_clonesl;";
 		};
 	};
 	class FST_OC_Commander_327_E: FST_bodyGlove
@@ -1748,7 +2669,7 @@ class CfgVehicles
 		scope=2;
 		scopeCurator=2;
         side=1;
-		displayName="[41st] 327th Clone Commander";
+		displayName="[41st] 327th Clone Commander [Enviromental]";
 		author="Tooka";
 		uniformAccessories[]={};
 		nakedUniform="FST_Uniform_Bodyglove";
@@ -1762,7 +2683,765 @@ class CfgVehicles
 		magazines[]={};
 		class EventHandlers
 		{
-			init= "[(_this select 0),3272] spawn FST_OCRandomizers_fnc_clonecommander;";
+			init= "[(_this select 0),'327e'] spawn FST_OCRandomizers_fnc_clonecommander;";
+		};
+	};
+	class FST_OC_Trooper_327_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 327th Clone Trooper [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_327_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'327c'] spawn FST_OCRandomizers_fnc_clonetrooper;";
+		};
+	};
+	class FST_OC_Auto_327_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 327th Clone Autorifleman [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_327_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'327c'] spawn FST_OCRandomizers_fnc_cloneauto;";
+		};
+	};
+	class FST_OC_Mark_327_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 327th Clone Marksman [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_327_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'327c'] spawn FST_OCRandomizers_fnc_clonemark;";
+		};
+	};
+	class FST_OC_AT_327_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 327th Clone Antitank [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_327_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'327c'] spawn FST_OCRandomizers_fnc_cloneat;";
+		};
+	};
+	class FST_OC_CQB_327_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 327th Clone Close Combat Trooper [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_327_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'327c'] spawn FST_OCRandomizers_fnc_clonecqb;";
+		};
+	};
+	class FST_OC_RTO_327_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 327th Clone Radio Operator [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_327_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'327c'] spawn FST_OCRandomizers_fnc_clonerto;";
+		};
+	};
+	class FST_OC_Medic_327_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 327th Clone Medic [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_327_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'327c'] spawn FST_OCRandomizers_fnc_clonemedic;";
+		};
+		attendant=1;
+	};
+	class FST_OC_EOD_327_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 327th Clone Combat Engineer [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_327_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'327c'] spawn FST_OCRandomizers_fnc_cloneeod;";
+		};
+		engineer=1;
+		canDecativateMines=1;
+	};
+	class FST_OC_FTL_327_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 327th Clone Fire Team Lead [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_327_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'327c'] spawn FST_OCRandomizers_fnc_cloneftl;";
+		};
+	};
+	class FST_OC_SL_327_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 327th Clone Squad Lead [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_327_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'327c'] spawn FST_OCRandomizers_fnc_clonesl;";
+		};
+	};
+	class FST_OC_Commander_327_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 327th Clone Commander [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_327_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'327c'] spawn FST_OCRandomizers_fnc_clonecommander;";
+		};
+	};
+	class FST_OC_Trooper_212: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Trooper";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),212] spawn FST_OCRandomizers_fnc_clonetrooper;";
+		};
+	};
+	class FST_OC_Auto_212: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Autorifleman";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),212] spawn FST_OCRandomizers_fnc_cloneauto;";
+		};
+	};
+	class FST_OC_Mark_212: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Marksman";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),212] spawn FST_OCRandomizers_fnc_clonemark;";
+		};
+	};
+	class FST_OC_AT_212: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Antitank";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),212] spawn FST_OCRandomizers_fnc_cloneat;";
+		};
+	};
+	class FST_OC_CQB_212: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Close Combat Trooper";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),212] spawn FST_OCRandomizers_fnc_clonecqb;";
+		};
+	};
+	class FST_OC_RTO_212: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Radio Operator";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),212] spawn FST_OCRandomizers_fnc_clonerto;";
+		};
+	};
+	class FST_OC_Medic_212: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Medic";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),212] spawn FST_OCRandomizers_fnc_clonemedic;";
+		};
+		attendant=1;
+	};
+	class FST_OC_EOD_212: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Combat Engineer";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),212] spawn FST_OCRandomizers_fnc_cloneeod;";
+		};
+		engineer=1;
+		canDecativateMines=1;
+	};
+	class FST_OC_Tanker_212: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Tanker";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),212] spawn FST_OCRandomizers_fnc_clonetank;";
+		};
+		engineer=1;
+	};
+	class FST_OC_FTL_212: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Fire Team Lead";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),212] spawn FST_OCRandomizers_fnc_cloneftl;";
+		};
+	};
+	class FST_OC_SL_212: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Squad Lead";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),212] spawn FST_OCRandomizers_fnc_clonesl;";
+		};
+	};
+	class FST_OC_Commander_212: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Commander";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),212] spawn FST_OCRandomizers_fnc_clonecommander;";
+		};
+	};
+	class FST_OC_Trooper_212_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Trooper [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'212c'] spawn FST_OCRandomizers_fnc_clonetrooper;";
+		};
+	};
+	class FST_OC_Auto_212_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Autorifleman [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'212c'] spawn FST_OCRandomizers_fnc_cloneauto;";
+		};
+	};
+	class FST_OC_Mark_212_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Marksman [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'212c'] spawn FST_OCRandomizers_fnc_clonemark;";
+		};
+	};
+	class FST_OC_AT_212_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Antitank [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'212c'] spawn FST_OCRandomizers_fnc_cloneat;";
+		};
+	};
+	class FST_OC_CQB_212_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Close Combat Trooper [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'212c'] spawn FST_OCRandomizers_fnc_clonecqb;";
+		};
+	};
+	class FST_OC_RTO_212_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Radio Operator [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'212c'] spawn FST_OCRandomizers_fnc_clonerto;";
+		};
+	};
+	class FST_OC_Medic_212_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Medic [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'212c'] spawn FST_OCRandomizers_fnc_clonemedic;";
+		};
+		attendant=1;
+	};
+	class FST_OC_EOD_212_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Combat Engineer [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'212c'] spawn FST_OCRandomizers_fnc_cloneeod;";
+		};
+		engineer=1;
+		canDecativateMines=1;
+	};
+	class FST_OC_FTL_212_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Fire Team Lead [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'212c'] spawn FST_OCRandomizers_fnc_cloneftl;";
+		};
+	};
+	class FST_OC_SL_212_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Squad Lead [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'212c'] spawn FST_OCRandomizers_fnc_clonesl;";
+		};
+	};
+	class FST_OC_Commander_212_C: FST_bodyGlove
+	{
+		scope=2;
+		scopeCurator=2;
+        side=1;
+		displayName="[41st] 212th Clone Commander [Cold]";
+		author="Tooka";
+		uniformAccessories[]={};
+		nakedUniform="FST_Uniform_Bodyglove";
+		uniformClass="FST_212_Uniform_Cold";
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_OtherClones";
+		weapons[]={};
+		Items[]={};
+		linkedItems[]={};
+		magazines[]={};
+		class EventHandlers
+		{
+			init= "[(_this select 0),'212c'] spawn FST_OCRandomizers_fnc_clonecommander;";
 		};
 	};
 	class FST_OC_Trooper_69: FST_bodyGlove
@@ -2241,6 +3920,165 @@ class cfgGroups
 						position[]={1,-1,0};
 					};
 				};
+				class FST_S_501C_Squad
+				{
+					name="[41st] 501st Clone Squad [Cold]";
+					faction="FST_Faction";
+					side=1;
+					class Unit0
+					{
+						side=1;
+						vehicle="FST_OC_SL_501_C";
+						rank="SERGEANT";
+						position[]={1,-0,0};
+					};
+					class Unit1
+					{
+						side=1;
+						vehicle="FST_OC_RTO_501_C";
+						rank="PRIVATE";
+						position[]={1,-1,0};
+					};
+					class Unit2
+					{
+						side=1;
+						vehicle="FST_OC_FTL_501_C";
+						rank="CORPORAL";
+						position[]={1,-2,0};
+					};
+					class Unit3
+					{
+						side=1;
+						vehicle="FST_OC_FTL_501_C";
+						rank="CORPORAL";
+						position[]={1,-3,0};
+					};
+					class Unit4
+					{
+						side=1;
+						vehicle="FST_OC_Auto_501_C";
+						rank="PRIVATE";
+						position[]={1,-4,0};
+					};
+					class Unit5
+					{
+						side=1;
+						vehicle="FST_OC_Auto_501_C";
+						rank="PRIVATE";
+						position[]={1,-5,0};
+					};
+					class Unit6
+					{
+						side=1;
+						vehicle="FST_OC_Mark_501_C";
+						rank="PRIVATE";
+						position[]={1,-6,0};
+					};
+					class Unit7
+					{
+						side=1;
+						vehicle="FST_OC_CQB_501_C";
+						rank="PRIVATE";
+						position[]={0,-0,0};
+					};
+					class Unit8
+					{
+						side=1;
+						vehicle="FST_OC_AT_501_C";
+						rank="PRIVATE";
+						position[]={0,-1,0};
+					};
+					class Unit9
+					{
+						side=1;
+						vehicle="FST_OC_EOD_501_C";
+						rank="PRIVATE";
+						position[]={0,-2,0};
+					};
+					class Unit10
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_501_C";
+						rank="PRIVATE";
+						position[]={0,-3,0};
+					};
+					class Unit11
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_501_C";
+						rank="PRIVATE";
+						position[]={0,-4,0};
+					};
+					class Unit12
+					{
+						side=1;
+						vehicle="FST_OC_Medic_501_C";
+						rank="PRIVATE";
+						position[]={0,-5,0};
+					};
+					class Unit13
+					{
+						side=1;
+						vehicle="FST_OC_Medic_501_C";
+						rank="PRIVATE";
+						position[]={0,-6,0};
+					};
+				};
+				class FST_S_501C_Fireteam
+				{
+					name="[41st] 501st Clone Fireteam [Cold]";
+					faction="FST_Faction";
+					side=1;
+					class Unit0
+					{
+						side=1;
+						vehicle="FST_OC_FTL_501_C";
+						rank="CORPORAL";
+						position[]={1,-0,0};
+					};
+					class Unit1
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_501_C";
+						rank="PRIVATE";
+						position[]={1,-1,0};
+					};
+					class Unit2
+					{
+						side=1;
+						vehicle="FST_OC_Auto_501_C";
+						rank="PRIVATE";
+						position[]={1,-2,0};
+					};
+					class Unit3
+					{
+						side=1;
+						vehicle="FST_OC_AT_501_C";
+						rank="PRIVATE";
+						position[]={1,-3,0};
+					};
+					class Unit4
+					{
+						side=1;
+						vehicle="FST_OC_CQB_501_C";
+						rank="PRIVATE";
+						position[]={0,-0,0};
+					};
+					class Unit5
+					{
+						side=1;
+						vehicle="FST_OC_EOD_501_C";
+						rank="PRIVATE";
+						position[]={0,-1,0};
+					};
+					class Unit6
+					{
+						side=1;
+						vehicle="FST_OC_Medic_501_C";
+						rank="PRIVATE";
+						position[]={0,-2,0};
+					};
+				};
 				class FST_S_104_Squad
 				{
 					name="[41st] 104th Clone Squad";
@@ -2432,6 +4270,165 @@ class cfgGroups
 						vehicle="FST_OC_Tanker_104";
 						rank="PRIVATE";
 						position[]={1,-1,0};
+					};
+				};
+				class FST_S_104C_Squad
+				{
+					name="[41st] 104th Clone Squad [Cold]";
+					faction="FST_Faction";
+					side=1;
+					class Unit0
+					{
+						side=1;
+						vehicle="FST_OC_SL_104_C";
+						rank="SERGEANT";
+						position[]={1,-0,0};
+					};
+					class Unit1
+					{
+						side=1;
+						vehicle="FST_OC_RTO_104_C";
+						rank="PRIVATE";
+						position[]={1,-1,0};
+					};
+					class Unit2
+					{
+						side=1;
+						vehicle="FST_OC_FTL_104_C";
+						rank="CORPORAL";
+						position[]={1,-2,0};
+					};
+					class Unit3
+					{
+						side=1;
+						vehicle="FST_OC_FTL_104_C";
+						rank="CORPORAL";
+						position[]={1,-3,0};
+					};
+					class Unit4
+					{
+						side=1;
+						vehicle="FST_OC_Auto_104_C";
+						rank="PRIVATE";
+						position[]={1,-4,0};
+					};
+					class Unit5
+					{
+						side=1;
+						vehicle="FST_OC_Auto_104_C";
+						rank="PRIVATE";
+						position[]={1,-5,0};
+					};
+					class Unit6
+					{
+						side=1;
+						vehicle="FST_OC_Mark_104_C";
+						rank="PRIVATE";
+						position[]={1,-6,0};
+					};
+					class Unit7
+					{
+						side=1;
+						vehicle="FST_OC_CQB_104_C";
+						rank="PRIVATE";
+						position[]={0,-0,0};
+					};
+					class Unit8
+					{
+						side=1;
+						vehicle="FST_OC_AT_104_C";
+						rank="PRIVATE";
+						position[]={0,-1,0};
+					};
+					class Unit9
+					{
+						side=1;
+						vehicle="FST_OC_EOD_104_C";
+						rank="PRIVATE";
+						position[]={0,-2,0};
+					};
+					class Unit10
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_104_C";
+						rank="PRIVATE";
+						position[]={0,-3,0};
+					};
+					class Unit11
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_104_C";
+						rank="PRIVATE";
+						position[]={0,-4,0};
+					};
+					class Unit12
+					{
+						side=1;
+						vehicle="FST_OC_Medic_104_C";
+						rank="PRIVATE";
+						position[]={0,-5,0};
+					};
+					class Unit13
+					{
+						side=1;
+						vehicle="FST_OC_Medic_104_C";
+						rank="PRIVATE";
+						position[]={0,-6,0};
+					};
+				};
+				class FST_S_104C_Fireteam
+				{
+					name="[41st] 104th Clone Fireteam [Cold]";
+					faction="FST_Faction";
+					side=1;
+					class Unit0
+					{
+						side=1;
+						vehicle="FST_OC_FTL_104_C";
+						rank="CORPORAL";
+						position[]={1,-0,0};
+					};
+					class Unit1
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_104_C";
+						rank="PRIVATE";
+						position[]={1,-1,0};
+					};
+					class Unit2
+					{
+						side=1;
+						vehicle="FST_OC_Auto_104_C";
+						rank="PRIVATE";
+						position[]={1,-2,0};
+					};
+					class Unit3
+					{
+						side=1;
+						vehicle="FST_OC_AT_104_C";
+						rank="PRIVATE";
+						position[]={1,-3,0};
+					};
+					class Unit4
+					{
+						side=1;
+						vehicle="FST_OC_CQB_104_C";
+						rank="PRIVATE";
+						position[]={0,-0,0};
+					};
+					class Unit5
+					{
+						side=1;
+						vehicle="FST_OC_EOD_104_C";
+						rank="PRIVATE";
+						position[]={0,-1,0};
+					};
+					class Unit6
+					{
+						side=1;
+						vehicle="FST_OC_Medic_104_C";
+						rank="PRIVATE";
+						position[]={0,-2,0};
 					};
 				};
 				class FST_S_327_Squad
@@ -2818,6 +4815,517 @@ class cfgGroups
 						vehicle="FST_OC_Tanker_327_E";
 						rank="PRIVATE";
 						position[]={1,-1,0};
+					};
+				};
+				class FST_S_327C_Squad
+				{
+					name="[41st] 327th Clone Squad [Cold]";
+					faction="FST_Faction";
+					side=1;
+					class Unit0
+					{
+						side=1;
+						vehicle="FST_OC_SL_327_C";
+						rank="SERGEANT";
+						position[]={1,-0,0};
+					};
+					class Unit1
+					{
+						side=1;
+						vehicle="FST_OC_RTO_327_C";
+						rank="PRIVATE";
+						position[]={1,-1,0};
+					};
+					class Unit2
+					{
+						side=1;
+						vehicle="FST_OC_FTL_327_C";
+						rank="CORPORAL";
+						position[]={1,-2,0};
+					};
+					class Unit3
+					{
+						side=1;
+						vehicle="FST_OC_FTL_327_C";
+						rank="CORPORAL";
+						position[]={1,-3,0};
+					};
+					class Unit4
+					{
+						side=1;
+						vehicle="FST_OC_Auto_327_C";
+						rank="PRIVATE";
+						position[]={1,-4,0};
+					};
+					class Unit5
+					{
+						side=1;
+						vehicle="FST_OC_Auto_327_C";
+						rank="PRIVATE";
+						position[]={1,-5,0};
+					};
+					class Unit6
+					{
+						side=1;
+						vehicle="FST_OC_Mark_327_C";
+						rank="PRIVATE";
+						position[]={1,-6,0};
+					};
+					class Unit7
+					{
+						side=1;
+						vehicle="FST_OC_CQB_327_C";
+						rank="PRIVATE";
+						position[]={0,-0,0};
+					};
+					class Unit8
+					{
+						side=1;
+						vehicle="FST_OC_AT_327_C";
+						rank="PRIVATE";
+						position[]={0,-1,0};
+					};
+					class Unit9
+					{
+						side=1;
+						vehicle="FST_OC_EOD_327_C";
+						rank="PRIVATE";
+						position[]={0,-2,0};
+					};
+					class Unit10
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_327_C";
+						rank="PRIVATE";
+						position[]={0,-3,0};
+					};
+					class Unit11
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_327_C";
+						rank="PRIVATE";
+						position[]={0,-4,0};
+					};
+					class Unit12
+					{
+						side=1;
+						vehicle="FST_OC_Medic_327_C";
+						rank="PRIVATE";
+						position[]={0,-5,0};
+					};
+					class Unit13
+					{
+						side=1;
+						vehicle="FST_OC_Medic_327_C";
+						rank="PRIVATE";
+						position[]={0,-6,0};
+					};
+				};
+				class FST_S_327C_Fireteam
+				{
+					name="[41st] 327th Clone Fireteam [Cold]";
+					faction="FST_Faction";
+					side=1;
+					class Unit0
+					{
+						side=1;
+						vehicle="FST_OC_FTL_327_C";
+						rank="CORPORAL";
+						position[]={1,-0,0};
+					};
+					class Unit1
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_327_C";
+						rank="PRIVATE";
+						position[]={1,-1,0};
+					};
+					class Unit2
+					{
+						side=1;
+						vehicle="FST_OC_Auto_327_C";
+						rank="PRIVATE";
+						position[]={1,-2,0};
+					};
+					class Unit3
+					{
+						side=1;
+						vehicle="FST_OC_AT_327_C";
+						rank="PRIVATE";
+						position[]={1,-3,0};
+					};
+					class Unit4
+					{
+						side=1;
+						vehicle="FST_OC_CQB_327_C";
+						rank="PRIVATE";
+						position[]={0,-0,0};
+					};
+					class Unit5
+					{
+						side=1;
+						vehicle="FST_OC_EOD_327_C";
+						rank="PRIVATE";
+						position[]={0,-1,0};
+					};
+					class Unit6
+					{
+						side=1;
+						vehicle="FST_OC_Medic_327_C";
+						rank="PRIVATE";
+						position[]={0,-2,0};
+					};
+				};
+				class FST_S_212_Squad
+				{
+					name="[41st] 212th Clone Squad";
+					faction="FST_Faction";
+					side=1;
+					class Unit0
+					{
+						side=1;
+						vehicle="FST_OC_SL_212";
+						rank="SERGEANT";
+						position[]={1,-0,0};
+					};
+					class Unit1
+					{
+						side=1;
+						vehicle="FST_OC_RTO_212";
+						rank="PRIVATE";
+						position[]={1,-1,0};
+					};
+					class Unit2
+					{
+						side=1;
+						vehicle="FST_OC_FTL_212";
+						rank="CORPORAL";
+						position[]={1,-2,0};
+					};
+					class Unit3
+					{
+						side=1;
+						vehicle="FST_OC_FTL_212";
+						rank="CORPORAL";
+						position[]={1,-3,0};
+					};
+					class Unit4
+					{
+						side=1;
+						vehicle="FST_OC_Auto_212";
+						rank="PRIVATE";
+						position[]={1,-4,0};
+					};
+					class Unit5
+					{
+						side=1;
+						vehicle="FST_OC_Auto_212";
+						rank="PRIVATE";
+						position[]={1,-5,0};
+					};
+					class Unit6
+					{
+						side=1;
+						vehicle="FST_OC_Mark_212";
+						rank="PRIVATE";
+						position[]={1,-6,0};
+					};
+					class Unit7
+					{
+						side=1;
+						vehicle="FST_OC_CQB_212";
+						rank="PRIVATE";
+						position[]={0,-0,0};
+					};
+					class Unit8
+					{
+						side=1;
+						vehicle="FST_OC_AT_212";
+						rank="PRIVATE";
+						position[]={0,-1,0};
+					};
+					class Unit9
+					{
+						side=1;
+						vehicle="FST_OC_EOD_212";
+						rank="PRIVATE";
+						position[]={0,-2,0};
+					};
+					class Unit10
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_212";
+						rank="PRIVATE";
+						position[]={0,-3,0};
+					};
+					class Unit11
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_212";
+						rank="PRIVATE";
+						position[]={0,-4,0};
+					};
+					class Unit12
+					{
+						side=1;
+						vehicle="FST_OC_Medic_212";
+						rank="PRIVATE";
+						position[]={0,-5,0};
+					};
+					class Unit13
+					{
+						side=1;
+						vehicle="FST_OC_Medic_212";
+						rank="PRIVATE";
+						position[]={0,-6,0};
+					};
+				};
+				class FST_S_212_Fireteam
+				{
+					name="[41st] 212th Clone Fireteam";
+					faction="FST_Faction";
+					side=1;
+					class Unit0
+					{
+						side=1;
+						vehicle="FST_OC_FTL_212";
+						rank="CORPORAL";
+						position[]={1,-0,0};
+					};
+					class Unit1
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_212";
+						rank="PRIVATE";
+						position[]={1,-1,0};
+					};
+					class Unit2
+					{
+						side=1;
+						vehicle="FST_OC_Auto_212";
+						rank="PRIVATE";
+						position[]={1,-2,0};
+					};
+					class Unit3
+					{
+						side=1;
+						vehicle="FST_OC_AT_212";
+						rank="PRIVATE";
+						position[]={1,-3,0};
+					};
+					class Unit4
+					{
+						side=1;
+						vehicle="FST_OC_CQB_212";
+						rank="PRIVATE";
+						position[]={0,-0,0};
+					};
+					class Unit5
+					{
+						side=1;
+						vehicle="FST_OC_EOD_212";
+						rank="PRIVATE";
+						position[]={0,-1,0};
+					};
+					class Unit6
+					{
+						side=1;
+						vehicle="FST_OC_Medic_212";
+						rank="PRIVATE";
+						position[]={0,-2,0};
+					};
+				};
+				class FST_S_212_Tankers
+				{
+					name="[41st] 212th Vehicle Crew";
+					faction="FST_Faction";
+					side=1;
+					class Unit0
+					{
+						side=1;
+						vehicle="FST_OC_Tanker_212";
+						rank="PRIVATE";
+						position[]={0,-0,0};
+					};
+					class Unit1
+					{
+						side=1;
+						vehicle="FST_OC_Tanker_212";
+						rank="PRIVATE";
+						position[]={0,-1,0};
+					};
+					class Unit2
+					{
+						side=1;
+						vehicle="FST_OC_Tanker_212";
+						rank="PRIVATE";
+						position[]={1,-0,0};
+					};
+					class Unit3
+					{
+						side=1;
+						vehicle="FST_OC_Tanker_212";
+						rank="PRIVATE";
+						position[]={1,-1,0};
+					};
+				};
+				class FST_S_212C_Squad
+				{
+					name="[41st] 212th Clone Squad [Cold]";
+					faction="FST_Faction";
+					side=1;
+					class Unit0
+					{
+						side=1;
+						vehicle="FST_OC_SL_212_C";
+						rank="SERGEANT";
+						position[]={1,-0,0};
+					};
+					class Unit1
+					{
+						side=1;
+						vehicle="FST_OC_RTO_212_C";
+						rank="PRIVATE";
+						position[]={1,-1,0};
+					};
+					class Unit2
+					{
+						side=1;
+						vehicle="FST_OC_FTL_212_C";
+						rank="CORPORAL";
+						position[]={1,-2,0};
+					};
+					class Unit3
+					{
+						side=1;
+						vehicle="FST_OC_FTL_212_C";
+						rank="CORPORAL";
+						position[]={1,-3,0};
+					};
+					class Unit4
+					{
+						side=1;
+						vehicle="FST_OC_Auto_212_C";
+						rank="PRIVATE";
+						position[]={1,-4,0};
+					};
+					class Unit5
+					{
+						side=1;
+						vehicle="FST_OC_Auto_212_C";
+						rank="PRIVATE";
+						position[]={1,-5,0};
+					};
+					class Unit6
+					{
+						side=1;
+						vehicle="FST_OC_Mark_212_C";
+						rank="PRIVATE";
+						position[]={1,-6,0};
+					};
+					class Unit7
+					{
+						side=1;
+						vehicle="FST_OC_CQB_212_C";
+						rank="PRIVATE";
+						position[]={0,-0,0};
+					};
+					class Unit8
+					{
+						side=1;
+						vehicle="FST_OC_AT_212_C";
+						rank="PRIVATE";
+						position[]={0,-1,0};
+					};
+					class Unit9
+					{
+						side=1;
+						vehicle="FST_OC_EOD_212_C";
+						rank="PRIVATE";
+						position[]={0,-2,0};
+					};
+					class Unit10
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_212_C";
+						rank="PRIVATE";
+						position[]={0,-3,0};
+					};
+					class Unit11
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_212_C";
+						rank="PRIVATE";
+						position[]={0,-4,0};
+					};
+					class Unit12
+					{
+						side=1;
+						vehicle="FST_OC_Medic_212_C";
+						rank="PRIVATE";
+						position[]={0,-5,0};
+					};
+					class Unit13
+					{
+						side=1;
+						vehicle="FST_OC_Medic_212_C";
+						rank="PRIVATE";
+						position[]={0,-6,0};
+					};
+				};
+				class FST_S_212C_Fireteam
+				{
+					name="[41st] 212th Clone Fireteam [Cold]";
+					faction="FST_Faction";
+					side=1;
+					class Unit0
+					{
+						side=1;
+						vehicle="FST_OC_FTL_212_C";
+						rank="CORPORAL";
+						position[]={1,-0,0};
+					};
+					class Unit1
+					{
+						side=1;
+						vehicle="FST_OC_Trooper_212_C";
+						rank="PRIVATE";
+						position[]={1,-1,0};
+					};
+					class Unit2
+					{
+						side=1;
+						vehicle="FST_OC_Auto_212_C";
+						rank="PRIVATE";
+						position[]={1,-2,0};
+					};
+					class Unit3
+					{
+						side=1;
+						vehicle="FST_OC_AT_212_C";
+						rank="PRIVATE";
+						position[]={1,-3,0};
+					};
+					class Unit4
+					{
+						side=1;
+						vehicle="FST_OC_CQB_212_C";
+						rank="PRIVATE";
+						position[]={0,-0,0};
+					};
+					class Unit5
+					{
+						side=1;
+						vehicle="FST_OC_EOD_212_C";
+						rank="PRIVATE";
+						position[]={0,-1,0};
+					};
+					class Unit6
+					{
+						side=1;
+						vehicle="FST_OC_Medic_212_C";
+						rank="PRIVATE";
+						position[]={0,-2,0};
 					};
 				};
 				class FST_S_69_Squad
