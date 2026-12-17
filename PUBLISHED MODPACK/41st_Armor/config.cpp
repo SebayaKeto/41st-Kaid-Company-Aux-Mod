@@ -136,11 +136,8 @@ class CfgPatches
 			"FST_P2_Lancer",
 			"FST_P2_Lancer_Dirty",
 			"FST_P2_Deacon",
-			/*
-			OLD HOTSHOT
-			"FST_P2_Hotshot",
-			"FST_P2_Hotshot_Dirty",
-			*/
+			"FST_P2_Sharkbait",
+			"FST_P2_Sharkbait_Dirty",
 			"FST_P2_Cursed",
 			"FST_P2_Cursed_Dirty",
 			"FST_P2_Corpse",
@@ -369,6 +366,8 @@ class CfgPatches
 			"FST_P2_Smiley",
 			"FST_P2_Hotshot",
 			"FST_P2_Monk",
+			"FST_P2_Kernel",
+			"FST_P2_Gecko",
 			"FST_P2_Gode",
 			"FST_P2_Prime",
 			"FST_P2_Evox",
@@ -8235,6 +8234,17 @@ class CfgWeapons
 			"41st_Armor\Data\Helmets\FST_Crewman_Helmet_Mk2_Overwatch_Dirty.paa"
 		};
 	};
+	class FST_Crewman_Helmet_Mk2_Mox: FST_Crewman_Helmet_Mk2
+	{
+		scope=2;
+		author="House";
+		displayName="[41st] Crewman Helmet Mk2 (Mox)";
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Armor\Data\Helmets\FST_Crewman_Helmet_Mk2_Mox.paa",
+			"41st_Armor\Data\Helmets\FST_Crewman_Helmet_Mk2_Mox.paa"
+		};
+	};
 	class FST_Crewman_Helmet_Mk2_Omen: FST_Crewman_Helmet_Mk2
 	{
 		scope=2;
@@ -8558,30 +8568,26 @@ class CfgWeapons
 			"41st_Armor\Data\Helmets\FST_Crewman_Helmet_Oak.paa"
 		};
 	};
-	/*
-	OLD HOTSHOT
-	class FST_Crewman_Helmet_Hotshot: FST_Crewman_Helmet
+	class FST_Crewman_Helmet_Sharkbait: FST_Crewman_Helmet
 	{
 		scope=2;
 		author="Daara";
-		displayName="[41st] Crewman Helmet (Hotshot)";
+		displayName="[41st] Crewman Helmet (Sharkbait)";
 		hiddenSelectionsTextures[]=
 		{
-			"41st_Armor\Data\Helmets\FST_Crewman_Helmet_Hotshot.paa"
+			"41st_Armor\Data\Helmets\FST_Crewman_Helmet_Sharkbait.paa"
 		};
 	};
-	
-	class FST_Crewman_Helmet_Hotshot_Dirty: FST_Crewman_Helmet
+	class FST_Crewman_Helmet_Sharkbait_Dirty: FST_Crewman_Helmet
 	{
 		scope=2;
 		author="Gold";
-		displayName="[41st] Crewman Helmet (Hotshot/Dirty)";
+		displayName="[41st] Crewman Helmet (Sharkbait/Dirty)";
 		hiddenSelectionsTextures[]=
 		{
-			"41st_Armor\Data\Helmets\FST_Crewman_Helmet_Hotshot_Dirty.paa"
+			"41st_Armor\Data\Helmets\FST_Crewman_Helmet_Sharkbait_Dirty.paa"
 		};
 	};
-	*/
 	class FST_Crewman_Helmet_Harlequin_Dirty: FST_Crewman_Helmet
 	{
 		scope=2;
@@ -9052,6 +9058,18 @@ class CfgWeapons
 		hiddenSelectionsTextures[]=
 		{
 			"41st_Armor\data\Helmets\FST_P1_Pilot_Helmet_Monk.paa",
+			"ls\core\addons\characters_clone_legacy\helmets\phase1Pilot\data\lifesupport_co.paa",
+			"ls\core\addons\characters_clone_legacy\helmets\phase1Pilot\data\visor_co.paa"
+		};
+	};
+	class FST_Pilot_P1_Helmet_Engie: FST_Pilot_P1_Helmet
+	{
+		author="House";
+		scope=2;
+		displayName="[41st] P1 Pilot Helmet [Engie]";
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Armor\data\Helmets\FST_P1_Pilot_Helmet_Engie.paa",
 			"ls\core\addons\characters_clone_legacy\helmets\phase1Pilot\data\lifesupport_co.paa",
 			"ls\core\addons\characters_clone_legacy\helmets\phase1Pilot\data\visor_co.paa"
 		};
@@ -14643,29 +14661,26 @@ class FST_BARC_Helmet_Evox: FST_BARC_Helmet
             "41st_Armor\Data\Helmets\FST_P2_Helmet_Paymos.paa"
         };
     };
-	/*
-	OLD HOTSHOT
-	class FST_P2_Helmet_Hotshot: FST_P2_Helmet_Base
+	class FST_P2_Helmet_Sharkbait: FST_P2_Helmet_Base
 	{
 		author="Daara";
 		scope=2;
-		displayName="[41st] P2 Helmet [Hotshot]";
+		displayName="[41st] P2 Helmet [Sharkbait]";
 		hiddenSelectionsTextures[]=
 		{
-			"41st_Armor\Data\Helmets\FST_P2_Helmet_Hotshot.paa"
+			"41st_Armor\Data\Helmets\FST_P2_Helmet_Sharkbait.paa"
 		};
 	};
-	class FST_P2_Helmet_Hotshot_Dirty: FST_P2_Helmet_Base
+	class FST_P2_Helmet_Sharkbait_Dirty: FST_P2_Helmet_Base
 	{
 		author="Steel";
 		scope=2;
-		displayName="[41st] P2 Helmet [Hotshot/Dirty]";
+		displayName="[41st] P2 Helmet [Sharkbait/Dirty]";
 		hiddenSelectionsTextures[]=
 		{
-			"41st_Armor\Data\Helmets\FST_P2_Helmet_Hotshot_Dirty.paa"
+			"41st_Armor\Data\Helmets\FST_P2_Helmet_Sharkbait_Dirty.paa"
 		};
 	};
-	*/
 	class FST_P2_Helmet_Pope: FST_P2_Helmet_Base
 	{
 		author="Daara";
@@ -16331,6 +16346,34 @@ class FST_BARC_Helmet_Evox: FST_BARC_Helmet
 			mass=15;
 		};
 	};
+	class FST_Uniform_Kernel: JLTS_CloneArmor
+	{
+		author="House";
+		picture="\MRC\JLTS\characters\CloneArmor\data\ui\CloneArmor_ui_ca.paa";
+		displayName="[41st] P2 Armor [Kernel]";
+		class ItemInfo: UniformItem
+		{
+			uniformModel="";
+			uniformClass="FST_P2_Kernel";
+			uniformType="Neopren";
+			containerClass="Supply180";
+			mass=15;
+		};
+	};
+	class FST_Uniform_Gecko: JLTS_CloneArmor
+	{
+		author="House";
+		picture="\MRC\JLTS\characters\CloneArmor\data\ui\CloneArmor_ui_ca.paa";
+		displayName="[41st] P2 Armor [Gecko]";
+		class ItemInfo: UniformItem
+		{
+			uniformModel="";
+			uniformClass="FST_P2_Gecko";
+			uniformType="Neopren";
+			containerClass="Supply180";
+			mass=15;
+		};
+	};
 	class FST_Uniform_Prime: JLTS_CloneArmor
 	{
 		author="Daara";
@@ -17129,37 +17172,34 @@ class FST_BARC_Helmet_Evox: FST_BARC_Helmet
 			mass=15;
 		};
 	};
-	/*
-	OLD HOTSHOT
- 	class FST_Uniform_Hotshot: JLTS_CloneArmor
+ 	class FST_Uniform_Sharkbait: JLTS_CloneArmor
 	{
 		author="Gold";
 		picture="\MRC\JLTS\characters\CloneArmor\data\ui\CloneArmor_ui_ca.paa";
-		displayName="[41st] P2 Armor [Hotshot]";
+		displayName="[41st] P2 Armor [Sharkbait]";
 		class ItemInfo: UniformItem
 		{
 			uniformModel="";
-			uniformClass="FST_P2_Hotshot";
+			uniformClass="FST_P2_Sharkbait";
 			uniformType="Neopren";
 			containerClass="Supply180";
 			mass=15;
 		};
 	};
-	class FST_Uniform_Hotshot_Dirty: JLTS_CloneArmor
+	class FST_Uniform_Sharkbait_Dirty: JLTS_CloneArmor
 	{
 		author="Gold";
 		picture="\MRC\JLTS\characters\CloneArmor\data\ui\CloneArmor_ui_ca.paa";
-		displayName="[41st] P2 Armor [Hotshot/Dirty]";
+		displayName="[41st] P2 Armor [Sharkbait/Dirty]";
 		class ItemInfo: UniformItem
 		{
 			uniformModel="";
-			uniformClass="FST_P2_Hotshot_Dirty";
+			uniformClass="FST_P2_Sharkbait_Dirty";
 			uniformType="Neopren";
 			containerClass="Supply180";
 			mass=15;
 		};
 	};
-	*/
  	class FST_Uniform_Vengence: JLTS_CloneArmor
 	{
 		author="Gold";
@@ -37815,6 +37855,116 @@ class CfgVehicles
 			"JLTS_clone_comlink"
 		};
 	};
+	class FST_P2_Kernel: FST_Trooper_P2_DC15S
+	{
+		author="House";
+		displayName="[41st] CT-3711 'Kernel'";
+		scope=2;
+		Backpack="";
+		side=1;
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_Customs_Subfaction";
+		uniformclass="FST_Uniform_Kernel";
+		model="\MRC\JLTS\characters\CloneArmor\CloneArmor.p3d";
+		hiddenSelections[]=
+		{
+			"camo1",
+			"camo2",
+		};
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Armor\Data\Uniforms\FST_P2_BodyUpper_Kernel.paa",
+			"41st_Armor\Data\Uniforms\FST_P2_BodyLower_Kernel.paa",
+		};
+		weapons[]=
+		{
+			"JLTS_CloneBinocular",
+			"Throw",
+			"Put"
+		};
+		respawnWeapons[]=
+		{
+			"JLTS_CloneBinocular",
+			"Throw",
+			"Put"
+		};
+		linkedItems[]=
+		{
+			"FST_P2_Helmet_Kernel",
+			"FST_base_Vest",
+			"ItemMap",
+			"ItemGPS",
+			"ItemCompass",
+			"ItemWatch",
+			"JLTS_clone_comlink"
+		};
+		respawnLinkedItems[]=
+		{
+			"FST_P2_Helmet_Kernel",
+			"FST_base_Vest",
+			"ItemMap",
+			"ItemGPS",
+			"ItemCompass",
+			"ItemWatch",
+			"JLTS_clone_comlink"
+		};
+	};
+	class FST_P2_Gecko: FST_Trooper_P2_DC15S
+	{
+		author="House";
+		displayName="[41st] CT-1114 'Gecko'";
+		scope=2;
+		Backpack="";
+		side=1;
+		role="Rifleman";
+		faction="FST_Faction";
+		editorSubcategory="FST_Customs_Subfaction";
+		uniformclass="FST_Uniform_Gecko";
+		model="\MRC\JLTS\characters\CloneArmor\CloneArmor.p3d";
+		hiddenSelections[]=
+		{
+			"camo1",
+			"camo2",
+		};
+		hiddenSelectionsTextures[]=
+		{
+			"41st_Armor\Data\Uniforms\FST_P2_BodyUpper_Gecko.paa",
+			"41st_Armor\Data\Uniforms\FST_P2_BodyLower_Gecko.paa",
+		};
+		weapons[]=
+		{
+			"JLTS_CloneBinocular",
+			"Throw",
+			"Put"
+		};
+		respawnWeapons[]=
+		{
+			"JLTS_CloneBinocular",
+			"Throw",
+			"Put"
+		};
+		linkedItems[]=
+		{
+			"FST_AB_Helmet_Gecko",
+			"FST_base_Vest",
+			"ItemMap",
+			"ItemGPS",
+			"ItemCompass",
+			"ItemWatch",
+			"JLTS_clone_comlink"
+		};
+		respawnLinkedItems[]=
+		{
+			"FST_AB_Helmet_Gecko",
+			"FST_base_Vest",
+			"ItemMap",
+			"ItemGPS",
+			"ItemCompass",
+			"ItemWatch",
+			"JLTS_clone_comlink"
+		};
+	};
 	class FST_P2_Debt: FST_Trooper_P2_DC15S
 	{
 		author="House";
@@ -41248,19 +41398,17 @@ class CfgVehicles
 			"JLTS_clone_comlink"
 		};
 	};
-	/*
-	OLD HOTSHOT
- 	class FST_P2_Hotshot: FST_Trooper_P2_DC15S
+ 	class FST_P2_Sharkbait: FST_Trooper_P2_DC15S
 	{
 		author="Gold";
-		displayName="[41st] CT-0133 'Hotshot'";
+		displayName="[41st] CT-0133 'Sharkbait'";
 		scope=2;
 		Backpack="";
 		side=1;
 		role="Rifleman";
 		faction="FST_Faction";
 		editorSubcategory="FST_Customs_Subfaction";
-		uniformclass="FST_Uniform_Hotshot";
+		uniformclass="FST_Uniform_Sharkbait";
 		model="\MRC\JLTS\characters\CloneArmor\CloneArmor.p3d";
 		hiddenSelections[]=
 		{
@@ -41269,8 +41417,8 @@ class CfgVehicles
 		};
 		hiddenSelectionsTextures[]=
 		{
-			"41st_Armor\Data\Uniforms\FST_P2_BodyUpper_Hotshot.Paa",
-			"41st_Armor\Data\Uniforms\FST_P2_BodyLower_Hotshot.Paa",
+			"41st_Armor\Data\Uniforms\FST_P2_BodyUpper_Sharkbait.Paa",
+			"41st_Armor\Data\Uniforms\FST_P2_BodyLower_Sharkbait.Paa",
 		};
 		weapons[]=
 		{
@@ -41286,7 +41434,7 @@ class CfgVehicles
 		};
 		linkedItems[]=
 		{
-			"FST_P2_Helmet_Hotshot",
+			"FST_P2_Helmet_Sharkbait",
 			"FST_base_Vest",
 			"ItemMap",
 			"ItemGPS",
@@ -41296,7 +41444,7 @@ class CfgVehicles
 		};
 		respawnLinkedItems[]=
 		{
-			"FST_P2_Helmet_Hotshot",
+			"FST_P2_Helmet_Sharkbait",
 			"FST_base_Vest",
 			"ItemMap",
 			"ItemGPS",
@@ -41305,17 +41453,17 @@ class CfgVehicles
 			"JLTS_clone_comlink"
 		};
 	};
-	class FST_P2_Hotshot_Dirty: FST_Trooper_P2_DC15S
+	class FST_P2_Sharkbait_Dirty: FST_Trooper_P2_DC15S
 	{
 		author="Gold";
-		displayName="[41st] CT-0133 'Hotshot/Dirty'";
+		displayName="[41st] CT-0133 'Sharkbait/Dirty'";
 		scope=2;
 		Backpack="";
 		side=1;
 		role="Rifleman";
 		faction="FST_Faction";
 		editorSubcategory="FST_Customs_Subfaction";
-		uniformclass="FST_Uniform_Hotshot_Dirty";
+		uniformclass="FST_Uniform_Sharkbait_Dirty";
 		model="\MRC\JLTS\characters\CloneArmor\CloneArmor.p3d";
 		hiddenSelections[]=
 		{
@@ -41324,8 +41472,8 @@ class CfgVehicles
 		};
 		hiddenSelectionsTextures[]=
 		{
-			"41st_Armor\Data\Uniforms\FST_P2_BodyUpper_Hotshot_Dirty.Paa",
-			"41st_Armor\Data\Uniforms\FST_P2_BodyLower_Hotshot_Dirty.Paa",
+			"41st_Armor\Data\Uniforms\FST_P2_BodyUpper_Sharkbait_Dirty.Paa",
+			"41st_Armor\Data\Uniforms\FST_P2_BodyLower_Sharkbait_Dirty.Paa",
 		};
 		weapons[]=
 		{
@@ -41341,7 +41489,7 @@ class CfgVehicles
 		};
 		linkedItems[]=
 		{
-			"FST_P2_Helmet_Hotshot_Dirty",
+			"FST_P2_Helmet_Sharkbait_Dirty",
 			"FST_base_Vest",
 			"ItemMap",
 			"ItemGPS",
@@ -41351,7 +41499,7 @@ class CfgVehicles
 		};
 		respawnLinkedItems[]=
 		{
-			"FST_P2_Helmet_Hotshot_Dirty",
+			"FST_P2_Helmet_Sharkbait_Dirty",
 			"FST_base_Vest",
 			"ItemMap",
 			"ItemGPS",
@@ -41360,7 +41508,6 @@ class CfgVehicles
 			"JLTS_clone_comlink"
 		};
 	};
-	*/
 	class FST_P2_Vengence: FST_Trooper_P2_DC15S
 	{
 		author="Gold";
