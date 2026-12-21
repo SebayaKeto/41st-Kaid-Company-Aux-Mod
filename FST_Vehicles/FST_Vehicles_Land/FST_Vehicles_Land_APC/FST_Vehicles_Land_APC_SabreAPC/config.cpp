@@ -2124,9 +2124,9 @@ class CfgVehicles
 		centreBias=1.4;
 		class EventHandlers: DefaultEventHandlers
 		{
-			// Initialize ammo/refuel state, hatch and pod animations, local lights, armor UI scripts, the scripted water hover, and driver strafing.
+			// Initialize ammo/refuel state, hatch and pod animations, local lights, armor UI scripts, the scripted water hover, driver strafing (10 m/s on the Raider) and the flip action.
 			fired="_this call (uiNamespace getVariable 'BIS_fnc_effectFired');";
-			init="_this call FST_Raider_fnc_initSabre; [_this select 0] call FST_Raider_fnc_waterHover; [_this select 0] call FST_Raider_fnc_strafe;";
+			init="_this call FST_Raider_fnc_initSabre; [_this select 0] call FST_Raider_fnc_waterHover; [_this select 0, 10] call FST_Raider_fnc_strafe; [_this select 0] call FST_Raider_fnc_unflip;";
 		};
 		class SimpleObject
 		{
@@ -2846,7 +2846,7 @@ class CfgVehicles
 	};
 };
 
-class CfgFunctions {class FST_Raider {tag="FST_Raider";class Runtime {file="FST\FST_Vehicles\FST_Vehicles_Land\FST_Vehicles_Land_APC\FST_Vehicles_Land_APC_SabreAPC\Functions";class initSabre {};class startSabreOwner {};class updateSabreOwner {};class waterHover {};class strafe {};class strafeKeys {postInit=1;};class laatCarryConfig {};class laatCarryCandidate {};class laatCarryInit {};class laatCarryServer {};class laatCarryTune {};};};};
+class CfgFunctions {class FST_Raider {tag="FST_Raider";class Runtime {file="FST\FST_Vehicles\FST_Vehicles_Land\FST_Vehicles_Land_APC\FST_Vehicles_Land_APC_SabreAPC\Functions";class initSabre {};class startSabreOwner {};class updateSabreOwner {};class waterHover {};class strafe {};class strafeKeys {postInit=1;};class laatCarryConfig {};class laatCarryCandidate {};class laatCarryInit {};class laatCarryServer {};class laatCarryTune {};class unflip {};};};};
 
 // LAAT/C carry slots, matched to the LAAT by isKindOf in order. slots[] are model-space [x,y] offsets
 // (left wing, right wing, centre); the height is computed from both bounding boxes and zAdjust[] fine-tunes the height.
