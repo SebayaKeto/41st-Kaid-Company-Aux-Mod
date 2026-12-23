@@ -1,7 +1,10 @@
 private _unit = call CBA_fnc_currentUnit;
 private _units = [];
 // Arma cannot run a Picture-in-Picture camera next to Zeus, Arsenal or spectator: it blocks their controls.
-private _otherCamera = (call CBA_fnc_getActiveFeatureCamera) isNotEqualTo "";
+private _zeusOpen = !isNull findDisplay 312;
+private _otherCamera = _zeusOpen
+	|| { missionNamespace getVariable ["BUZZ_Reinsert_zeusRestarting", false] }
+	|| { (call CBA_fnc_getActiveFeatureCamera) isNotEqualTo "" };
 if (
 	BUZZ_Reinsert_enabled
 	&& { !_otherCamera }
@@ -16,7 +19,9 @@ if (BUZZ_Reinsert_preview && { !_otherCamera } && { _units isEqualTo [] } && { a
 private _display = uiNamespace getVariable ["BUZZ_Reinsert_display", displayNull];
 if (_units isEqualTo []) exitWith {
 	if (!isNull _display) then { "BUZZ_Reinsert" cutFadeOut 0 };
+	private _zeusBlocked = _zeusOpen && { !isNull (missionNamespace getVariable ["BUZZ_Reinsert_stageCamera", objNull]) };
 	call BUZZ_Reinsert_fnc_stageClear;
+	if (_zeusBlocked) then { call BUZZ_Reinsert_fnc_restartZeus };
 	// Remember who was listed, so leaving Zeus only plays the chime for new requests.
 	if (!_otherCamera) then { BUZZ_Reinsert_shown = [] };
 	BUZZ_Reinsert_drawn = [];

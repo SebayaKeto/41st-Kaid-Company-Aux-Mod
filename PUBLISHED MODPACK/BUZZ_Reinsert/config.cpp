@@ -41,6 +41,7 @@ class CfgFunctions
 			class helmetArt {};
 			class hudTick {};
 			class hudDraw {};
+			class restartZeus {};
 			class stageShow {};
 			class stageRefresh {};
 			class stageClear {};
