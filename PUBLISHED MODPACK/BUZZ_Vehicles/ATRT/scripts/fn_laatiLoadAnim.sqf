@@ -26,6 +26,8 @@ params ["_atrt", "_laati", "_hp", "_cell", "_reserves", "_skipAnim"];
 
         // Phase 1: walk to ramp
         _atrt allowDamage false;
+        _atrt setVariable ["BUZZ_aiScripted", true, true];
+        [_atrt] remoteExecCall ["BUZZ_fnc_aiHold", 0];
         _atrt doMove (_laati modelToWorldVisual [0, -9.5, 0]);
         sleep 0.1;
         private _walkStart = time;
@@ -38,6 +40,7 @@ params ["_atrt", "_laati", "_hp", "_cell", "_reserves", "_skipAnim"];
 
         if (!(_atrt getVariable ["BUZZ_packing", false]) || !alive _atrt) exitWith {
             _atrt allowDamage true;
+            _atrt setVariable ["BUZZ_aiScripted", false, true];
             _laati animateSource ["ramp", 0, true];
             _laati setVariable ["BUZZ_animating", false, true];
             _atrt setVariable ["BUZZ_packing", false, true];
@@ -64,6 +67,7 @@ params ["_atrt", "_laati", "_hp", "_cell", "_reserves", "_skipAnim"];
             detach _atrt;
             _atrt allowDamage true;
             _atrt enableAI "ALL";
+            _atrt setVariable ["BUZZ_aiScripted", false, true];
             _laati animateSource ["ramp", 0, true];
             _laati setVariable ["BUZZ_animating", false, true];
             _atrt setVariable ["BUZZ_packing", false, true];

@@ -68,6 +68,7 @@ class CfgFunctions {
             class orbitalDropInit    { postInit = 1; };
             class findControlledAtrt {};
             class forceRelease       {};
+            class aiHold             {};
             class releaseWatchdog    { postInit = 1; };
         };
     };
@@ -350,6 +351,7 @@ class CfgVehicles {
         weapons[]     = {"BUZZ_ATRT_T15"};
         magazines[]   = {"BUZZ_ATRT_T15Mag"};
         linkedItems[] = {"FST_NVG_Invisible", "ItemMap", "ItemGPS"};
+        backpack      = "FST_Clone_Backpack_Invisible";
 
         // Supply-box magazine count
         BUZZ_crateMagCount = 3;

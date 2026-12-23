@@ -46,6 +46,7 @@ if (!isNull _a && { (_a getVariable ["rider", objNull]) isEqualTo _r }) then {
     deleteVehicle (_a getVariable ["shield", objNull]);
     _a setVariable ["rider",  nil, true];
     _a setVariable ["shield", nil, true];
+    [_a] call BUZZ_fnc_aiHold;
 };
 
 // Handler Cleanup

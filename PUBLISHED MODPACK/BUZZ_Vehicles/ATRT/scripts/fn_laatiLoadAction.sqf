@@ -61,6 +61,7 @@ if (cameraOn != vehicle _rider) then { (vehicle _rider) switchCamera cameraView;
 deleteVehicle (_atrt getVariable ["shield", objNull]);
 _atrt setVariable ["rider",  nil, true];
 _atrt setVariable ["shield", nil, true];
+[_atrt] call BUZZ_fnc_aiHold;
 _atrt setVariable ["BUZZ_crosshairOn", false];
 inGameUISetEventHandler ["Action", ""];
 

@@ -22,6 +22,7 @@ if (!alive _atrt) exitWith {};
 private _rider = player;
 
 _atrt setVariable ["rider", _rider, true];
+[_atrt] call BUZZ_fnc_aiHold;
 [_rider, "driver_Quadbike"] remoteExec ["switchMove", 0];
 _rider attachTo [_atrt, [0, 0, 0], "seat"];
 
@@ -142,6 +143,7 @@ if (hasInterface && player isEqualTo _rider) then {
     deleteVehicle (_atrt getVariable ["shield", objNull]);
     _atrt setVariable ["rider",  nil, true];
     _atrt setVariable ["shield", nil, true];
+    [_atrt] call BUZZ_fnc_aiHold;
     if (hasInterface) then {
         private _dn   = _atrt getVariable ["BUZZ_jumpDnEH",   -1];
         private _up   = _atrt getVariable ["BUZZ_jumpUpEH",   -1];

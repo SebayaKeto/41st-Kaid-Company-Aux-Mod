@@ -25,6 +25,16 @@ _atrt addEventHandler ["AnimChanged", {
 // Careless Behaviour
 _atrt setBehaviour "CARELESS";
 
+// AI Hold
+[_atrt] call BUZZ_fnc_aiHold;
+[_atrt] spawn {
+    params ["_a"];
+    while { alive _a } do {
+        sleep 0.25;
+        [_a] call BUZZ_fnc_aiHold;
+    };
+};
+
 // Map & GPS
 _atrt linkItem "ItemMap";
 _atrt linkItem "ItemGPS";
@@ -216,6 +226,7 @@ _atrt addEventHandler ["Fired", {
 _atrt addEventHandler ["AnimChanged", {
     params ["_unit", "_anim"];
     if (speed _unit < 5) exitWith {};
+    if (isNull (_unit getVariable ["rider", objNull])) exitWith {};
     private _low = toLower _anim;
     if ((_low find "mwlk" >= 0) || (_low find "mstp" >= 0)) then {
         _unit switchMove "AmovPercMrunSrasWrflDf";
@@ -332,6 +343,7 @@ _atrt addEventHandler ["HandleDamage", {
                 detach _rider;
                 _u setVariable ["rider",  nil, true];
                 _u setVariable ["shield", nil, true];
+                [_u] call BUZZ_fnc_aiHold;
 
                 // Rider Release
 
@@ -473,6 +485,7 @@ _v addAction [
         if (!(isNil { _atrt getVariable "rider" })) exitWith {};
 
         _atrt setVariable ["rider", _rider, true];
+        [_atrt] call BUZZ_fnc_aiHold;
 
         [_rider, "driver_Quadbike"] remoteExec ["switchMove", 0];
         _rider attachTo [_atrt, [0, 0, 0], "seat"];
@@ -623,6 +636,7 @@ _v addAction [
             deleteVehicle (_atrt getVariable ["shield", objNull]);
             _atrt setVariable ["rider",  nil, true];
             _atrt setVariable ["shield", nil, true];
+            [_atrt] call BUZZ_fnc_aiHold;
             if (hasInterface) then {
                 private _dn   = _atrt getVariable ["BUZZ_jumpDnEH",   -1];
                 private _up   = _atrt getVariable ["BUZZ_jumpUpEH",   -1];
@@ -678,6 +692,7 @@ _v addAction [
         deleteVehicle (_atrt getVariable ["shield", objNull]);
         _atrt setVariable ["rider",  nil, true];
         _atrt setVariable ["shield", nil, true];
+        [_atrt] call BUZZ_fnc_aiHold;
         if (hasInterface) then {
             private _dn   = _atrt getVariable ["BUZZ_jumpDnEH",   -1];
             private _up   = _atrt getVariable ["BUZZ_jumpUpEH",   -1];

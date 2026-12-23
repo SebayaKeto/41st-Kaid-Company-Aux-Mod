@@ -41,7 +41,6 @@ if (_skipAnim) then {
     _atrt setPosASL (AGLToASL (_laati modelToWorld [0, -9.5, 0]));
     _atrt hideObjectGlobal false;
     _atrt allowDamage true;
-    _atrt enableAI "ALL";
     _atrt setVariable ["BUZZ_deployReady", true, true];   // no run-out to wait for
 
     [_atrt, _hp, _cell, _reserves] spawn {
@@ -57,6 +56,7 @@ if (_skipAnim) then {
 } else {
     // ── Full animation ────────────────────────────────────────────────────────────
     _laati setVariable ["BUZZ_animating", true, true];
+    _atrt setVariable ["BUZZ_aiScripted", true, true];
 
     [_atrt, _laati, _hp, _cell, _reserves] spawn {
         params ["_atrt", "_laati", "_hp", "_cell", "_reserves"];
@@ -106,6 +106,7 @@ if (_skipAnim) then {
         waitUntil { sleep 0.1; (_atrt distance2D _walkTarget) < 3 || time - _walkStart > 0.5 };
 
         // Deploy ready signal
+        _atrt setVariable ["BUZZ_aiScripted", false, true];
         _atrt setVariable ["BUZZ_deployReady", true, true];
 
         sleep 0.5;
