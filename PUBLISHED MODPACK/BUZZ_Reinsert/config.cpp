@@ -74,6 +74,17 @@ class Extended_InitPost_EventHandlers
 	};
 };
 
+// ---- Sounds ----
+class CfgSounds
+{
+	class BUZZ_Reinsert_Chime
+	{
+		name="";
+		sound[]={"\BUZZ_Reinsert\sounds\chime.ogg",1,1};
+		titles[]={};
+	};
+};
+
 // ---- Terminal ----
 class CfgEditorCategories
 {

@@ -36,9 +36,9 @@ class CfgUIGrids
 					{
 						{
 							"safezoneX + (((safezoneW / safezoneH) min 1.2) / 40)",
-							"safezoneY + safezoneH - 29.3 * ((((safezoneW / safezoneH) min 1.2) / 1.2) / 25)",
+							"safezoneY max (safezoneY + safezoneH - 32.5 * ((((safezoneW / safezoneH) min 1.2) / 1.2) / 25))",
 							"10 * (((safezoneW / safezoneH) min 1.2) / 40)",
-							"7.9 * ((((safezoneW / safezoneH) min 1.2) / 1.2) / 25)"
+							"11.2 * ((((safezoneW / safezoneH) min 1.2) / 1.2) / 25)"
 						},
 						BUZZ_GRID_W,
 						BUZZ_GRID_H

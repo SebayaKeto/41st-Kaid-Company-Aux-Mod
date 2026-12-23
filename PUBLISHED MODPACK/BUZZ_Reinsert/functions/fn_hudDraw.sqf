@@ -1,8 +1,13 @@
 #define COLUMNS 3
 #define ROWS 2
 #define MAX_TILES 6
+#define SQUAD_COLUMNS 2
+#define MAX_SQUADS 6
+// Solid black in every tile, like the 3D stage. Black is the only colour that light cannot change.
+#define TILE_COLOR [0, 0, 0, 1]
 
-params ["_troopers", "_left", "_top"];
+// Troopers are [name, helmet, squad]. Glow is the self-lit material for the helmets, 0 for daylight.
+params ["_troopers", "_left", "_top", "_glow"];
 
 "BUZZ_Reinsert" cutRsc ["BUZZ_Reinsert_HUD", "PLAIN", 0, false];
 private _display = uiNamespace getVariable ["BUZZ_Reinsert_display", displayNull];
@@ -19,7 +24,7 @@ private _gapW = 0.15 * _gridW;
 private _gapH = 0.15 * _gridH;
 private _tileW = (_width - (COLUMNS - 1) * _gapW) / COLUMNS;
 private _imageH = 2.6 * _gridH;
-private _nameH = 0.65 * _gridH;
+private _lineH = 0.65 * _gridH;
 
 private _fnc_text = {
 	params ["_text", "_position", "_height", "_color", "_background", ["_class", "RscText"]];
@@ -31,6 +36,14 @@ private _fnc_text = {
 	_ctrl ctrlSetBackgroundColor _background;
 	_ctrl ctrlSetText _text;
 	_ctrl ctrlCommit 0;
+};
+
+// Centred text that shrinks until it fits. Text controls have a fixed 0.008 margin on each side.
+private _fnc_fittedText = {
+	params ["_text", "_position", "_height", "_color", "_background"];
+	private _textW = _text getTextWidth ["RobotoCondensed", _height];
+	private _size = _height * (1 min (((_position select 2) - 0.018) / (_textW max 0.001)));
+	[_text, _position, _size, _color, _background, "BUZZ_Reinsert_CentredText"] call _fnc_text;
 };
 
 // Shows the cropped part of a texture, as large as fits and centred in the area.
@@ -72,7 +85,7 @@ private _fnc_helmet = {
 		_pictureW, _pictureH
 	];
 	_picture ctrlSetText "#(argb,1024,1024,1)r2t(buzz_reinsert_pip,1)";
-	_picture ctrlSetTextColor [1, 1, 1, _alpha];
+	_picture ctrlSetTextColor [1, 1, 1, 1];
 	_picture ctrlCommit 0;
 };
 
@@ -80,42 +93,89 @@ private _fnc_helmet = {
 private _count = count _troopers;
 [format ["REINSERTS WAITING: %1", _count], [_left, _top, _width, _headerH], 0.8 * _gridH, [1, 0.8, 0.15, _alpha], [0, 0, 0, 0.6 * _alpha]] call _fnc_text;
 
+private _y = _top + _headerH + _gapH;
+
+// ---- Squad breakdown, largest first ----
+if (BUZZ_Reinsert_showBreakdown) then {
+	private _counts = createHashMap;
+	{
+		private _squad = _x select 2;
+		_counts set [_squad, (_counts getOrDefault [_squad, 0]) + 1];
+	} forEach _troopers;
+	private _squads = (keys _counts) apply { [-(_counts get _x), _x] };
+	_squads sort true;
+
+	private _labels = _squads apply { format ["%1: %2", _x select 1, -(_x select 0)] };
+	if (count _labels > MAX_SQUADS) then {
+		private _more = count _labels - MAX_SQUADS + 1;
+		_labels resize (MAX_SQUADS - 1);
+		_labels pushBack format ["+%1 more squads", _more];
+	};
+
+	private _squadW = (_width - (SQUAD_COLUMNS - 1) * _gapW) / SQUAD_COLUMNS;
+	{
+		private _position = [
+			_left + (_forEachIndex % SQUAD_COLUMNS) * (_squadW + _gapW),
+			_y + floor (_forEachIndex / SQUAD_COLUMNS) * _lineH,
+			_squadW, _lineH
+		];
+		[_x, _position, _lineH, [1, 0.8, 0.15, _alpha], [0, 0, 0, 0.6 * _alpha]] call _fnc_fittedText;
+	} forEach _labels;
+	_y = _y + ceil (count _labels / SQUAD_COLUMNS) * _lineH + _gapH;
+};
+
 // ---- Troopers ----
 private _tiles = if (_count > MAX_TILES) then { MAX_TILES - 1 } else { _count };
-private _helmets = (_troopers select [0, _tiles]) apply { _x select 1 };
-private _tileAspect = _tileW * _square / _imageH;
-private _stage = [_helmets, COLUMNS, ROWS, _tileAspect] call BUZZ_Reinsert_fnc_stageShow;
+private _helmets = [];
+if (BUZZ_Reinsert_showHelmets) then {
+	_helmets = (_troopers select [0, _tiles]) apply { _x select 1 };
+} else {
+	_imageH = 0;
+};
+private _stage = [_helmets, COLUMNS, ROWS, _tileW * _square / (2.6 * _gridH), _glow] call BUZZ_Reinsert_fnc_stageShow;
+
+private _tileH = _imageH;
+if (BUZZ_Reinsert_showNames) then { _tileH = _tileH + _lineH };
+if (BUZZ_Reinsert_showSquads) then { _tileH = _tileH + _lineH };
+if (_tileH == 0) exitWith {};
 
 for "_i" from 0 to ((_count min MAX_TILES) - 1) do {
 	private _x0 = _left + (_i % COLUMNS) * (_tileW + _gapW);
-	private _y0 = _top + _headerH + _gapH + floor (_i / COLUMNS) * (_imageH + _nameH + _gapH);
+	private _y0 = _y + floor (_i / COLUMNS) * (_tileH + _gapH);
 
 	if (_i < _tiles) then {
-		(_troopers select _i) params ["_name", "_helmet"];
-		([_helmet] call BUZZ_Reinsert_fnc_helmetArt) params ["_icon", "_texture", "_crop", "_face", "_modelClass"];
-		["", [_x0, _y0, _tileW, _imageH], _nameH, [1, 1, 1, _alpha], [0, 0, 0, 0.45 * _alpha]] call _fnc_text;
+		(_troopers select _i) params ["_name", "_helmet", "_squad"];
 
-		switch (true) do {
-			case (_stage isNotEqualTo [] && { _modelClass isNotEqualTo "" }): {
-				[_i, [_x0, _y0, _tileW, _imageH]] call _fnc_helmet;
-			};
-			case (_texture isEqualTo ""): {
-				[_icon, [0, 0, 1, 1], [_x0, _y0, _tileW, _imageH]] call _fnc_image;
-			};
-			case (_face): {
-				[_texture, _crop, [_x0, _y0, _tileW, _imageH]] call _fnc_image;
-			};
-			default {
-				[_icon, [0, 0, 1, 1], [_x0, _y0, _tileW / 2, _imageH]] call _fnc_image;
-				[_texture, _crop, [_x0 + _tileW / 2, _y0, _tileW / 2, _imageH]] call _fnc_image;
+		if (BUZZ_Reinsert_showHelmets) then {
+			([_helmet] call BUZZ_Reinsert_fnc_helmetArt) params ["_icon", "_texture", "_crop", "_face", "_modelClass"];
+			["", [_x0, _y0, _tileW, _imageH], _lineH, [1, 1, 1, _alpha], TILE_COLOR] call _fnc_text;
+
+			switch (true) do {
+				case (_stage isNotEqualTo [] && { _modelClass isNotEqualTo "" }): {
+					[_i, [_x0, _y0, _tileW, _imageH]] call _fnc_helmet;
+				};
+				case (_texture isEqualTo ""): {
+					[_icon, [0, 0, 1, 1], [_x0, _y0, _tileW, _imageH]] call _fnc_image;
+				};
+				case (_face): {
+					[_texture, _crop, [_x0, _y0, _tileW, _imageH]] call _fnc_image;
+				};
+				default {
+					[_icon, [0, 0, 1, 1], [_x0, _y0, _tileW / 2, _imageH]] call _fnc_image;
+					[_texture, _crop, [_x0 + _tileW / 2, _y0, _tileW / 2, _imageH]] call _fnc_image;
+				};
 			};
 		};
 
-		// Shrink long names until they fit. Text controls have a fixed 0.008 margin on each side.
-		private _nameWidth = _name getTextWidth ["RobotoCondensed", _nameH];
-		private _nameSize = _nameH * (1 min ((_tileW - 0.018) / (_nameWidth max 0.001)));
-		[_name, [_x0, _y0 + _imageH, _tileW, _nameH], _nameSize, [1, 1, 1, _alpha], [0, 0, 0, 0.6 * _alpha], "BUZZ_Reinsert_CentredText"] call _fnc_text;
+		private _textY = _y0 + _imageH;
+		if (BUZZ_Reinsert_showNames) then {
+			[_name, [_x0, _textY, _tileW, _lineH], _lineH, [1, 1, 1, _alpha], [0, 0, 0, 0.6 * _alpha]] call _fnc_fittedText;
+			_textY = _textY + _lineH;
+		};
+		if (BUZZ_Reinsert_showSquads) then {
+			[_squad, [_x0, _textY, _tileW, _lineH], 0.9 * _lineH, [1, 0.8, 0.15, _alpha], [0, 0, 0, 0.6 * _alpha]] call _fnc_fittedText;
+		};
 	} else {
-		[format ["+%1 more", _count - _tiles], [_x0, _y0, _tileW, _imageH + _nameH], 0.8 * _gridH, [1, 0.8, 0.15, _alpha], [0, 0, 0, 0.45 * _alpha], "BUZZ_Reinsert_CentredText"] call _fnc_text;
+		[format ["+%1 more", _count - _tiles], [_x0, _y0, _tileW, _tileH], 0.8 * _gridH min _tileH, [1, 0.8, 0.15, _alpha], TILE_COLOR] call _fnc_fittedText;
 	};
 };
