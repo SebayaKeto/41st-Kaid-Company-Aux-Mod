@@ -6,16 +6,21 @@
 params [
     ["_vehicle",objNull,[objNull]],
     ["_clearance",0.3,[0]],  // metres between the model's lowest point and the water surface
-    ["_maxSpeed",12,[0]],    // m/s cap for player throttle on water
+    ["_maxSpeed",-1,[0]],    // m/s cap for player throttle on water; -1 uses the vehicle's config maxSpeed
     ["_accel",3,[0]],        // m/s^2 player throttle on water
     ["_turnRate",0.6,[0]],   // rad/s player steering on water
     ["_effects",true,[true]] // repulsor spray on the water surface (cosmetic, local to each client)
 ];
 if (isNull _vehicle) exitWith {false};
+if (_maxSpeed<0) then {
+    _maxSpeed=getNumber (configOf _vehicle >> "maxSpeed")/3.6;
+    if (_maxSpeed<=0) then {_maxSpeed=12};
+};
 (boundingBoxReal _vehicle) params ["_bbMin","_bbMax"];
 private _bbMinZ=_bbMin select 2;
 private _halfLen=((_bbMax select 1)-(_bbMin select 1))/2;
-_vehicle setVariable ["FST_waterHover",[_bbMinZ,_clearance,_maxSpeed,_accel,_turnRate,_halfLen]];
+private _halfWid=((_bbMax select 0)-(_bbMin select 0))/2;
+_vehicle setVariable ["FST_waterHover",[_bbMinZ,_clearance,_maxSpeed,_accel,_turnRate,_halfLen,_halfWid]];
 if (isNil "FST_waterHoverVehicles") then {FST_waterHoverVehicles=[]};
 FST_waterHoverVehicles pushBackUnique _vehicle;
 // One spray emitter per vehicle per client, attached at the water line under the hull.
@@ -54,6 +59,17 @@ if (!isNil "FST_waterHoverEH") exitWith {true};
 FST_waterHoverEH=addMissionEventHandler ["EachFrame",{
     private _dt=diag_deltaTime min 0.1;
     private _prune=false;
+    // Highest solid surface (object collision geometry or terrain) under a point, ignoring the vehicle, its crew
+    // and anything attached to it. Rays start high so tall objects such as ship sides and piers are caught from above.
+    private _fnc_top={
+        params ["_p","_veh","_hi","_lo"];
+        private _crew=crew _veh;
+        private _hit=(lineIntersectsSurfaces [[_p select 0,_p select 1,_hi],[_p select 0,_p select 1,_lo],_veh,objNull,true,4,"GEOM","NONE"])
+            select {!((_x select 3) isEqualTo _veh) && {!((_x select 2) in _crew)}};
+        private _top=getTerrainHeightASL _p;
+        if (_hit isNotEqualTo []) then {_top=_top max (((_hit select 0) select 0) select 2)};
+        _top
+    };
     {
         private _veh=_x;
         private _cfg=_veh getVariable ["FST_waterHover",[]];
@@ -64,7 +80,7 @@ FST_waterHoverEH=addMissionEventHandler ["EachFrame",{
                 private _waterZ=((getPosASL _veh) select 2)-((getPosASLW _veh) select 2);
                 private _groundZ=getTerrainHeightASL _posW;
                 if (_waterZ>_groundZ) then {
-                    _cfg params ["_bbMinZ","_clearance","_maxSpeed","_accel","_turnRate","_halfLen"];
+                    _cfg params ["_bbMinZ","_clearance","_maxSpeed","_accel","_turnRate","_halfLen",["_halfWid",2]];
                     private _bottomZ=(_posW select 2)+_bbMinZ;
                     private _err=_clearance-(_bottomZ-_waterZ);
                     if (_err>-1) then {
@@ -77,12 +93,18 @@ FST_waterHoverEH=addMissionEventHandler ["EachFrame",{
                         (vectorDir _veh) params ["_dx","_dy"];
                         private _fwd=vectorNormalized [_dx,_dy,0];
                         _fwd params ["_fx","_fy"];
-                        // Highest ground under the hull, the bow, and ahead along the direction of travel.
+                        // Highest solid surface (terrain or objects such as piers, platforms and ships) under the hull,
+                        // across the bow, and ahead along the direction of travel.
                         private _spd=sqrt (_vx*_vx+_vy*_vy);
                         private _move=if (_spd>0.5) then {[_vx/_spd,_vy/_spd,0]} else {_fwd};
-                        private _groundAhead=_groundZ max (getTerrainHeightASL (_posW vectorAdd (_move vectorMultiply _halfLen))) max (getTerrainHeightASL (_posW vectorAdd (_move vectorMultiply (_halfLen+((_spd*0.5) min 6)))));
-                        // Open water: script the movement. Near ground: hand back to physics so the tracks, slopes and
-                        // collisions behave normally and the hull can never be pushed into terrain. Hysteresis stops flicker.
+                        private _hi=_waterZ+30;
+                        private _lo=_waterZ-3;
+                        private _bow=_posW vectorAdd (_move vectorMultiply _halfLen);
+                        private _side=[_move select 1,-(_move select 0),0] vectorMultiply _halfWid;
+                        private _bowTop=([_bow,_veh,_hi,_lo] call _fnc_top) max ([_bow vectorAdd _side,_veh,_hi,_lo] call _fnc_top) max ([_bow vectorDiff _side,_veh,_hi,_lo] call _fnc_top);
+                        private _groundAhead=_bowTop max ([_posW,_veh,_hi,_lo] call _fnc_top) max ([_posW vectorAdd (_move vectorMultiply (_halfLen+((_spd*0.6) min 15))),_veh,_hi,_lo] call _fnc_top);
+                        // Open water: script the movement. Near ground or any object: hand back to physics so tracks, slopes and
+                        // collisions behave normally and the hull can never be pushed into terrain or objects. Hysteresis stops flicker.
                         private _gap=_bottomZ-_groundAhead;
                         private _player=driver _veh isEqualTo player && {isEngineOn _veh};
                         private _thr=0;
@@ -131,6 +153,12 @@ FST_waterHoverEH=addMissionEventHandler ["EachFrame",{
                             };
                             _spd=sqrt (_vx*_vx+_vy*_vy);
                             if (_spd>6) then {_vx=_vx*6/_spd;_vy=_vy*6/_spd};
+                            // Climbing onto a dock or platform up to 2.5 m above the hull bottom: lift the hull to the
+                            // deck while the driver pushes toward it. Anything taller is met as a wall.
+                            private _step=_bowTop-_bottomZ;
+                            if (_thr>0 && {_bowTop>_waterZ} && {_step>-0.2} && {_step<2.5}) then {
+                                _vz=_vz max (((_clearance-(_bottomZ-_bowTop))*3) min 3);
+                            };
                             _veh setVelocity [_vx,_vy,_vz max ((_err*3) min 3)];
                         };
                     };
