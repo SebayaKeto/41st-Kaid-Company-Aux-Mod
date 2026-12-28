@@ -19,6 +19,11 @@ if (isNull _box && {!isNil "this"}) then {
 if (isNull _box) exitWith {
     diag_log "[41st Kit Menu] ERROR: Kit file loaded without a valid kit object.";
 };
+
+// A Zeus has switched this locker to another kit set, so leave it alone.
+if ((_box getVariable ["FST_KitSet", "p1"]) isNotEqualTo "p1") exitWith {};
+_box setVariable ["FST_LoadedKitSet", "p1"];
+
 [
     _box, 
     "Rifleman", 
@@ -51,7 +56,7 @@ if (isNull _box) exitWith {
 "true",
 {},
 "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -90,7 +95,7 @@ if (isNull _box) exitWith {
 "true",
 {},
 "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -127,7 +132,7 @@ if (isNull _box) exitWith {
 "true",
 {},
 "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -171,7 +176,7 @@ if (isNull _box) exitWith {
 "true",
 {},
 "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -216,7 +221,7 @@ if (isNull _box) exitWith {
 "true",
 {},
 "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -263,7 +268,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -301,7 +306,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -343,7 +348,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -382,7 +387,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -431,7 +436,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -472,7 +477,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -508,7 +513,7 @@ if (isNull _box) exitWith {
 "true",
 {},
 "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -549,7 +554,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -587,7 +592,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -629,7 +634,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -669,7 +674,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -717,7 +722,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -766,7 +771,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -809,7 +814,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -848,7 +853,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -895,7 +900,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -944,7 +949,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -987,7 +992,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1025,7 +1030,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -1068,7 +1073,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "pilot"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -1118,7 +1123,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "pilot"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1169,7 +1174,7 @@ if (isNull _box) exitWith {
     "true", 
     {}, 
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1205,7 +1210,7 @@ if (isNull _box) exitWith {
 "true",
 {},
 "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1254,7 +1259,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1305,7 +1310,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -1354,7 +1359,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -1405,7 +1410,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1452,7 +1457,7 @@ if (isNull _box) exitWith {
 "true",
 {},
 "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1499,7 +1504,7 @@ if (isNull _box) exitWith {
 "true",
 {},
 "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1539,7 +1544,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1579,7 +1584,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1618,7 +1623,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1657,7 +1662,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -1717,7 +1722,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 
 
@@ -1756,7 +1761,7 @@ if (isNull _box) exitWith {
 "true",
 {},
 "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 
 [
@@ -1798,7 +1803,7 @@ if (isNull _box) exitWith {
 "true",
 {},
 "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1837,7 +1842,7 @@ if (isNull _box) exitWith {
 "true",
 {},
 "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1883,7 +1888,7 @@ if (isNull _box) exitWith {
 "true",
 {},
 "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1930,7 +1935,7 @@ if (isNull _box) exitWith {
 "true",
 {},
 "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1979,7 +1984,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2019,7 +2024,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2063,7 +2068,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2103,7 +2108,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2153,7 +2158,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -2196,7 +2201,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2246,7 +2251,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2298,7 +2303,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2338,7 +2343,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2377,7 +2382,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2423,7 +2428,7 @@ if (isNull _box) exitWith {
     "true", 
     {}, 
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -2483,7 +2488,7 @@ if (isNull _box) exitWith {
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2528,4 +2533,4 @@ if (isNull _box) exitWith {
 "true",
 {},
 "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;

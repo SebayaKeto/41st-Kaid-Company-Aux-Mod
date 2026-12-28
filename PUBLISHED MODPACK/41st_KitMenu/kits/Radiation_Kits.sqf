@@ -19,6 +19,11 @@ if (isNull _box) exitWith {
     diag_log "[41st Kit Menu] ERROR: Kit file loaded without a valid kit object.";
 };
 
+// A Zeus has switched this locker to another kit set, so leave it alone.
+if ((_box getVariable ["FST_KitSet", "radiation"]) isNotEqualTo "radiation") exitWith {};
+_box setVariable ["FST_LoadedKitSet", "radiation"];
+
+
 // Marks this locker as a radiation kit locker: kit helmets are locked and rangers stay Woodland (see XEN_PreInit.sqf).
 _box setVariable ["FST_RadiationKits", true];
 [
@@ -54,7 +59,7 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -94,7 +99,7 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -132,7 +137,7 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -178,7 +183,7 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -226,7 +231,7 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -274,7 +279,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -313,7 +318,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -356,7 +361,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -399,7 +404,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -449,7 +454,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -491,7 +496,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -528,7 +533,7 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -570,7 +575,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -609,7 +614,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -652,7 +657,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -693,7 +698,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -734,7 +739,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -784,7 +789,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -836,7 +841,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -880,7 +885,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -923,7 +928,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -971,7 +976,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -1021,7 +1026,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -1065,7 +1070,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1104,7 +1109,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -1151,7 +1156,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "pilot"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -1205,7 +1210,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "pilot"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1259,7 +1264,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true", 
     {}, 
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1296,7 +1301,7 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1348,7 +1353,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1402,7 +1407,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -1454,7 +1459,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -1508,7 +1513,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1560,7 +1565,7 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1612,7 +1617,7 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1656,7 +1661,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1700,7 +1705,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1743,7 +1748,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1786,7 +1791,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "airborne"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -1850,7 +1855,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1888,7 +1893,7 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 
 [
@@ -1932,7 +1937,7 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -1973,7 +1978,7 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2022,7 +2027,7 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2073,7 +2078,7 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2124,7 +2129,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2166,7 +2171,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2212,7 +2217,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2257,7 +2262,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2309,7 +2314,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -2354,7 +2359,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2408,7 +2413,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2464,7 +2469,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2509,7 +2514,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2554,7 +2559,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "ranger"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2597,7 +2602,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2645,7 +2650,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true", 
     {}, 
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box,
@@ -2709,7 +2714,7 @@ _box setVariable ["FST_RadiationKits", true];
     "true",
     {},
     "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;
 
 [
     _box, 
@@ -2756,4 +2761,4 @@ _box setVariable ["FST_RadiationKits", true];
 "true",
 {},
 "regular"
-] spawn Wbk_AddKit;
+] call Wbk_AddKit;

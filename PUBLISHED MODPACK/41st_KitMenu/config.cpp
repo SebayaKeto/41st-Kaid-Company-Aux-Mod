@@ -737,6 +737,13 @@ class Extended_PreInit_EventHandlers
 		init = "call compile preprocessFileLineNumbers '\41st_KitMenu\XEN_PreInit.sqf'";
 	};
 };
+class Extended_PostInit_EventHandlers
+{
+	class FST_KitMenu_PostInit
+	{
+		init = "call compile preprocessFileLineNumbers '\41st_KitMenu\XEH_postInit.sqf'";
+	};
+};
 class cfgMods
 {
 	author = "WebKnight";

@@ -3235,13 +3235,60 @@ FST_fnc_registerKitLocker = {
 
     _kitSet = toLower _kitSet;
 
-    private _loadedKey = format ["FST_KitMenu_Loaded_%1", _kitSet];
+    if ((_box getVariable ["FST_LoadedKitSet", ""]) isEqualTo _kitSet) exitWith {};
 
-    if (_box getVariable [_loadedKey, false]) exitWith {};
+    // Clear out the previous set. FST_ActualKits must stay nil on a new box,
+    // because Wbk_AddKit adds the "Open kit menu" action when it is nil.
+    if (!isNil { _box getVariable "FST_ActualKits" }) then {
+        _box setVariable ["FST_ActualKits", []];
+    };
+    _box setVariable ["FST_RadiationKits", nil];
 
-    _box setVariable [_loadedKey, true, false];
+    // The server broadcasts this too, but the kit file checks it right now.
+    _box setVariable ["FST_KitSet", _kitSet];
 
     [_box, _kitSet] call FST_fnc_loadKitFile;
+
+    // Refresh the list for anyone who has this locker open.
+    if (
+        !isNull (findDisplay 2000)
+        && {(missionNamespace getVariable ["WBK_GlobalKitBoxRn", objNull]) isEqualTo _box}
+        && {!isNil "WBK_fnc_populateKitList"}
+    ) then {
+        call WBK_fnc_populateKitList;
+    };
+};
+
+// Kit sets a Zeus can pick from: [id, name]. Ids match FST_fnc_loadKitFile.
+FST_KitSets = [
+    ["current", "Current Kits"],
+    ["whiteout", "Whiteout Kits"],
+    ["snow", "Snow Kits"],
+    ["p1", "P1 Kits"],
+    ["radiation", "Radiation Kits"]
+];
+
+// Server only. Puts a kit set in a locker for everyone, including late joiners.
+FST_fnc_setKitLockerSet = {
+    params [
+        ["_box", objNull, [objNull]],
+        ["_kitSet", "", [""]]
+    ];
+
+    if (!isServer) exitWith {};
+    if (isNull _box) exitWith {};
+
+    _kitSet = toLower _kitSet;
+    if ((FST_KitSets findIf { (_x select 0) isEqualTo _kitSet }) == -1) exitWith {};
+
+    _box setVariable ["FST_KitSet", _kitSet, true];
+
+    // One JIP id per locker, so a switch replaces the previous set in the queue.
+    [_box, _kitSet] remoteExecCall [
+        "FST_fnc_registerKitLocker",
+        0,
+        format ["FST_KitLocker_%1", netId _box]
+    ];
 };
 
 FST_fnc_moduleSpawnKitLocker = {
@@ -3288,18 +3335,10 @@ _locker setPosATL [
 
 _locker allowDamage false;
 
-    _locker setVariable ["FST_KitSet", _kitSet, true];
+    [_locker, _kitSet] call FST_fnc_setKitLockerSet;
 
-    private _jipId = format [
-        "FST_KitLocker_%1",
-        netId _locker
-    ];
-
-    [_locker, _kitSet] remoteExecCall [
-        "FST_fnc_registerKitLocker",
-        0,
-        _jipId
-    ];
+    // Lets every Zeus select the locker and double-click it.
+    { _x addCuratorEditableObjects [[_locker], false]; } forEach allCurators;
 
     deleteVehicle _logic;
 };
