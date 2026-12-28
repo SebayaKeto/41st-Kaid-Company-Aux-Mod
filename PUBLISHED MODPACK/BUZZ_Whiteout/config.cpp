@@ -365,48 +365,50 @@ class CfgVehicles {
             };
         };
         class ACE_SelfActions {
-            class BUZZ_Whiteout_Cold {
-                displayName = "Cold";
-                condition = "(['cold'] call BUZZ_Hazards_fnc_isOn || {(_player getVariable ['BUZZ_Whiteout_frozenWeapons', []]) isNotEqualTo []})";
-                exceptions[] = {"isNotInside", "isNotSitting"};
-                statement = "";
-                icon = "\BUZZ_Whiteout\data\BUZZ_Whiteout_sensor_ca.paa";
-                class BUZZ_Whiteout_CheckSelf {
-                    displayName = "Check Temperature";
-                    condition = "true";
+            class BUZZ_Hazards_Main {
+                class BUZZ_Whiteout_Cold {
+                    displayName = "Cold";
+                    condition = "(['cold'] call BUZZ_Hazards_fnc_isOn || {(_player getVariable ['BUZZ_Whiteout_frozenWeapons', []]) isNotEqualTo []})";
                     exceptions[] = {"isNotInside", "isNotSitting"};
-                    statement = "[_player, _player, ['cold'] call BUZZ_Hazards_fnc_def] call BUZZ_Whiteout_fnc_scan";
-                };
-                class BUZZ_Whiteout_ClearFrozen {
-                    displayName = "Clear Frozen Condensate";
-                    condition = "(currentWeapon _player) in (_player getVariable ['BUZZ_Whiteout_frozenWeapons', []])";
-                    exceptions[] = {"isNotInside", "isNotSitting"};
-                    statement = "[_player, currentWeapon _player] call BUZZ_Whiteout_fnc_thawWeapon";
-                };
-                class BUZZ_Whiteout_RubHands {
-                    displayName = "Rub Hands";
-                    condition = "alive _player";
-                    exceptions[] = {"isNotInside", "isNotSitting"};
-                    statement = "[_player] call BUZZ_Whiteout_fnc_rubHands";
-                };
-                class BUZZ_Whiteout_UseBattery {
-                    displayName = "Swap Armour Battery";
-                    condition = "'BUZZ_Whiteout_ArmourBattery' in (items _player)";
-                    exceptions[] = {"isNotInside", "isNotSitting"};
-                    statement = "[_player, 'BUZZ_Whiteout_ArmourBattery', 'battery', 4, 'Swapping armour battery...'] call BUZZ_Whiteout_fnc_useItem";
-                    icon = "\BUZZ_Whiteout\data\BUZZ_Whiteout_battery_ca.paa";
-                };
-                class BUZZ_Whiteout_DrinkCocoa {
-                    displayName = "Drink Hot Cocoa";
-                    condition = "'BUZZ_Whiteout_HotCocoa' in (items _player)";
-                    exceptions[] = {"isNotInside", "isNotSitting"};
-                    statement = "[_player, 'BUZZ_Whiteout_HotCocoa', 'cocoa', 6, 'Drinking hot cocoa...'] call BUZZ_Whiteout_fnc_useItem";
-                    icon = "\BUZZ_Whiteout\data\BUZZ_Whiteout_cocoa_ca.paa";
-                };
-                class BUZZ_Whiteout_BuildFire {
-                    displayName = "Build Campfire";
-                    condition = "[_player] call BUZZ_Whiteout_fnc_canBuildFire";
-                    statement = "[_player] call BUZZ_Whiteout_fnc_buildFire";
+                    statement = "";
+                    icon = "\BUZZ_Whiteout\data\BUZZ_Whiteout_sensor_ca.paa";
+                    class BUZZ_Whiteout_CheckSelf {
+                        displayName = "Check Temperature";
+                        condition = "true";
+                        exceptions[] = {"isNotInside", "isNotSitting"};
+                        statement = "[_player, _player, ['cold'] call BUZZ_Hazards_fnc_def] call BUZZ_Whiteout_fnc_scan";
+                    };
+                    class BUZZ_Whiteout_ClearFrozen {
+                        displayName = "Clear Frozen Condensate";
+                        condition = "(currentWeapon _player) in (_player getVariable ['BUZZ_Whiteout_frozenWeapons', []])";
+                        exceptions[] = {"isNotInside", "isNotSitting"};
+                        statement = "[_player, currentWeapon _player] call BUZZ_Whiteout_fnc_thawWeapon";
+                    };
+                    class BUZZ_Whiteout_RubHands {
+                        displayName = "Rub Hands";
+                        condition = "alive _player";
+                        exceptions[] = {"isNotInside", "isNotSitting"};
+                        statement = "[_player] call BUZZ_Whiteout_fnc_rubHands";
+                    };
+                    class BUZZ_Whiteout_UseBattery {
+                        displayName = "Swap Armour Battery";
+                        condition = "'BUZZ_Whiteout_ArmourBattery' in (items _player)";
+                        exceptions[] = {"isNotInside", "isNotSitting"};
+                        statement = "[_player, 'BUZZ_Whiteout_ArmourBattery', 'battery', 4, 'Swapping armour battery...'] call BUZZ_Whiteout_fnc_useItem";
+                        icon = "\BUZZ_Whiteout\data\BUZZ_Whiteout_battery_ca.paa";
+                    };
+                    class BUZZ_Whiteout_DrinkCocoa {
+                        displayName = "Drink Hot Cocoa";
+                        condition = "'BUZZ_Whiteout_HotCocoa' in (items _player)";
+                        exceptions[] = {"isNotInside", "isNotSitting"};
+                        statement = "[_player, 'BUZZ_Whiteout_HotCocoa', 'cocoa', 6, 'Drinking hot cocoa...'] call BUZZ_Whiteout_fnc_useItem";
+                        icon = "\BUZZ_Whiteout\data\BUZZ_Whiteout_cocoa_ca.paa";
+                    };
+                    class BUZZ_Whiteout_BuildFire {
+                        displayName = "Build Campfire";
+                        condition = "[_player] call BUZZ_Whiteout_fnc_canBuildFire";
+                        statement = "[_player] call BUZZ_Whiteout_fnc_buildFire";
+                    };
                 };
             };
         };
@@ -430,7 +432,7 @@ class CfgWeapons {
         scope = 2;
         author = "Bees";
         displayName = "Armour Heating Battery";
-        descriptionShort = "Powers the heating elements in your armour for 10 minutes: holds your temperature steady in Chilly and Freezing conditions, halves the cold in a Whiteout, and warms you 1% every 10 s out of the cold. Once Hypothermic it only slows the cold. ACE self-interaction > Cold, or the medical menu (torso).";
+        descriptionShort = "Powers the heating elements in your armour for 10 minutes: holds your temperature steady in Chilly and Freezing conditions, halves the cold in a Whiteout, and warms you 1% every 10 s out of the cold. Once Hypothermic it only slows the cold. ACE self-interaction > Environmental Hazards > Cold, or the medical menu (torso).";
         picture = "\BUZZ_Whiteout\data\BUZZ_Whiteout_battery_ca.paa";
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo { mass = 2; };
@@ -439,7 +441,7 @@ class CfgWeapons {
         scope = 2;
         author = "Bees";
         displayName = "Hot Cocoa";
-        descriptionShort = "For 5 minutes: the cold builds 25% slower and you ignore cold movement penalties. ACE self-interaction > Cold, or the medical menu (head).";
+        descriptionShort = "For 5 minutes: the cold builds 25% slower and you ignore cold movement penalties. ACE self-interaction > Environmental Hazards > Cold, or the medical menu (head).";
         picture = "\BUZZ_Whiteout\data\BUZZ_Whiteout_cocoa_ca.paa";
         ACE_isMedicalItem = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo { mass = 3; };
@@ -457,7 +459,7 @@ class CfgWeapons {
         scope = 2;
         author = "Bees";
         displayName = "Fire Starter Kit";
-        descriptionShort = "Tinder, fuel tabs and a striker. Engineers and EOD use one to build a campfire: ACE self-interaction > Cold > Build Campfire, then look where you want it. Pack the campfire up to get the kit back.";
+        descriptionShort = "Tinder, fuel tabs and a striker. Engineers and EOD use one to build a campfire: ACE self-interaction > Environmental Hazards > Cold > Build Campfire, then look where you want it. Pack the campfire up to get the kit back.";
         picture = "\A3\Weapons_F\Items\data\UI\gear_Toolkit_CA.paa";
         model = "\A3\Structures_F_EPA\Items\Tools\Matches_F.p3d";
         class ItemInfo: CBA_MiscItem_ItemInfo { mass = 4; };

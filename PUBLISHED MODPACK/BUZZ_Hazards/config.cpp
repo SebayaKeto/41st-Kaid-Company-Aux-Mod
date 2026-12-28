@@ -13,6 +13,7 @@ class CfgPatches {
             "cba_main",
             "cba_settings",
             "ace_common",
+            "ace_interact_menu",
             "ace_medical_treatment"
         };
     };

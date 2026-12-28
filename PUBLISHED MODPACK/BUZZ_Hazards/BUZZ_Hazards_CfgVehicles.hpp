@@ -134,5 +134,18 @@ class CfgVehicles {
             description = "Shows a message in the centre of players' screens after an optional delay. Sync a trigger to send it when the trigger fires.";
         };
     };
-};
 
+    // Environmental Hazards self menu
+    class Man;
+    class CAManBase: Man {
+        class ACE_SelfActions {
+            class BUZZ_Hazards_Main {
+                displayName = "Environmental Hazards";
+                condition = "true";
+                exceptions[] = {"isNotInside", "isNotSitting"};
+                statement = "";
+                icon = "\a3\ui_f\data\igui\cfg\simpletasks\types\danger_ca.paa";
+            };
+        };
+    };
+};
