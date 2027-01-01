@@ -51,8 +51,8 @@ class CfgVehicles {
         class TransportBackpacks {};
         class TransportItems {
             class _xx_BUZZ_Whiteout_ThermalSensor { name = "BUZZ_Whiteout_ThermalSensor"; count = 20; };
-            class _xx_BUZZ_Whiteout_ArmourBattery { name = "BUZZ_Whiteout_ArmourBattery"; count = 20; };
-            class _xx_BUZZ_Whiteout_HotCocoa { name = "BUZZ_Whiteout_HotCocoa"; count = 20; };
+            class _xx_BUZZ_Whiteout_ArmourBattery { name = "BUZZ_Whiteout_ArmourBattery"; count = 50; };
+            class _xx_BUZZ_Whiteout_HotCocoa { name = "BUZZ_Whiteout_HotCocoa"; count = 60; };
             class _xx_BUZZ_Whiteout_ThermogenicStim { name = "BUZZ_Whiteout_ThermogenicStim"; count = 20; };
             class _xx_BUZZ_Whiteout_FireKit { name = "BUZZ_Whiteout_FireKit"; count = 20; };
         };

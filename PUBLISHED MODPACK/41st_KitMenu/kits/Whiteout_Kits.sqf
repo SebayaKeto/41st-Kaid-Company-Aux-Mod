@@ -38,7 +38,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         ["ACE_IR_Strobe_Item",1],
         ["ACE_CableTie",2],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3]
+        ["BUZZ_Whiteout_ArmourBattery",4]
     ]],
     ["FST_Vest_Base",[
         ["FST_blaster_cell_High_Blue",12,40],
@@ -74,7 +74,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         ["ACE_IR_Strobe_Item",1],
         ["ACE_CableTie",2],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3]
+        ["BUZZ_Whiteout_ArmourBattery",4]
     ]],
     ["FST_Vest_Base",[
         ["FST_blaster_cell_High_Blue",12,40],
@@ -115,7 +115,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         ["ACE_IR_Strobe_Item",1],
         ["ACE_CableTie",2],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3]
+        ["BUZZ_Whiteout_ArmourBattery",4]
     ]],
     ["FST_Vest_Base",[
         ["FST_grenade_Detonator_mag",3,1],
@@ -157,7 +157,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         ["ACE_FortifyToken", 50],
         ["FST_grenade_Penetrator_mag",3,1],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3],
+        ["BUZZ_Whiteout_ArmourBattery",4],
         ["BUZZ_Whiteout_ThermalSensor",1]
     ]],
     ["FST_Vest_Base",[
@@ -202,7 +202,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         ["ACE_IR_Strobe_Item",1],
         ["ACE_CableTie",2],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3],
+        ["BUZZ_Whiteout_ArmourBattery",4],
         ["BUZZ_Whiteout_ThermalSensor",1]
     ]],
     ["FST_Vest_Base",[
@@ -261,7 +261,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["FST_SmokeGreen_LauncherGrenade",1,1],
             ["FST_SmokeRed_LauncherGrenade",1,1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_grenade_Detonator_mag",3,1],
@@ -306,7 +306,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_IR_Strobe_Item",1],
             ["ACE_CableTie",2],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_grenade_Detonator_mag",3,1],
@@ -346,7 +346,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_IR_Strobe_Item",1],
             ["ACE_CableTie",2],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["IDA_grenade_Smoke_mag",3,1],
@@ -394,7 +394,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["FST_blaster_cell_low_Blue",6,30],
             ["Ace_SpraypaintGreen",1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_NCO_Kama",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -439,7 +439,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             [["FST_Hacking_Datapad","","","",[],[],""],1],
             ["FST_HackDatacard_Empty",15,1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -485,7 +485,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_IR_Strobe_Item",1],
             ["ACE_CableTie",2],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -524,7 +524,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         ["ACE_IR_Strobe_Item",1],
         ["ACE_CableTie",2],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3]
+        ["BUZZ_Whiteout_ArmourBattery",4]
     ]],
     ["FST_Vest_Base",[
         ["FST_blaster_cell_High_Blue",12,40],
@@ -566,7 +566,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_IR_Strobe_Item",1],
             ["ACE_CableTie",2],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_grenade_Detonator_mag",3,1],
@@ -609,7 +609,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_IR_Strobe_Item",1],
             ["ACE_CableTie",2],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_grenade_Detonator_mag",3,1],
@@ -649,7 +649,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_IR_Strobe_Item",1],
             ["ACE_CableTie",2],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_grenade_Detonator_mag",3,1],
@@ -693,7 +693,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_IR_Strobe_Item",1],
             ["ACE_CableTie",2],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_grenade_Detonator_mag",3,1],
@@ -735,7 +735,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_IR_Strobe_Item",1],
             ["ACE_CableTie",2],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_grenade_Detonator_mag",3,1],
@@ -780,7 +780,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_FortifyToken", 50],
             ["FST_grenade_Penetrator_mag",3,1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3],
+            ["BUZZ_Whiteout_ArmourBattery",4],
             ["BUZZ_Whiteout_ThermalSensor",1]
         ]],
         ["FST_Vest_Base",[
@@ -829,7 +829,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_IR_Strobe_Item",1],
             ["ACE_CableTie",2],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3],
+            ["BUZZ_Whiteout_ArmourBattery",4],
             ["BUZZ_Whiteout_ThermalSensor",1]
         ]],
         ["FST_Vest_Base",[
@@ -884,7 +884,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_IR_Strobe_Item",1],
             ["ACE_CableTie",2],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["IDA_grenade_Smoke_mag",3,1],
@@ -933,7 +933,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["FST_blaster_cell_low_Blue",6,30],
             ["Ace_SpraypaintGreen",1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_CloneVestAirborneNCO",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -977,7 +977,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["FST_SmokeGreen_LauncherGrenade",1,1],
             ["FST_SmokeRed_LauncherGrenade",1,1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_grenade_Detonator_mag",3,1],
@@ -1027,7 +1027,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             [["FST_Hacking_Datapad","","","",[],[],""],1],
             ["FST_HackDatacard_Empty",15,1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -1073,7 +1073,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_IR_Strobe_Item", 1],
             ["ACE_CableTie", 2],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base", [
             ["FST_blaster_cell_High_Blue", 12, 40],
@@ -1118,7 +1118,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_IR_Strobe_Item",1],
             ["ACE_CableTie",2],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -1163,7 +1163,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             [["IDA_Clone_Knife","","","",[],[],""],1],
             ["FST_blaster_cell_low_Blue",6,30],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3],
+            ["BUZZ_Whiteout_ArmourBattery",4],
             ["BUZZ_Whiteout_ThermalSensor",1]
         ]],
         ["FST_Vest_Base",[
@@ -1209,7 +1209,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             [["IDA_Clone_Knife","","","",[],[],""],1],
             ["FST_blaster_cell_low_Blue",6,30],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3],
+            ["BUZZ_Whiteout_ArmourBattery",4],
             ["BUZZ_Whiteout_ThermalSensor",1]
         ]],
         ["FST_Vest_Base",[
@@ -1266,7 +1266,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
                 ["ItemAndroid",1],
                 [["IDA_Clone_Knife","","","",[],[],""],1],
                 ["BUZZ_Whiteout_HotCocoa",5],
-                ["BUZZ_Whiteout_ArmourBattery",3],
+                ["BUZZ_Whiteout_ArmourBattery",4],
                 ["BUZZ_Whiteout_ThermalSensor",1]
             ]
         ],
@@ -1312,7 +1312,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         ["ACE_IR_Strobe_Item",1],
         ["ACE_CableTie",2],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3]
+        ["BUZZ_Whiteout_ArmourBattery",4]
     ]],
     ["FST_Vest_Base",[
         ["FST_blaster_cell_High_Blue",12,40],
@@ -1360,7 +1360,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             [["FST_Hacking_Datapad","","","",[],[],""],1],
             ["FST_HackDatacard_Empty",15,1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_NCO_Kama",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -1414,7 +1414,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             [["FST_Hacking_Datapad","","","",[],[],""],1],
             ["FST_HackDatacard_Empty",15,1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_NCO_Kama",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -1468,7 +1468,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["FST_HackDatacard_Empty",15,1],
             ["FST_blaster_cell_low_Blue",6,30],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_CloneVestAirborneNCO",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -1522,7 +1522,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             [["FST_Hacking_Datapad","","","",[],[],""],1],
             ["FST_HackDatacard_Empty",15,1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_CloneVestAirborneNCO",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -1570,7 +1570,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         [["IDA_Clone_Knife","","","",[],[],""],1],
         ["FST_blaster_cell_low_Blue",6,30],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3],
+        ["BUZZ_Whiteout_ArmourBattery",4],
         ["BUZZ_Whiteout_ThermalSensor",1]
     ]],
     ["FST_Vest_NCO_Kama",[
@@ -1625,7 +1625,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         [["IDA_Clone_Knife","","","",[],[],""],1],
         ["FST_blaster_cell_low_Blue",6,30],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3],
+        ["BUZZ_Whiteout_ArmourBattery",4],
         ["BUZZ_Whiteout_ThermalSensor",1]
     ]],
     ["FST_CloneVestAirborneNCO",[
@@ -1685,7 +1685,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["FST_blaster_cell_low_Blue",6,30],
             ["Ace_SpraypaintGreen",1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_pauldron_kama_reversed",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -1730,7 +1730,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["FST_blaster_cell_low_Blue",6,30],
             ["Ace_SpraypaintGreen",1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_pauldron_kama_reversed",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -1774,7 +1774,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["FST_blaster_cell_low_Blue",6,30],
             ["Ace_SpraypaintGreen",1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_pauldron_kama",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -1818,7 +1818,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["FST_blaster_cell_low_Blue",6,30],
             ["Ace_SpraypaintGreen",1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_pauldron_kama",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -1862,7 +1862,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
                 ["itemAndroid",1],
                 [["IDA_Clone_Knife","","","",[],[],""],1],
                 ["BUZZ_Whiteout_HotCocoa",5],
-                ["BUZZ_Whiteout_ArmourBattery",3],
+                ["BUZZ_Whiteout_ArmourBattery",4],
                 ["BUZZ_Whiteout_ThermalSensor",1]
             ]
         ],
@@ -1924,7 +1924,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         ["ACE_CableTie",2],
         ["ACE_Flashlight_MX991",1],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3]
+        ["BUZZ_Whiteout_ArmourBattery",4]
     ]],
     ["FST_Vest_Base",[
         ["FST_blaster_cell_High_Blue",12,40],
@@ -1964,7 +1964,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         ["ACE_CableTie",2],
         ["ACE_Flashlight_MX991",1],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3]
+        ["BUZZ_Whiteout_ArmourBattery",4]
     ]],
     ["FST_Vest_Base",[
         ["FST_blaster_cell_High_Blue",12,40],
@@ -2008,7 +2008,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         ["ACE_CableTie",2],
         ["ACE_Flashlight_MX991",1],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3]
+        ["BUZZ_Whiteout_ArmourBattery",4]
     ]],
     ["FST_Vest_Base",[
         ["FST_grenade_Detonator_mag",3,1],
@@ -2053,7 +2053,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         ["ACE_FortifyToken", 50],
         ["FST_grenade_Penetrator_mag",3,1],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3],
+        ["BUZZ_Whiteout_ArmourBattery",4],
         ["BUZZ_Whiteout_ThermalSensor",1]
     ]],
     ["FST_Vest_Base",[
@@ -2101,7 +2101,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         ["ACE_CableTie",2],
         ["ACE_Flashlight_MX991",1],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3],
+        ["BUZZ_Whiteout_ArmourBattery",4],
         ["BUZZ_Whiteout_ThermalSensor",1]
     ]],
     ["FST_Vest_Base",[
@@ -2163,7 +2163,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["FST_SmokeGreen_LauncherGrenade",1,1],
             ["FST_SmokeRed_LauncherGrenade",1,1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_grenade_Detonator_mag",3,1],
@@ -2211,7 +2211,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_CableTie",2],
             ["ACE_Flashlight_MX991",1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_grenade_Detonator_mag",3,1],
@@ -2254,7 +2254,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_CableTie",2],
             ["ACE_Flashlight_MX991",1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["IDA_grenade_Smoke_mag",3,1],
@@ -2304,7 +2304,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["FST_blaster_cell_low_Blue",6,30],
             ["Ace_SpraypaintGreen",1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_NCO_Kama_Woodland",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -2351,7 +2351,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             [["FST_Hacking_Datapad","","","",[],[],""],1],
             ["FST_HackDatacard_Empty",15,1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -2400,7 +2400,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["ACE_CableTie",2],
             ["ACE_Flashlight_MX991",1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_Base",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -2451,7 +2451,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             [["FST_Hacking_Datapad","","","",[],[],""],1],
             ["FST_HackDatacard_Empty",15,1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_NCO_Kama_Woodland",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -2507,7 +2507,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             [["FST_Hacking_Datapad","","","",[],[],""],1],
             ["FST_HackDatacard_Empty",15,1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_NCO_Kama_Woodland",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -2561,7 +2561,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["FST_blaster_cell_low_Blue",6,30],
             ["Ace_SpraypaintGreen",1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_pauldron_kama_Woodland",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -2607,7 +2607,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["FST_blaster_cell_low_Blue",6,30],
             ["Ace_SpraypaintGreen",1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_pauldron_kama_reversed_woodland",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -2651,7 +2651,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
             ["FST_blaster_cell_low_Blue",6,30],
             ["Ace_SpraypaintGreen",1],
             ["BUZZ_Whiteout_HotCocoa",5],
-            ["BUZZ_Whiteout_ArmourBattery",3]
+            ["BUZZ_Whiteout_ArmourBattery",4]
         ]],
         ["FST_Vest_NCO_Kama",[
             ["FST_blaster_cell_High_Blue",12,40],
@@ -2696,7 +2696,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
                 ["ItemMicroDAGR",1],
                 [["IDA_Clone_Knife","","","",[],[],""],1],
                 ["BUZZ_Whiteout_HotCocoa",5],
-                ["BUZZ_Whiteout_ArmourBattery",3]
+                ["BUZZ_Whiteout_ArmourBattery",4]
             ]
         ],
         [
@@ -2744,7 +2744,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
                 ["ItemMicroDAGR",1],
                 [["IDA_Clone_Knife","","","",[],[],""],1],
                 ["BUZZ_Whiteout_HotCocoa",5],
-                ["BUZZ_Whiteout_ArmourBattery",3],
+                ["BUZZ_Whiteout_ArmourBattery",4],
                 ["BUZZ_Whiteout_ThermalSensor",1]
             ]
         ],
@@ -2807,7 +2807,7 @@ _box setVariable ["FST_LoadedKitSet", "whiteout"];
         ["ItemMicroDAGR",1],
         ["FST_grenade_Penetrator_mag",3,1],
         ["BUZZ_Whiteout_HotCocoa",5],
-        ["BUZZ_Whiteout_ArmourBattery",3],
+        ["BUZZ_Whiteout_ArmourBattery",4],
         ["BUZZ_Whiteout_ThermalSensor",1]
     ]],
     ["FST_Vest_Base",[
