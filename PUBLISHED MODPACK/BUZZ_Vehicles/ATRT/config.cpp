@@ -101,8 +101,8 @@ class CfgAmmo {
 class CfgRecoils {
     class BUZZ_recoilZero {
         muzzleImpulse[] = {0, 0};
-        temporary[]     = {0, 0};
-        permanent[]     = {0, 0};
+        temporary       = 0;
+        permanent       = 0;
     };
 };
 
