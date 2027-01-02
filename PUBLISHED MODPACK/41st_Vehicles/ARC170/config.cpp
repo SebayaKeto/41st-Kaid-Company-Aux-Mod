@@ -969,11 +969,10 @@ class CfgVehicles
 		magazines[]=
 		{
 			"FST_ARC_4000Rnd_Heavy_shells",
-			"ls_mag_192rnd_CMFlareChaff_cyan",
-			"ls_mag_192rnd_CMFlareChaff_cyan",
-			"ls_mag_192rnd_CMFlareChaff_cyan",
-			"ls_mag_192rnd_CMFlareChaff_cyan",
-			"ls_mag_192rnd_CMFlareChaff_cyan",
+			"ls_mag_240Rnd_CMFlareChaff_cyan",
+			"ls_mag_240Rnd_CMFlareChaff_cyan",
+			"ls_mag_240Rnd_CMFlareChaff_cyan",
+			"ls_mag_240Rnd_CMFlareChaff_cyan",
 			"Laserbatteries",
 			"FST_Stormfury_12Rnd_AA_Missile",
 			"FST_Stormfury_12Rnd_AA_Missile",

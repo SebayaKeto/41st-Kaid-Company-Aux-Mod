@@ -1375,7 +1375,7 @@ class CfgVehicles
 		{
 			class weapon1_reload
 			{
-				weapon="FST_Republic_Mortar";
+				weapon="FST_ATAP_mortar";
 				source="reload";
 			};
 			class weapon1_ammoRandom: weapon1_reload
@@ -1385,7 +1385,7 @@ class CfgVehicles
 			class recoil_source
 			{
 				source="reload";
-				weapon="FST_Republic_Mortar";
+				weapon="FST_ATAP_mortar";
 			};
 		};
 		class Damage

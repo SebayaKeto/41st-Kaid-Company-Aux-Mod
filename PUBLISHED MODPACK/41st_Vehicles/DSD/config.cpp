@@ -542,20 +542,20 @@ class CfgVehicles
 				};
 				weapons[]=
 				{
-					"IDA_BTX42"
+					"FST_BTX42"
 				};
 				magazines[]=
 				{
-					"IDA_FuelTank",
-					"IDA_FuelTank",
-					"IDA_FuelTank",
-					"IDA_FuelTank",
-					"IDA_FuelTank",
-					"IDA_FuelTank",
-					"IDA_FuelTank",
-					"IDA_FuelTank",
-					"IDA_FuelTank",
-					"IDA_FuelTank"
+					"FST_FuelTank",
+					"FST_FuelTank",
+					"FST_FuelTank",
+					"FST_FuelTank",
+					"FST_FuelTank",
+					"FST_FuelTank",
+					"FST_FuelTank",
+					"FST_FuelTank",
+					"FST_FuelTank",
+					"FST_FuelTank"
 				};
 			};
 		};

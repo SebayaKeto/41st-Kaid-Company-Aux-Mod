@@ -1058,7 +1058,7 @@ class CfgVehicles
 			class Muzzle_Flash2
 			{
 				source="ammorandom";
-				weapon="FST_ITT_Turret_MG";
+				weapon="FST_30mm_Autocannon";
 			};
 		};
 		class VehicleTransport

@@ -314,7 +314,7 @@ class CfgVehicles
 				memoryPointGun="machinegun";
 				weapons[]=
 				{
-					"FST_Rotary_Blaster_Coax",
+					"FST_Light_Defence_Coax",
 				};
 				magazines[]=
 				{
